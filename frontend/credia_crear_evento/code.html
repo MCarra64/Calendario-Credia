@@ -1,0 +1,981 @@
+<!DOCTYPE html><html lang="es"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CREDIA — Crear Evento</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'azul': '#2B88D9',
+        'celeste': '#80D2F2',
+        'verde': '#A2BF39',
+        'verde-oliva': '#A2A63C',
+        'gris-claro': '#F2F2F2',
+        'azul-soft': '#EAF1FF',
+        'celeste-soft': '#DEF4FF',
+        'verde-soft': '#FAFFE4',
+        'ink': '#151C25',
+        'light-primary': '#0061A4',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#D1E4FF',
+        'light-on-primary-container': '#001D36',
+        'light-secondary': '#526600',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#D0EF64',
+        'light-on-secondary-container': '#171E00',
+        'light-tertiary': '#006781',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#B9EAFF',
+        'light-on-tertiary-container': '#001F29',
+        'light-surface': '#FFFFFF',
+        'light-on-surface': '#1A1C1C',
+        'light-surface-container-low': '#FCFCFC',
+        'light-surface-container': '#F2F2F2',
+        'light-surface-container-high': '#E2E2E2',
+        'light-on-surface-variant': '#454747',
+        'light-outline': '#767777',
+        'light-outline-variant': '#C6C6C7',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '16px',
+        'md': '20px',
+        'lg': '24px',
+        'xl': '32px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '40px',
+        'page-margin': '20px',
+      },
+      fontFamily: {
+        'display': ['"Poppins"', 'sans-serif'],
+        'headline': ['"Poppins"', 'sans-serif'],
+        'title': ['"Poppins"', 'sans-serif'],
+        'body': ['"Poppins"', 'sans-serif'],
+        'label': ['"Poppins"', 'sans-serif'],
+        'mono': ['"Poppins"', 'monospace'],
+      },
+      fontSize: {
+        'display-black': ['56px', { lineHeight: '58px', letterSpacing: '-1.5px', fontWeight: '900' }],
+        'display-black-mobile': ['32px', { lineHeight: '36px', letterSpacing: '-0.8px', fontWeight: '900' }],
+        'display-lg': ['48px', { lineHeight: '52px', letterSpacing: '-1px', fontWeight: '800' }],
+        'display-lg-mobile': ['30px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '800' }],
+        'headline-lg': ['34px', { lineHeight: '40px', letterSpacing: '-0.6px', fontWeight: '800' }],
+        'headline-lg-mobile': ['26px', { lineHeight: '32px', letterSpacing: '-0.4px', fontWeight: '800' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '-0.1px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '-0.1px', fontWeight: '700' }],
+        'body-md': ['15px', { lineHeight: '23px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '19px', letterSpacing: '0px', fontWeight: '300' }],
+        'label-lg': ['14px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.3px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.4px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '260ms',
+        'surface-exit': '160ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&amp;display=swap" rel="stylesheet">
+  <style>
+    html, body {
+      font-family: 'Poppins', sans-serif;
+    }
+    .credia-oval-shape {
+      border-radius: 36px 20px 36px 20px;
+    }
+    .credia-capsule-shape {
+      border-radius: 32px;
+    }
+    .credia-editorial-shape {
+      border-radius: 6px;
+    }
+    .credia-oval-hero {
+      border-radius: 52% 48% 46% 54% / 40% 42% 58% 60%;
+    }
+  </style>
+</head>
+<body class="bg-gris-claro text-light-on-surface font-body antialiased">
+  <div class="min-h-[884px] max-w-md mx-auto bg-light-surface relative overflow-x-hidden flex flex-col" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- ENCABEZADO CONTEXTUAL (Task Flow: Regresar + Título + Estado) -->
+    <header class="sticky top-0 z-30 bg-light-surface border-b border-light-outline-variant/60 px-page-margin py-gutter-md flex flex-col gap-gutter-sm">
+      <div class="flex items-center justify-between gap-gutter-sm">
+        <div class="flex items-center gap-gutter-sm">
+          <a href="../calendario/Calendario.html" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" aria-label="Regresar al calendario" class="inline-flex items-center justify-center w-11 h-11 rounded-full bg-gris-claro text-light-on-surface hover:bg-celeste-soft transition-colors duration-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-light-primary">
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M19 12H5"></path>
+              <path d="m12 19-7-7 7-7"></path>
+            </svg>
+          </a>
+          <div class="flex flex-col">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-primary uppercase tracking-wider leading-none">CREDIA · Estudio</span>
+            <h1 data-design-text-token="headline-md" class="font-title text-headline-md text-light-on-surface leading-tight">Crear evento</h1>
+          </div>
+        </div>
+
+        <span id="badge-card-count" data-component-id="badge-numeric" data-component-type="badge" data-component-variant="numeric" class="inline-flex items-center gap-gutter-xs rounded-full bg-verde-soft px-gutter-md py-1.5 shrink-0">
+          <span class="w-2 h-2 rounded-full bg-verde" aria-hidden="true"></span>
+          <span id="header-cards-count" data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface tabular-nums">3 tarjetas</span>
+        </span>
+      </div>
+
+      <!-- Selector de modo: Configurar vs Vista previa en vivo -->
+      <div role="tablist" aria-label="Modo de diseño del evento" class="grid grid-cols-2 gap-gutter-xs rounded-full bg-gris-claro p-1">
+        <button id="tab-configurar" type="button" role="tab" aria-selected="true" class="rounded-full bg-light-primary text-light-on-primary py-2 px-gutter-md min-h-10 transition-colors duration-state-change">
+          <span data-design-text-token="label-lg" class="font-label text-label-lg">Configurar</span>
+        </button>
+        <button id="tab-preview" type="button" role="tab" aria-selected="false" class="rounded-full text-light-on-surface-variant py-2 px-gutter-md min-h-10 transition-colors duration-state-change hover:text-light-on-surface">
+          <span data-design-text-token="label-lg" class="font-label text-label-lg">Vista previa</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- PANEL 1: EDITOR / PERSONALIZADOR DE EVENTO -->
+    <main id="panel-editor" class="flex-1 flex flex-col gap-gutter-lg px-page-margin pt-gutter-lg pb-32">
+
+      <!-- 1. IMAGEN DEL DISPOSITIVO Y ESTILO DE PORTADA -->
+      <section aria-labelledby="sec-portada-titulo" class="flex flex-col gap-gutter-md">
+        <div class="flex items-baseline justify-between gap-gutter-sm">
+          <h2 id="sec-portada-titulo" data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface">
+            Portada e imagen
+          </h2>
+          <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Del dispositivo</span>
+        </div>
+
+        <!-- Miniatura en vivo de la portada -->
+        <div id="mini-hero-card" class="relative rounded-xl overflow-hidden bg-ink text-light-on-primary">
+          <div class="relative w-full aspect-[16/10] overflow-hidden">
+            <img id="editor-hero-img" src="https://lh3.googleusercontent.com/aida/ALJJyrAIQL-6ymHXJwgq4f5rlj3SCisIUwKCU7yJbIcZC3ZDgU5Aw7Ao-0tvsknM-kycE6apmYcjAmun2n8S3KkqxDmfdQFFqlPpwxfNaaGDBRBofDEk5h62GDJuDVc32lvdwYQnnf5h6Ez908CEjkE5RzFt5UDgHELCCacMLpwJtJcIUY6IGBOF3qDqbyJsN3mgWCCUCTVaHIx_5yp-yJY-XI2t8_2IWZWTqcq2HcPjHtjcarm9yDAeGy31Owao9jVR" alt="Vista previa de la portada del evento" class="w-full h-full object-cover">
+            <div aria-hidden="true" class="absolute inset-0 bg-gradient-to-b from-ink/40 via-transparent to-ink/90"></div>
+            <div class="absolute top-gutter-sm right-gutter-sm">
+              <span id="mini-hero-day" data-design-text-token="display-black-mobile" class="font-display text-display-black-mobile text-light-on-primary tabular-nums leading-none">08</span>
+            </div>
+            <div class="absolute bottom-gutter-sm inset-x-gutter-md flex items-end justify-between gap-gutter-sm">
+              <div class="flex flex-col">
+                <span id="mini-hero-tag" data-design-text-token="mono-sm" class="font-mono text-mono-sm text-celeste">Efeméride ambiental</span>
+                <span id="mini-hero-title" data-design-text-token="title-md" class="font-title text-title-md text-light-on-primary text-balance">Festival del Corredor Biológico</span>
+              </div>
+              <span id="mini-hero-month" data-design-text-token="label-sm" class="font-label text-label-sm text-celeste uppercase shrink-0">DIC 2027</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Botón subir imagen desde el dispositivo -->
+        <input id="input-hero-file" type="file" accept="image/*" class="hidden">
+        <button id="btn-upload-hero" type="button" class="w-full rounded-xl border-2 border-dashed border-light-outline-variant bg-gris-claro px-gutter-md py-gutter-md flex items-center justify-center gap-gutter-sm text-light-on-surface hover:bg-celeste-soft transition-colors duration-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-light-primary">
+          <span class="w-10 h-10 rounded-full bg-light-surface text-light-primary flex items-center justify-center shrink-0">
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+              <polyline points="17 8 12 3 7 8"></polyline>
+              <line x1="12" y1="3" x2="12" y2="15"></line>
+            </svg>
+          </span>
+          <div class="flex flex-col items-start text-left">
+            <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface">Escoger imagen del dispositivo</span>
+            <span id="hero-file-name" data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">JPG, PNG o foto de tu galería</span>
+          </div>
+        </button>
+
+        <!-- Galería rápida CREDIA -->
+        <div class="flex flex-col gap-gutter-xs">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">O elegir de galería CREDIA</span>
+          <div class="grid grid-cols-4 gap-gutter-sm">
+            <button type="button" data-preset-img="../../images/hero_caribbean_forest.jpg" aria-label="Bosque nublado" class="preset-img-btn aspect-square rounded-lg overflow-hidden ring-2 ring-light-primary">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrAIQL-6ymHXJwgq4f5rlj3SCisIUwKCU7yJbIcZC3ZDgU5Aw7Ao-0tvsknM-kycE6apmYcjAmun2n8S3KkqxDmfdQFFqlPpwxfNaaGDBRBofDEk5h62GDJuDVc32lvdwYQnnf5h6Ez908CEjkE5RzFt5UDgHELCCacMLpwJtJcIUY6IGBOF3qDqbyJsN3mgWCCUCTVaHIx_5yp-yJY-XI2t8_2IWZWTqcq2HcPjHtjcarm9yDAeGy31Owao9jVR" alt="Bosque nublado" class="w-full h-full object-cover">
+            </button>
+            <button type="button" data-preset-img="../../images/biodiversity_guacamaya_roja.jpg" aria-label="Guacamaya roja" class="preset-img-btn aspect-square rounded-lg overflow-hidden">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrBWJNHComcNP_l8xm68RCAHoiPscAB2q6g_7gov1XKcCp23Ax4_mXNbre9LI1zoPTmaE_ydttBlCYI7sZA2YXMYPQOWBeYGOfMhFSRZ2nvRsqxSKTLZfVmlV7xXsk3bNmWP_-hUxB5TYKiPq4wlTvpCoe7WUx6bd2S_O77isT4syovkqPqsIaxfjKESJTPVG-mex8PK-SALUtTd1JLVmJUVKQH5HL5hjxeWBAoqt_ZlLkdGYKeoKyJYtoM2FJs3n9x8AAow" alt="Guacamaya roja" class="w-full h-full object-cover">
+            </button>
+            <button type="button" data-preset-img="../../images/species_blue_morpho.jpg" aria-label="Mariposa Morpho" class="preset-img-btn aspect-square rounded-lg overflow-hidden">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrCg7anZ3Ma3FT1rtdanZK4q3hJMIIibjAyOXaTjP5c6yFuZ0rquGVOtULxJorchuH2WmWtL-7k7Ty7z7VgvTaVzuFyC-z0P7nnfIGwljf04-B7iELVZFvzkkuOK8MrGDtLaRbwJRaQmm0Lp4AdJSCpPg8BtZeiVRl7HuVCZQ8Cqjjhgd_AFfQE25ZojCr2Xih2VoivyBnHOCurbMueUnK8eSoDsY43ChRdkAhp-ETpVYZsHyxoHcd6n2eYSQ0E" alt="Mariposa Morpho" class="w-full h-full object-cover">
+            </button>
+            <button type="button" data-preset-img="../../images/biodiversity_orquidea_honduras.jpg" aria-label="Orquídea nacional" class="preset-img-btn aspect-square rounded-lg overflow-hidden">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrD3V-1Ga6ZDqbgEiGIkH5eQzbDdpTe2kQExuRxhEAlCY2eAYZX5lsawjCptKl5MN4aVmwvv1xR_iHhxYV91iT5KDpSFAi5fCc6PS2GBrAGsqEug-RgG0jMjcnJeZjXtQyWOu_7CGr7Du56Mi_RMNzMoeg-a1us183s2Rqh1aG7yJGiyZ0N8sUT4FcpV2lee9aSaI2WnqTilFEp7SENrtbfIgkyItvYHUQZkfwo1Ze1y_JdysYZzPuDPg-BhFIi02ajgc8EbiNFRtg" alt="Orquídea nacional" class="w-full h-full object-cover">
+            </button>
+          </div>
+        </div>
+
+        <!-- Personalización de color y forma de portada -->
+        <div class="rounded-xl bg-gris-claro p-gutter-md flex flex-col gap-gutter-md">
+          <div class="flex flex-col gap-gutter-xs">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface">Color de fondo de portada</span>
+            <div id="hero-color-picker" class="flex flex-wrap items-center gap-gutter-sm">
+              <button type="button" data-hero-theme="ink" aria-label="Tema oscuro Ink" class="hero-theme-btn w-9 h-9 rounded-full bg-ink ring-2 ring-offset-2 ring-light-primary"></button>
+              <button type="button" data-hero-theme="azul" aria-label="Tema Azul CREDIA" class="hero-theme-btn w-9 h-9 rounded-full bg-light-primary"></button>
+              <button type="button" data-hero-theme="celeste" aria-label="Tema Celeste" class="hero-theme-btn w-9 h-9 rounded-full bg-celeste"></button>
+              <button type="button" data-hero-theme="verde" aria-label="Tema Verde CREDIA" class="hero-theme-btn w-9 h-9 rounded-full bg-verde"></button>
+              <button type="button" data-hero-theme="verde-oliva" aria-label="Tema Verde oliva" class="hero-theme-btn w-9 h-9 rounded-full bg-verde-oliva"></button>
+              <button type="button" data-hero-theme="gris" aria-label="Tema Gris claro" class="hero-theme-btn w-9 h-9 rounded-full bg-light-surface border border-light-outline-variant"></button>
+            </div>
+          </div>
+
+          <div class="flex flex-col gap-gutter-xs">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface">Estilo visual de portada</span>
+            <div class="grid grid-cols-3 gap-gutter-xs">
+              <button type="button" data-hero-style="fullbleed" class="hero-style-btn rounded-full bg-light-primary text-light-on-primary py-2 px-gutter-sm min-h-10">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm">Editorial</span>
+              </button>
+              <button type="button" data-hero-style="oval" class="hero-style-btn rounded-full bg-light-surface text-light-on-surface py-2 px-gutter-sm min-h-10">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm">Óvalo</span>
+              </button>
+              <button type="button" data-hero-style="framed" class="hero-style-btn rounded-full bg-light-surface text-light-on-surface py-2 px-gutter-sm min-h-10">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm">Tarjeta</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2. DATOS DEL EVENTO: FECHA, TÍTULO Y DESCRIPCIÓN -->
+      <section aria-labelledby="sec-datos-titulo" class="flex flex-col gap-gutter-md">
+        <h2 id="sec-datos-titulo" data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface">
+          Datos del evento
+        </h2>
+
+        <div class="rounded-xl bg-gris-claro p-gutter-md flex flex-col gap-gutter-md">
+          <div class="grid grid-cols-2 gap-gutter-sm">
+            <label class="flex flex-col gap-1">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface">Fecha del evento</span>
+              <input id="input-fecha" type="date" value="2027-12-08" class="w-full rounded-lg border border-light-outline-variant bg-light-surface px-gutter-sm py-2.5 font-body text-body-sm text-light-on-surface focus:border-light-primary focus:ring-light-primary">
+            </label>
+
+            <label class="flex flex-col gap-1">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface">Etiqueta</span>
+              <input id="input-etiqueta" type="text" value="Efeméride ambiental" class="w-full rounded-lg border border-light-outline-variant bg-light-surface px-gutter-sm py-2.5 font-body text-body-sm text-light-on-surface focus:border-light-primary focus:ring-light-primary">
+            </label>
+          </div>
+
+          <label class="flex flex-col gap-1">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface">Título del evento</span>
+            <input id="input-titulo" type="text" value="Festival del Corredor Biológico" placeholder="Ej. Día Mundial de la Biodiversidad" class="w-full rounded-lg border border-light-outline-variant bg-light-surface px-gutter-md py-2.5 font-title text-title-md text-light-on-surface focus:border-light-primary focus:ring-light-primary">
+          </label>
+
+          <label class="flex flex-col gap-1">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface">Descripción principal</span>
+            <textarea id="input-descripcion" rows="3" placeholder="Describe brevemente qué se celebra y por qué es especial..." class="w-full rounded-lg border border-light-outline-variant bg-light-surface px-gutter-md py-2.5 font-body text-body-sm text-light-on-surface focus:border-light-primary focus:ring-light-primary">Celebramos la conexión viva entre los bosques nublados de Atlántida y las comunidades del Caribe hondureño.</textarea>
+          </label>
+        </div>
+      </section>
+
+      <!-- 3. TARJETAS PERSONALIZABLES DEL DETALLE -->
+      <section aria-labelledby="sec-tarjetas-titulo" class="flex flex-col gap-gutter-md">
+        <div class="flex items-baseline justify-between gap-gutter-sm">
+          <h2 id="sec-tarjetas-titulo" data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface">
+            Tarjetas de contenido
+          </h2>
+          <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Forma, tamaño y color</span>
+        </div>
+
+        <!-- Lista dinámica de tarjetas configurables -->
+        <div id="cards-editor-list" class="flex flex-col gap-gutter-md"></div>
+
+        <!-- Panel para agregar diferentes tipos de tarjetas -->
+        <div class="rounded-xl bg-celeste-soft p-gutter-md flex flex-col gap-gutter-sm">
+          <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">
+            + Agregar tipo de tarjeta
+          </span>
+          <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">
+            Elige un bloque editorial para añadirlo y personalizar su forma, tamaño y color.
+          </p>
+
+          <div class="grid grid-cols-2 gap-gutter-sm pt-gutter-xs">
+            <button type="button" data-add-type="sabias" class="add-card-type-btn rounded-lg bg-light-surface p-gutter-sm text-left flex flex-col gap-0.5 hover:bg-verde-soft transition-colors duration-state-change">
+              <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface">¿Sabías que...?</span>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Dato destacado</span>
+            </button>
+
+            <button type="button" data-add-type="cifra" class="add-card-type-btn rounded-lg bg-light-surface p-gutter-sm text-left flex flex-col gap-0.5 hover:bg-verde-soft transition-colors duration-state-change">
+              <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface">Cifra clave</span>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Número + texto</span>
+            </button>
+
+            <button type="button" data-add-type="info" class="add-card-type-btn rounded-lg bg-light-surface p-gutter-sm text-left flex flex-col gap-0.5 hover:bg-verde-soft transition-colors duration-state-change">
+              <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface">Bloque info</span>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Icono + párrafo</span>
+            </button>
+
+            <button type="button" data-add-type="lista" class="add-card-type-btn rounded-lg bg-light-surface p-gutter-sm text-left flex flex-col gap-0.5 hover:bg-verde-soft transition-colors duration-state-change">
+              <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface">Lista pasos</span>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Puntos 1, 2, 3</span>
+            </button>
+
+            <button type="button" data-add-type="especie" class="add-card-type-btn rounded-lg bg-light-surface p-gutter-sm text-left flex flex-col gap-0.5 hover:bg-verde-soft transition-colors duration-state-change">
+              <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface">Foto / Especie</span>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Imagen + ficha</span>
+            </button>
+
+            <button type="button" data-add-type="reto" class="add-card-type-btn rounded-lg bg-light-surface p-gutter-sm text-left flex flex-col gap-0.5 hover:bg-verde-soft transition-colors duration-state-change">
+              <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface">Reto / Acción</span>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Botón interactivo</span>
+            </button>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- PANEL 2: VISTA PREVIA EN VIVO DEL DETALLE DE EVENTO -->
+    <section id="panel-preview" class="hidden flex-1 flex-col pb-32" aria-label="Vista previa de detalle de evento">
+      <div id="preview-hero-container"></div>
+      <div id="preview-cards-grid" class="px-page-margin pt-gutter-lg grid grid-cols-12 gap-gutter-md items-stretch"></div>
+    </section>
+
+    <!-- MENSAJE DE CONFIRMACIÓN AL GUARDAR -->
+    <div id="save-toast" role="status" class="hidden fixed bottom-24 left-1/2 -translate-x-1/2 w-[calc(100%-40px)] max-w-[350px] z-40 rounded-xl bg-ink text-light-on-primary p-gutter-md flex items-center justify-between gap-gutter-sm">
+      <div class="flex items-center gap-gutter-sm">
+        <span class="w-8 h-8 rounded-full bg-verde text-light-on-surface flex items-center justify-center shrink-0">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M20 6 9 17l-5-5"></path>
+          </svg>
+        </span>
+        <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-primary">Evento guardado en el calendario</span>
+      </div>
+      <a href="../calendario/Calendario.html" data-design-text-token="label-sm" class="font-label text-label-sm text-celeste shrink-0">Ver</a>
+    </div>
+
+    <!-- BARRA DE ACCIÓN INFERIOR FIJA -->
+    <footer class="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-md z-30 bg-light-surface border-t border-light-outline-variant px-page-margin py-gutter-sm flex items-center gap-gutter-sm">
+      <button id="btn-toggle-preview-footer" type="button" class="rounded-full bg-gris-claro text-light-on-surface px-gutter-md py-3 min-h-12 hover:bg-celeste-soft transition-colors duration-state-change shrink-0">
+        <span id="footer-preview-label" data-design-text-token="label-lg" class="font-label text-label-lg">Vista previa</span>
+      </button>
+
+      <button id="btn-guardar-evento" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" class="flex-1 inline-flex items-center justify-center gap-gutter-sm rounded-full bg-light-primary text-light-on-primary px-gutter-lg py-3 min-h-12 transition-colors duration-state-change ease-state-change hover:bg-ink focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary">
+        <span data-design-text-token="label-lg" class="font-label text-label-lg">Guardar evento</span>
+        <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M20 6 9 17l-5-5"></path>
+        </svg>
+      </button>
+    </footer>
+
+  </div>
+
+  <script data-stitch-original-script="ed0bb6f3dddb1bd6===../../images/hero_caribbean_forest.jpg|||3b7c337f9bf5bc95===../../images/species_blue_morpho.jpg">
+    (function () {
+      var MESES = ['Enero', 'Febrero', 'Marzo', 'Abril', 'Mayo', 'Junio', 'Julio', 'Agosto', 'Septiembre', 'Octubre', 'Noviembre', 'Diciembre'];
+      var MESES_CORTOS = ['ENE', 'FEB', 'MAR', 'ABR', 'MAY', 'JUN', 'JUL', 'AGO', 'SEP', 'OCT', 'NOV', 'DIC'];
+      var DIAS_SEMANA = ['Domingo', 'Lunes', 'Martes', 'Miércoles', 'Jueves', 'Viernes', 'Sábado'];
+
+      var HERO_THEMES = {
+        ink: { bg: 'bg-ink', text: 'text-light-on-primary', sub: 'text-celeste', body: 'text-gris-claro', scrim: 'from-ink/45 via-transparent to-ink' },
+        azul: { bg: 'bg-light-primary', text: 'text-light-on-primary', sub: 'text-celeste-soft', body: 'text-light-on-primary', scrim: 'from-ink/35 via-transparent to-light-primary' },
+        celeste: { bg: 'bg-celeste', text: 'text-light-on-surface', sub: 'text-light-primary', body: 'text-light-on-surface', scrim: 'from-ink/25 via-transparent to-celeste' },
+        verde: { bg: 'bg-verde', text: 'text-light-on-surface', sub: 'text-ink', body: 'text-light-on-surface', scrim: 'from-ink/25 via-transparent to-verde' },
+        'verde-oliva': { bg: 'bg-verde-oliva', text: 'text-light-on-surface', sub: 'text-verde-soft', body: 'text-light-on-surface', scrim: 'from-ink/30 via-transparent to-verde-oliva' },
+        gris: { bg: 'bg-gris-claro', text: 'text-light-on-surface', sub: 'text-light-primary', body: 'text-light-on-surface-variant', scrim: 'from-ink/20 via-transparent to-gris-claro' }
+      };
+
+      var CARD_COLORS = [
+        { id: 'ink', label: 'Oscuro', cls: 'bg-ink text-light-on-primary', sub: 'text-celeste', body: 'text-gris-claro', swatch: 'bg-ink' },
+        { id: 'azul', label: 'Azul', cls: 'bg-light-primary text-light-on-primary', sub: 'text-celeste-soft', body: 'text-light-on-primary', swatch: 'bg-light-primary' },
+        { id: 'celeste-soft', label: 'Celeste suave', cls: 'bg-celeste-soft text-light-on-surface', sub: 'text-light-primary', body: 'text-light-on-surface-variant', swatch: 'bg-celeste-soft border border-light-outline-variant' },
+        { id: 'celeste', label: 'Celeste', cls: 'bg-celeste text-light-on-surface', sub: 'text-ink', body: 'text-light-on-surface', swatch: 'bg-celeste' },
+        { id: 'verde', label: 'Verde', cls: 'bg-verde text-light-on-surface', sub: 'text-ink', body: 'text-light-on-surface', swatch: 'bg-verde' },
+        { id: 'verde-soft', label: 'Verde suave', cls: 'bg-verde-soft text-light-on-surface', sub: 'text-light-secondary', body: 'text-light-on-surface-variant', swatch: 'bg-verde-soft border border-light-outline-variant' },
+        { id: 'gris', label: 'Gris claro', cls: 'bg-gris-claro text-light-on-surface', sub: 'text-light-primary', body: 'text-light-on-surface-variant', swatch: 'bg-gris-claro border border-light-outline-variant' }
+      ];
+
+      var CARD_SHAPES = [
+        { id: 'rounded', label: 'Redondeada', cls: 'rounded-xl' },
+        { id: 'capsule', label: 'Cápsula', cls: 'credia-capsule-shape' },
+        { id: 'oval', label: 'Óvalo', cls: 'credia-oval-shape' },
+        { id: 'editorial', label: 'Editorial', cls: 'credia-editorial-shape' }
+      ];
+
+      var CARD_SIZES = [
+        { id: 'full', label: 'Completa', span: 'col-span-12', pad: 'p-gutter-lg' },
+        { id: '7', label: '7/12', span: 'col-span-7', pad: 'p-gutter-md' },
+        { id: '6', label: '1/2', span: 'col-span-6', pad: 'p-gutter-md' },
+        { id: '5', label: '5/12', span: 'col-span-5', pad: 'p-gutter-md' }
+      ];
+
+      var state = {
+        mode: 'editor',
+        fecha: '2027-12-08',
+        etiqueta: 'Efeméride ambiental',
+        titulo: 'Festival del Corredor Biológico',
+        descripcion: 'Celebramos la conexión viva entre los bosques nublados de Atlántida y las comunidades del Caribe hondureño.',
+        heroImg: 'https://lh3.googleusercontent.com/aida/ALJJyrAIQL-6ymHXJwgq4f5rlj3SCisIUwKCU7yJbIcZC3ZDgU5Aw7Ao-0tvsknM-kycE6apmYcjAmun2n8S3KkqxDmfdQFFqlPpwxfNaaGDBRBofDEk5h62GDJuDVc32lvdwYQnnf5h6Ez908CEjkE5RzFt5UDgHELCCacMLpwJtJcIUY6IGBOF3qDqbyJsN3mgWCCUCTVaHIx_5yp-yJY-XI2t8_2IWZWTqcq2HcPjHtjcarm9yDAeGy31Owao9jVR',
+        heroTheme: 'ink',
+        heroStyle: 'fullbleed',
+        cards: [
+          {
+            id: 1,
+            type: 'sabias',
+            title: '¿Sabías que...?',
+            body: 'Un solo árbol cubierto de musgos y bromelias puede capturar cientos de litros de agua de la neblina cada mes.',
+            metric: '',
+            img: '',
+            shape: 'rounded',
+            size: 'full',
+            color: 'azul'
+          },
+          {
+            id: 2,
+            type: 'cifra',
+            title: 'Especies de aves',
+            body: 'Registradas en los corredores biológicos.',
+            metric: '770+',
+            img: '',
+            shape: 'oval',
+            size: '7',
+            color: 'celeste-soft'
+          },
+          {
+            id: 3,
+            type: 'info',
+            title: 'Resiliencia',
+            body: 'Bosques sanos frente al clima.',
+            metric: '',
+            img: '',
+            shape: 'capsule',
+            size: '5',
+            color: 'verde'
+          }
+        ]
+      };
+
+      var nextCardId = 4;
+
+      // Leer fecha desde URL si viene del calendario
+      try {
+        var params = new URLSearchParams(window.location.search);
+        var fParam = params.get('fecha');
+        if (fParam && /^\d{4}-\d{2}-\d{2}$/.test(fParam)) {
+          state.fecha = fParam;
+        }
+      } catch (e) {}
+
+      var inputFecha = document.getElementById('input-fecha');
+      var inputEtiqueta = document.getElementById('input-etiqueta');
+      var inputTitulo = document.getElementById('input-titulo');
+      var inputDesc = document.getElementById('input-descripcion');
+      var inputHeroFile = document.getElementById('input-hero-file');
+      var btnUploadHero = document.getElementById('btn-upload-hero');
+      var heroFileName = document.getElementById('hero-file-name');
+
+      inputFecha.value = state.fecha;
+
+      function parseDateParts(iso) {
+        var p = (iso || '2027-12-08').split('-');
+        var d = new Date(Number(p[0]), Number(p[1]) - 1, Number(p[2]));
+        var day = d.getDate();
+        var dayPad = day < 10 ? '0' + day : String(day);
+        var mIdx = d.getMonth();
+        var mPad = (mIdx + 1) < 10 ? '0' + (mIdx + 1) : String(mIdx + 1);
+        return {
+          day: dayPad,
+          monthName: MESES[mIdx],
+          monthShort: MESES_CORTOS[mIdx],
+          year: String(d.getFullYear()),
+          weekday: DIAS_SEMANA[d.getDay()],
+          full: dayPad + '/' + mPad + '/' + d.getFullYear()
+        };
+      }
+
+      function updateMiniHero() {
+        var dp = parseDateParts(state.fecha);
+        document.getElementById('editor-hero-img').src = state.heroImg;
+        document.getElementById('mini-hero-day').textContent = dp.day;
+        document.getElementById('mini-hero-month').textContent = dp.monthShort + ' ' + dp.year;
+        document.getElementById('mini-hero-tag').textContent = state.etiqueta || 'Evento ambiental';
+        document.getElementById('mini-hero-title').textContent = state.titulo || 'Título del evento';
+        document.getElementById('header-cards-count').textContent = state.cards.length + (state.cards.length === 1 ? ' tarjeta' : ' tarjetas');
+      }
+
+      function getColorObj(id) {
+        for (var i = 0; i < CARD_COLORS.length; i++) {
+          if (CARD_COLORS[i].id === id) return CARD_COLORS[i];
+        }
+        return CARD_COLORS[0];
+      }
+
+      function getShapeObj(id) {
+        for (var i = 0; i < CARD_SHAPES.length; i++) {
+          if (CARD_SHAPES[i].id === id) return CARD_SHAPES[i];
+        }
+        return CARD_SHAPES[0];
+      }
+
+      function getSizeObj(id) {
+        for (var i = 0; i < CARD_SIZES.length; i++) {
+          if (CARD_SIZES[i].id === id) return CARD_SIZES[i];
+        }
+        return CARD_SIZES[0];
+      }
+
+      function typeLabel(type) {
+        var map = {
+          sabias: '¿Sabías que...?',
+          cifra: 'Cifra clave',
+          info: 'Bloque informativo',
+          lista: 'Lista de pasos',
+          especie: 'Foto o especie',
+          reto: 'Reto del día'
+        };
+        return map[type] || 'Tarjeta';
+      }
+
+      function renderEditorCards() {
+        var container = document.getElementById('cards-editor-list');
+        container.innerHTML = '';
+
+        state.cards.forEach(function (card, idx) {
+          var colorObj = getColorObj(card.color);
+          var shapeObj = getShapeObj(card.shape);
+          var sizeObj = getSizeObj(card.size);
+
+          var wrapper = document.createElement('article');
+          wrapper.className = 'rounded-xl bg-gris-claro p-gutter-md flex flex-col gap-gutter-sm';
+
+          // Header de tarjeta con tipo, mover y eliminar
+          var topRow = document.createElement('div');
+          topRow.className = 'flex items-center justify-between gap-gutter-xs';
+
+          var badge = document.createElement('span');
+          badge.className = 'inline-flex items-center gap-gutter-xs rounded-full bg-light-surface px-gutter-sm py-1';
+          badge.innerHTML = '<span class="w-2.5 h-2.5 rounded-full ' + colorObj.swatch + '"></span>' +
+            '<span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface">' + typeLabel(card.type) + ' · ' + sizeObj.label + '</span>';
+
+          var actions = document.createElement('div');
+          actions.className = 'flex items-center gap-1';
+
+          var btnUp = document.createElement('button');
+          btnUp.type = 'button';
+          btnUp.setAttribute('aria-label', 'Subir tarjeta');
+          btnUp.className = 'w-9 h-9 rounded-full bg-light-surface text-light-on-surface flex items-center justify-center hover:bg-celeste-soft';
+          btnUp.innerHTML = '<svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m18 15-6-6-6 6"/></svg>';
+          btnUp.onclick = function () {
+            if (idx > 0) {
+              var tmp = state.cards[idx - 1];
+              state.cards[idx - 1] = state.cards[idx];
+              state.cards[idx] = tmp;
+              renderEditorCards();
+              updateMiniHero();
+            }
+          };
+
+          var btnDel = document.createElement('button');
+          btnDel.type = 'button';
+          btnDel.setAttribute('aria-label', 'Eliminar tarjeta');
+          btnDel.className = 'w-9 h-9 rounded-full bg-light-surface text-light-on-surface flex items-center justify-center hover:bg-ink hover:text-light-on-primary';
+          btnDel.innerHTML = '<svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6 6 18M6 6l12 12"/></svg>';
+          btnDel.onclick = function () {
+            state.cards.splice(idx, 1);
+            renderEditorCards();
+            updateMiniHero();
+          };
+
+          actions.appendChild(btnUp);
+          actions.appendChild(btnDel);
+          topRow.appendChild(badge);
+          topRow.appendChild(actions);
+          wrapper.appendChild(topRow);
+
+          // Mini preview en vivo de cómo luce esta tarjeta
+          var miniPreview = document.createElement('div');
+          miniPreview.className = shapeObj.cls + ' ' + colorObj.cls + ' p-gutter-md flex flex-col gap-1';
+          if (card.type === 'cifra' && card.metric) {
+            var mEl = document.createElement('span');
+            mEl.className = 'font-display text-display-lg-mobile tabular-nums leading-none';
+            mEl.textContent = card.metric;
+            miniPreview.appendChild(mEl);
+          }
+          var tEl = document.createElement('span');
+          tEl.className = 'font-title text-title-md';
+          tEl.textContent = card.title || 'Título de tarjeta';
+          var bEl = document.createElement('p');
+          bEl.className = 'font-body text-body-sm ' + colorObj.body;
+          bEl.textContent = card.body || '';
+          miniPreview.appendChild(tEl);
+          miniPreview.appendChild(bEl);
+          wrapper.appendChild(miniPreview);
+
+          // Inputs de contenido
+          var fields = document.createElement('div');
+          fields.className = 'flex flex-col gap-gutter-xs';
+
+          if (card.type === 'cifra') {
+            var metricInp = document.createElement('input');
+            metricInp.type = 'text';
+            metricInp.value = card.metric;
+            metricInp.placeholder = 'Cifra (ej. 770+)';
+            metricInp.className = 'w-full rounded-lg border border-light-outline-variant bg-light-surface px-gutter-sm py-2 font-display text-title-lg text-light-on-surface';
+            metricInp.oninput = function (e) {
+              card.metric = e.target.value;
+              mEl.textContent = card.metric;
+            };
+            fields.appendChild(metricInp);
+          }
+
+          var titleInp = document.createElement('input');
+          titleInp.type = 'text';
+          titleInp.value = card.title;
+          titleInp.placeholder = 'Título de la tarjeta';
+          titleInp.className = 'w-full rounded-lg border border-light-outline-variant bg-light-surface px-gutter-sm py-2 font-title text-body-md text-light-on-surface';
+          titleInp.oninput = function (e) {
+            card.title = e.target.value;
+            tEl.textContent = card.title || 'Título de tarjeta';
+          };
+          fields.appendChild(titleInp);
+
+          var bodyInp = document.createElement('textarea');
+          bodyInp.rows = 2;
+          bodyInp.value = card.body;
+          bodyInp.placeholder = card.type === 'lista' ? 'Escribe los puntos separados por salto de línea' : 'Texto de la tarjeta...';
+          bodyInp.className = 'w-full rounded-lg border border-light-outline-variant bg-light-surface px-gutter-sm py-2 font-body text-body-sm text-light-on-surface';
+          bodyInp.oninput = function (e) {
+            card.body = e.target.value;
+            bEl.textContent = card.body;
+          };
+          fields.appendChild(bodyInp);
+
+          if (card.type === 'especie') {
+            var fileInp = document.createElement('input');
+            fileInp.type = 'file';
+            fileInp.accept = 'image/*';
+            fileInp.className = 'hidden';
+            var fileBtn = document.createElement('button');
+            fileBtn.type = 'button';
+            fileBtn.className = 'rounded-lg bg-light-surface px-gutter-sm py-2 font-label text-label-sm text-light-primary text-left';
+            fileBtn.textContent = card.img ? 'Cambiar foto de esta tarjeta' : '+ Subir foto para esta tarjeta';
+            fileBtn.onclick = function () { fileInp.click(); };
+            fileInp.onchange = function (e) {
+              var file = e.target.files && e.target.files[0];
+              if (file) {
+                var reader = new FileReader();
+                reader.onload = function (ev) {
+                  card.img = ev.target.result;
+                  fileBtn.textContent = 'Foto cargada: ' + file.name;
+                };
+                reader.readAsDataURL(file);
+              }
+            };
+            fields.appendChild(fileInp);
+            fields.appendChild(fileBtn);
+          }
+
+          wrapper.appendChild(fields);
+
+          // Selector de Forma
+          var shapeRow = document.createElement('div');
+          shapeRow.className = 'flex flex-col gap-1';
+          shapeRow.innerHTML = '<span class="font-label text-label-sm text-light-on-surface-variant">Forma</span>';
+          var shapePills = document.createElement('div');
+          shapePills.className = 'grid grid-cols-2 gap-1.5';
+          CARD_SHAPES.forEach(function (sh) {
+            var b = document.createElement('button');
+            b.type = 'button';
+            b.className = 'rounded-full py-2 px-gutter-sm font-label text-label-sm transition-colors ' + (card.shape === sh.id ? 'bg-light-primary text-light-on-primary' : 'bg-light-surface text-light-on-surface');
+            b.textContent = sh.label;
+            b.onclick = function () {
+              card.shape = sh.id;
+              renderEditorCards();
+            };
+            shapePills.appendChild(b);
+          });
+          shapeRow.appendChild(shapePills);
+          wrapper.appendChild(shapeRow);
+
+          // Selector de Tamaño
+          var sizeRow = document.createElement('div');
+          sizeRow.className = 'flex flex-col gap-1';
+          sizeRow.innerHTML = '<span class="font-label text-label-sm text-light-on-surface-variant">Tamaño en pantalla</span>';
+          var sizePills = document.createElement('div');
+          sizePills.className = 'grid grid-cols-2 gap-1.5';
+          CARD_SIZES.forEach(function (sz) {
+            var b = document.createElement('button');
+            b.type = 'button';
+            b.className = 'rounded-full py-2 px-gutter-sm font-label text-label-sm transition-colors ' + (card.size === sz.id ? 'bg-light-primary text-light-on-primary' : 'bg-light-surface text-light-on-surface');
+            b.textContent = sz.label;
+            b.onclick = function () {
+              card.size = sz.id;
+              renderEditorCards();
+            };
+            sizePills.appendChild(b);
+          });
+          sizeRow.appendChild(sizePills);
+          wrapper.appendChild(sizeRow);
+
+          // Selector de Color
+          var colorRow = document.createElement('div');
+          colorRow.className = 'flex flex-col gap-1';
+          colorRow.innerHTML = '<span class="font-label text-label-sm text-light-on-surface-variant">Color de tarjeta</span>';
+          var colorSwatches = document.createElement('div');
+          colorSwatches.className = 'flex flex-wrap items-center gap-gutter-sm';
+          CARD_COLORS.forEach(function (co) {
+            var b = document.createElement('button');
+            b.type = 'button';
+            b.setAttribute('aria-label', co.label);
+            b.className = 'w-7 h-7 rounded-full ' + co.swatch + (card.color === co.id ? ' ring-2 ring-offset-2 ring-light-primary' : '');
+            b.onclick = function () {
+              card.color = co.id;
+              renderEditorCards();
+            };
+            colorSwatches.appendChild(b);
+          });
+          colorRow.appendChild(colorSwatches);
+          wrapper.appendChild(colorRow);
+
+          container.appendChild(wrapper);
+        });
+      }
+
+      function renderFullPreview() {
+        var dp = parseDateParts(state.fecha);
+        var theme = HERO_THEMES[state.heroTheme] || HERO_THEMES.ink;
+        var heroBox = document.getElementById('preview-hero-container');
+
+        var imgWrapperClass = 'relative w-full aspect-[4/5] overflow-hidden';
+        if (state.heroStyle === 'oval') {
+          imgWrapperClass = 'relative mx-auto mt-gutter-md w-72 h-80 credia-oval-hero overflow-hidden';
+        } else if (state.heroStyle === 'framed') {
+          imgWrapperClass = 'relative mx-page-margin mt-gutter-md aspect-[16/10] rounded-xl overflow-hidden';
+        }
+
+        heroBox.innerHTML =
+          '<div class="w-full overflow-hidden ' + theme.bg + ' ' + theme.text + '">' +
+            '<div class="' + imgWrapperClass + '">' +
+              '<img src="' + state.heroImg + '" alt="' + (state.titulo || 'Evento CREDIA') + '" class="w-full h-full object-cover" />' +
+              '<div aria-hidden="true" class="absolute inset-0 bg-gradient-to-b ' + theme.scrim + '"></div>' +
+              '<div class="absolute top-gutter-md inset-x-page-margin flex items-start justify-between z-10">' +
+                '<span class="inline-flex items-center gap-1 rounded-full bg-light-surface/95 text-light-on-surface px-gutter-sm py-1 font-label text-label-sm">CREDIA</span>' +
+                '<span class="font-display text-display-black ' + theme.text + ' tabular-nums leading-none">' + dp.day + '</span>' +
+              '</div>' +
+              '<div class="absolute bottom-gutter-md right-page-margin z-10 flex flex-col items-end text-right">' +
+                '<span class="font-label text-label-lg ' + theme.sub + ' tabular-nums">' + dp.year + '</span>' +
+                '<span class="font-headline text-headline-lg-mobile ' + theme.text + ' uppercase leading-none">' + dp.monthName + '</span>' +
+              '</div>' +
+            '</div>' +
+            '<div class="px-page-margin py-gutter-lg flex flex-col gap-gutter-sm">' +
+              '<div class="flex items-center justify-between pb-gutter-sm border-b border-light-outline/30">' +
+                '<span class="font-title text-title-md tabular-nums">' + dp.full + '</span>' +
+                '<span class="font-body text-body-sm ' + theme.sub + '">' + dp.weekday + '</span>' +
+              '</div>' +
+              '<span class="font-mono text-mono-sm ' + theme.sub + '">' + (state.etiqueta || 'Evento ambiental') + '</span>' +
+              '<h2 class="font-headline text-headline-lg-mobile text-balance">' + (state.titulo || 'Sin título') + '</h2>' +
+              '<p class="font-body text-body-md ' + theme.body + ' text-pretty">' + (state.descripcion || '') + '</p>' +
+            '</div>' +
+          '</div>';
+
+        var grid = document.getElementById('preview-cards-grid');
+        grid.innerHTML = '';
+
+        state.cards.forEach(function (card) {
+          var colorObj = getColorObj(card.color);
+          var shapeObj = getShapeObj(card.shape);
+          var sizeObj = getSizeObj(card.size);
+
+          var el = document.createElement('article');
+          el.className = sizeObj.span + ' ' + shapeObj.cls + ' ' + colorObj.cls + ' ' + sizeObj.pad + ' overflow-hidden flex flex-col justify-between gap-gutter-sm';
+
+          var html = '';
+          if (card.type === 'especie') {
+            var imgSrc = card.img || 'https://lh3.googleusercontent.com/aida/ALJJyrCg7anZ3Ma3FT1rtdanZK4q3hJMIIibjAyOXaTjP5c6yFuZ0rquGVOtULxJorchuH2WmWtL-7k7Ty7z7VgvTaVzuFyC-z0P7nnfIGwljf04-B7iELVZFvzkkuOK8MrGDtLaRbwJRaQmm0Lp4AdJSCpPg8BtZeiVRl7HuVCZQ8Cqjjhgd_AFfQE25ZojCr2Xih2VoivyBnHOCurbMueUnK8eSoDsY43ChRdkAhp-ETpVYZsHyxoHcd6n2eYSQ0E';
+            html += '<div class="w-full aspect-[16/10] rounded-lg overflow-hidden bg-light-surface"><img src="' + imgSrc + '" alt="' + card.title + '" class="w-full h-full object-cover" /></div>';
+          }
+          if (card.type === 'cifra' && card.metric) {
+            html += '<span class="font-display text-display-lg-mobile tabular-nums leading-none">' + card.metric + '</span>';
+          }
+          html += '<div class="flex flex-col gap-1">';
+          html += '<h3 class="font-title text-title-md text-balance">' + (card.title || '') + '</h3>';
+
+          if (card.type === 'lista') {
+            var lines = (card.body || '').split('\n').filter(function (x) { return x.trim().length > 0; });
+            html += '<ul class="flex flex-col gap-1 pt-1">';
+            lines.forEach(function (ln, i) {
+              html += '<li class="flex items-start gap-gutter-xs font-body text-body-sm ' + colorObj.body + '"><span class="font-mono text-mono-sm shrink-0">' + (i + 1) + '.</span><span>' + ln + '</span></li>';
+            });
+            html += '</ul>';
+          } else {
+            html += '<p class="font-body text-body-sm ' + colorObj.body + ' text-pretty">' + (card.body || '') + '</p>';
+          }
+          html += '</div>';
+
+          if (card.type === 'reto') {
+            html += '<span class="inline-flex items-center justify-center rounded-full bg-light-surface text-light-on-surface px-gutter-md py-2 font-label text-label-sm self-start">Aceptar reto</span>';
+          }
+
+          el.innerHTML = html;
+          grid.appendChild(el);
+        });
+      }
+
+      function setMode(mode) {
+        state.mode = mode;
+        var panelEditor = document.getElementById('panel-editor');
+        var panelPreview = document.getElementById('panel-preview');
+        var tabConfig = document.getElementById('tab-configurar');
+        var tabPreview = document.getElementById('tab-preview');
+        var footerLabel = document.getElementById('footer-preview-label');
+
+        if (mode === 'preview') {
+          renderFullPreview();
+          panelEditor.classList.add('hidden');
+          panelPreview.classList.remove('hidden');
+          panelPreview.classList.add('flex');
+          tabPreview.className = 'rounded-full bg-light-primary text-light-on-primary py-2 px-gutter-md min-h-10 transition-colors duration-state-change';
+          tabConfig.className = 'rounded-full text-light-on-surface-variant py-2 px-gutter-md min-h-10 transition-colors duration-state-change hover:text-light-on-surface';
+          tabPreview.setAttribute('aria-selected', 'true');
+          tabConfig.setAttribute('aria-selected', 'false');
+          footerLabel.textContent = 'Seguir editando';
+        } else {
+          panelPreview.classList.add('hidden');
+          panelPreview.classList.remove('flex');
+          panelEditor.classList.remove('hidden');
+          tabConfig.className = 'rounded-full bg-light-primary text-light-on-primary py-2 px-gutter-md min-h-10 transition-colors duration-state-change';
+          tabPreview.className = 'rounded-full text-light-on-surface-variant py-2 px-gutter-md min-h-10 transition-colors duration-state-change hover:text-light-on-surface';
+          tabConfig.setAttribute('aria-selected', 'true');
+          tabPreview.setAttribute('aria-selected', 'false');
+          footerLabel.textContent = 'Vista previa';
+        }
+      }
+
+      // Listeners de campos principales
+      inputFecha.addEventListener('change', function (e) {
+        state.fecha = e.target.value || '2027-12-08';
+        updateMiniHero();
+      });
+      inputEtiqueta.addEventListener('input', function (e) {
+        state.etiqueta = e.target.value;
+        updateMiniHero();
+      });
+      inputTitulo.addEventListener('input', function (e) {
+        state.titulo = e.target.value;
+        updateMiniHero();
+      });
+      inputDesc.addEventListener('input', function (e) {
+        state.descripcion = e.target.value;
+      });
+
+      // Subir imagen del dispositivo
+      btnUploadHero.addEventListener('click', function () {
+        inputHeroFile.click();
+      });
+      inputHeroFile.addEventListener('change', function (e) {
+        var file = e.target.files && e.target.files[0];
+        if (file) {
+          heroFileName.textContent = file.name;
+          var reader = new FileReader();
+          reader.onload = function (ev) {
+            state.heroImg = ev.target.result;
+            updateMiniHero();
+          };
+          reader.readAsDataURL(file);
+        }
+      });
+
+      // Galería rápida CREDIA
+      document.querySelectorAll('.preset-img-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          state.heroImg = btn.getAttribute('data-preset-img');
+          document.querySelectorAll('.preset-img-btn').forEach(function (b) {
+            b.classList.remove('ring-2', 'ring-light-primary');
+          });
+          btn.classList.add('ring-2', 'ring-light-primary');
+          heroFileName.textContent = 'Imagen seleccionada de galería CREDIA';
+          updateMiniHero();
+        });
+      });
+
+      // Tema de color de portada
+      document.querySelectorAll('.hero-theme-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          state.heroTheme = btn.getAttribute('data-hero-theme');
+          document.querySelectorAll('.hero-theme-btn').forEach(function (b) {
+            b.classList.remove('ring-2', 'ring-offset-2', 'ring-light-primary');
+          });
+          btn.classList.add('ring-2', 'ring-offset-2', 'ring-light-primary');
+        });
+      });
+
+      // Estilo visual de portada
+      document.querySelectorAll('.hero-style-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          state.heroStyle = btn.getAttribute('data-hero-style');
+          document.querySelectorAll('.hero-style-btn').forEach(function (b) {
+            b.classList.remove('bg-light-primary', 'text-light-on-primary');
+            b.classList.add('bg-light-surface', 'text-light-on-surface');
+          });
+          btn.classList.remove('bg-light-surface', 'text-light-on-surface');
+          btn.classList.add('bg-light-primary', 'text-light-on-primary');
+        });
+      });
+
+      // Agregar nueva tarjeta de cualquier tipo
+      document.querySelectorAll('.add-card-type-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var t = btn.getAttribute('data-add-type');
+          var defaults = {
+            sabias: { title: '¿Sabías que...?', body: 'Dato curioso ambiental sobre esta celebración.', metric: '', color: 'ink', shape: 'rounded', size: 'full' },
+            cifra: { title: 'Impacto local', body: 'Comunidades participantes este año.', metric: '120+', color: 'celeste-soft', shape: 'oval', size: '6' },
+            info: { title: 'Redes de vida', body: 'Polinizadores y bosques conectados para el equilibrio hídrico.', metric: '', color: 'gris', shape: 'rounded', size: 'full' },
+            lista: { title: '¿Cómo podemos ayudar?', body: 'Cuida el agua en tu hogar\nRespeta los senderos\nComparte esta fecha', metric: '', color: 'verde-soft', shape: 'editorial', size: 'full' },
+            especie: { title: 'Especie destacada', body: 'Guacamaya Roja (Ara macao), ave nacional de Honduras.', metric: '', color: 'gris', shape: 'rounded', size: 'full' },
+            reto: { title: 'Reto de observación', body: 'Dedica 5 minutos hoy a observar aves o mariposas cercanas.', metric: '', color: 'celeste', shape: 'capsule', size: 'full' }
+          };
+          var d = defaults[t] || defaults.info;
+          state.cards.push({
+            id: nextCardId++,
+            type: t,
+            title: d.title,
+            body: d.body,
+            metric: d.metric,
+            img: '',
+            shape: d.shape,
+            size: d.size,
+            color: d.color
+          });
+          renderEditorCards();
+          updateMiniHero();
+        });
+      });
+
+      // Tabs y botón footer
+      document.getElementById('tab-configurar').addEventListener('click', function () { setMode('editor'); });
+      document.getElementById('tab-preview').addEventListener('click', function () { setMode('preview'); });
+      document.getElementById('btn-toggle-preview-footer').addEventListener('click', function () {
+        setMode(state.mode === 'editor' ? 'preview' : 'editor');
+      });
+
+      // Guardar evento
+      document.getElementById('btn-guardar-evento').addEventListener('click', function () {
+        var toast = document.getElementById('save-toast');
+        toast.classList.remove('hidden');
+        setTimeout(function () {
+          toast.classList.add('hidden');
+        }, 4000);
+      });
+
+      updateMiniHero();
+      renderEditorCards();
+    })();
+  </script>
+
+
+</body></html>

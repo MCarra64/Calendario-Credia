@@ -1,0 +1,632 @@
+<!DOCTYPE html><html lang="es"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CREDIA — Hoy en la Naturaleza</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'azul': '#2B88D9',
+        'celeste': '#80D2F2',
+        'verde': '#A2BF39',
+        'verde-oliva': '#A2A63C',
+        'gris-claro': '#F2F2F2',
+        'azul-soft': '#EAF1FF',
+        'celeste-soft': '#DEF4FF',
+        'verde-soft': '#FAFFE4',
+        'ink': '#151C25',
+        'light-primary': '#0061A4',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#D1E4FF',
+        'light-on-primary-container': '#001D36',
+        'light-secondary': '#526600',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#D0EF64',
+        'light-on-secondary-container': '#171E00',
+        'light-tertiary': '#006781',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#B9EAFF',
+        'light-on-tertiary-container': '#001F29',
+        'light-surface': '#FFFFFF',
+        'light-on-surface': '#1A1C1C',
+        'light-surface-container-low': '#FCFCFC',
+        'light-surface-container': '#F2F2F2',
+        'light-surface-container-high': '#E2E2E2',
+        'light-on-surface-variant': '#454747',
+        'light-outline': '#767777',
+        'light-outline-variant': '#C6C6C7',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '16px',
+        'md': '20px',
+        'lg': '24px',
+        'xl': '32px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '40px',
+        'page-margin': '20px',
+      },
+      fontFamily: {
+        'display': ['"Poppins"', 'sans-serif'],
+        'headline': ['"Poppins"', 'sans-serif'],
+        'title': ['"Poppins"', 'sans-serif'],
+        'body': ['"Poppins"', 'sans-serif'],
+        'label': ['"Poppins"', 'sans-serif'],
+        'mono': ['"Poppins"', 'monospace'],
+      },
+      fontSize: {
+        'display-black': ['56px', { lineHeight: '58px', letterSpacing: '-1.5px', fontWeight: '900' }],
+        'display-black-mobile': ['32px', { lineHeight: '36px', letterSpacing: '-0.8px', fontWeight: '900' }],
+        'display-lg': ['48px', { lineHeight: '52px', letterSpacing: '-1px', fontWeight: '800' }],
+        'display-lg-mobile': ['30px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '800' }],
+        'headline-lg': ['34px', { lineHeight: '40px', letterSpacing: '-0.6px', fontWeight: '800' }],
+        'headline-lg-mobile': ['26px', { lineHeight: '32px', letterSpacing: '-0.4px', fontWeight: '800' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '-0.1px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '-0.1px', fontWeight: '700' }],
+        'body-md': ['15px', { lineHeight: '23px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '19px', letterSpacing: '0px', fontWeight: '300' }],
+        'label-lg': ['14px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.3px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.4px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '260ms',
+        'surface-exit': '160ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&amp;display=swap" rel="stylesheet">
+  <style>
+    html, body {
+      font-family: 'Poppins', sans-serif;
+    }
+    .credia-vertical-mes {
+      writing-mode: vertical-rl;
+      transform: rotate(180deg);
+    }
+  </style>
+</head>
+<body class="bg-ink text-light-on-primary font-body antialiased">
+  <!-- Mobile App Shell (390px centered frame on desktop, full width on phone) -->
+  <div class="min-h-[884px] max-w-md mx-auto bg-ink relative overflow-x-hidden flex flex-col" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- 1. PORTADA PROTAGONISTA FULL-BLEED (Como DetalleEfemeride: foto grande + CREDIA + día 8 + 2027/Diciembre) -->
+    <header class="relative w-full overflow-hidden bg-ink text-light-on-primary">
+      <div class="relative w-full aspect-[4/5] overflow-hidden">
+        <img id="hero-imagen" src="https://lh3.googleusercontent.com/aida/ALJJyrAIQL-6ymHXJwgq4f5rlj3SCisIUwKCU7yJbIcZC3ZDgU5Aw7Ao-0tvsknM-kycE6apmYcjAmun2n8S3KkqxDmfdQFFqlPpwxfNaaGDBRBofDEk5h62GDJuDVc32lvdwYQnnf5h6Ez908CEjkE5RzFt5UDgHELCCacMLpwJtJcIUY6IGBOF3qDqbyJsN3mgWCCUCTVaHIx_5yp-yJY-XI2t8_2IWZWTqcq2HcPjHtjcarm9yDAeGy31Owao9jVR" alt="Bosque nublado tropical de Pico Bonito en Honduras" class="w-full h-full object-cover">
+        <div aria-hidden="true" class="absolute inset-0 bg-gradient-to-b from-ink/45 via-transparent to-ink"></div>
+
+        <!-- Círculo azul con opacidad detrás del número en la esquina -->
+        <div aria-hidden="true" class="absolute -top-10 -right-10 w-36 h-36 rounded-full bg-azul/35"></div>
+
+        <!-- Barra superior flotante: CREDIA (izq) + Día gigante 8 (der) -->
+        <div class="absolute top-0 inset-x-0 px-page-margin pt-gutter-lg flex items-start justify-between gap-gutter-md z-10">
+          <div class="inline-flex items-center gap-gutter-xs rounded-full bg-light-surface/95 text-light-on-surface pl-2 pr-gutter-md py-1.5">
+            <span class="flex items-center justify-center w-7 h-7 rounded-full bg-celeste-soft shrink-0">
+              <svg class="w-4 h-4" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+                <path d="M15.5 16C12 9 4.5 6.5 4 12.5C3.6 17 9.5 18.5 15.5 16Z" fill="#2B88D9"></path>
+                <path d="M16.5 16C20 9 27.5 6.5 28 12.5C28.4 17 22.5 18.5 16.5 16Z" fill="#80D2F2"></path>
+                <path d="M15.5 16.8C11.5 17.8 6.5 21 8.5 24.8C10.2 28 14.2 23.5 15.5 16.8Z" fill="#80D2F2"></path>
+                <path d="M16.5 16.8C20.5 17.8 25.5 21 23.5 24.8C21.8 28 17.8 23.5 16.5 16.8Z" fill="#2B88D9"></path>
+                <path d="M16 11V24" stroke="#151C25" stroke-width="1.6" stroke-linecap="round"></path>
+              </svg>
+            </span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface leading-none">CREDIA</span>
+          </div>
+
+          <span id="hero-dia-gigante" data-design-text-token="display-black" class="font-display text-display-black text-light-on-primary tabular-nums leading-none drop-shadow">8</span>
+        </div>
+
+        <!-- Año y Mes en la esquina inferior derecha de la foto (como 2027 / Mayo) -->
+        <div class="absolute bottom-gutter-md right-page-margin z-10 flex flex-col items-end text-right">
+          <span id="hero-anio" data-design-text-token="label-lg" class="font-label text-label-lg text-celeste tabular-nums">2027</span>
+          <span id="hero-mes" data-design-text-token="headline-lg-mobile" class="font-headline text-headline-lg-mobile text-light-on-primary uppercase tracking-tight leading-none">Diciembre</span>
+        </div>
+      </div>
+
+      <!-- Banda inferior de fecha + tarjeta de saludo/efeméride + widget destacado (como Nintendo Today) -->
+      <div class="px-page-margin pt-gutter-sm pb-gutter-lg flex flex-col gap-gutter-md">
+        <!-- Fila fecha: icono calendario + 08/12/2027 + Miércoles -->
+        <div class="flex items-center justify-between gap-gutter-md pb-gutter-sm border-b border-light-outline/30">
+          <div class="flex items-center gap-gutter-sm">
+            <svg class="w-5 h-5 text-celeste shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="3.5" y="5" width="17" height="15.5" rx="3"></rect>
+              <path d="M8 3.5V6.5M16 3.5V6.5M3.5 10h17"></path>
+            </svg>
+            <span id="hero-fecha-completa" data-design-text-token="title-md" class="font-title text-title-md text-light-on-primary tabular-nums">08/12/2027</span>
+          </div>
+          <span id="hero-dia-semana" data-design-text-token="body-sm" class="font-body text-body-sm text-celeste">Miércoles</span>
+        </div>
+
+        <!-- Titular protagonista de la efeméride -->
+        <div class="flex flex-col gap-gutter-xs">
+          <span id="hero-etiqueta-tema" data-design-text-token="mono-sm" class="font-mono text-mono-sm text-celeste">Celebración ambiental de hoy</span>
+          <h1 id="hero-titulo" data-component-id="typography-display" data-component-type="typography" data-component-variant="display" data-design-text-token="headline-lg-mobile" class="font-headline text-headline-lg-mobile text-light-on-primary text-balance">
+            Día del Bosque Nublado del Caribe
+          </h1>
+          <p id="hero-introduccion" data-component-id="typography-body" data-component-type="typography" data-component-variant="body" data-design-text-token="body-md" class="font-body text-body-md text-gris-claro text-pretty">
+            En las montañas de Atlántida, la neblina atrapada por los árboles alimenta los ríos que dan vida a La Ceiba y al Corredor Biológico del Caribe Hondureño.
+          </p>
+        </div>
+
+        <!-- Widget compacto estilo tarjeta "Hello! PIKMIN" de Nintendo Today -->
+        <a href="#contenido-educativo" id="btn-descubrir" class="rounded-xl bg-light-surface text-light-on-surface overflow-hidden grid grid-cols-12 items-center transition-transform duration-state-change hover:scale-[1.01]">
+          <div class="col-span-5 aspect-[16/10] bg-gris-claro overflow-hidden">
+            <img id="widget-especie-img" src="https://lh3.googleusercontent.com/aida/ALJJyrCg7anZ3Ma3FT1rtdanZK4q3hJMIIibjAyOXaTjP5c6yFuZ0rquGVOtULxJorchuH2WmWtL-7k7Ty7z7VgvTaVzuFyC-z0P7nnfIGwljf04-B7iELVZFvzkkuOK8MrGDtLaRbwJRaQmm0Lp4AdJSCpPg8BtZeiVRl7HuVCZQ8Cqjjhgd_AFfQE25ZojCr2Xih2VoivyBnHOCurbMueUnK8eSoDsY43ChRdkAhp-ETpVYZsHyxoHcd6n2eYSQ0E" alt="Especie destacada" class="w-full h-full object-cover">
+          </div>
+          <div class="col-span-7 px-gutter-md py-gutter-sm flex items-center justify-between gap-gutter-xs">
+            <div class="flex flex-col">
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-primary">Especie de hoy</span>
+              <span id="widget-especie-nombre" data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Morpho Azul</span>
+            </div>
+            <span class="w-8 h-8 rounded-full bg-verde text-light-on-surface flex items-center justify-center shrink-0" aria-hidden="true">
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M5 12h14M12 5l7 7-7 7"></path>
+              </svg>
+            </span>
+          </div>
+        </a>
+      </div>
+    </header>
+
+    <!-- 3. FEED EDITORIAL VERTICAL ESTILO NINTENDO TODAY (TARJETAS RECTANGULARES A SANGRE) -->
+    <main id="contenido-educativo" class="flex-1 flex flex-col gap-gutter-md bg-gris-claro pt-gutter-md pb-28">
+
+      <!-- Tarjeta 1: ¿Qué se celebra? (Foto rectangular + banda inferior oscura) -->
+      <article class="bg-ink text-light-on-primary overflow-hidden">
+        <div class="relative aspect-[16/10] overflow-hidden">
+          <img id="feed-que-img" src="https://lh3.googleusercontent.com/aida/ALJJyrCHPMY3GiXjGyrUlOJbMLwVvAu0EdOOzICCwjAGTww152XGcs25VRtI22t3WgYY0R7OAXRE75SuWf849govCWJdcSVCRJWTmZvUtPlVLdt3KBkY9NZLTQRHjqH6m4HUb4yijwETK6JiSQ5SaLLkHchwkQTsAMXN4zXYTzvaIYpwN3Gu2ANlBqvN885m9q6-hwjNsCWsKp24BQ-rUL_zArL-Te_gF2sHUUv1yZOKoxwsP3lKCWE7SC3sNm6uoUFQDOejoA" alt="Bosque nublado" class="w-full h-full object-cover">
+          <span class="absolute top-gutter-sm left-page-margin rounded-md bg-light-primary text-light-on-primary px-gutter-sm py-1 font-mono text-mono-sm">¿Qué se celebra?</span>
+        </div>
+        <div class="px-page-margin py-gutter-md flex flex-col gap-gutter-xs">
+          <span id="badge-ubicacion" data-design-text-token="mono-sm" class="font-mono text-mono-sm text-celeste">Corredor Biológico del Caribe</span>
+          <h2 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-primary">Sobre esta fecha ambiental</h2>
+          <p id="texto-que-se-celebra" data-design-text-token="body-sm" class="font-body text-body-sm text-gris-claro text-pretty">
+            Cada 8 de diciembre destacamos la importancia de los bosques nublados del Caribe hondureño, ecosistemas de montaña donde la humedad constante da origen a ríos y manantiales.
+          </p>
+        </div>
+      </article>
+
+      <!-- Tarjeta 2: ¿Por qué es importante? -->
+      <article class="bg-light-surface text-light-on-surface px-page-margin py-gutter-lg flex flex-col gap-gutter-md">
+        <div class="flex items-center justify-between gap-gutter-sm">
+          <h2 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface">¿Por qué es importante?</h2>
+          <span class="rounded-md bg-verde text-light-on-surface px-gutter-sm py-0.5 font-mono text-mono-sm">Claves</span>
+        </div>
+        <div class="flex flex-col gap-gutter-sm">
+          <div class="rounded-lg bg-celeste-soft p-gutter-md flex flex-col gap-1">
+            <h3 id="imp-titulo-1" data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Fábrica de agua</h3>
+            <p id="imp-desc-1" data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Abastece las cuencas hidrográficas de La Ceiba y comunidades vecinas.</p>
+          </div>
+          <div class="rounded-lg bg-verde-soft p-gutter-md flex flex-col gap-1">
+            <h3 id="imp-titulo-2" data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Refugio endémico</h3>
+            <p id="imp-desc-2" data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Protege anfibios, orquídeas y aves que solo habitan en bosques de altura.</p>
+          </div>
+          <div class="rounded-lg bg-azul-soft p-gutter-md flex flex-col gap-1">
+            <h3 id="imp-titulo-3" data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Regulación térmica</h3>
+            <p id="imp-desc-3" data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Estabiliza el clima local y previene deslizamientos en época lluviosa.</p>
+          </div>
+        </div>
+      </article>
+
+      <!-- Tarjeta 3: ¿Sabías que...? (Bloque llamativo estilo Estrella de la fortuna) -->
+      <article class="bg-light-primary text-light-on-primary px-page-margin py-gutter-lg flex flex-col gap-gutter-sm">
+        <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-celeste-soft">¿Sabías que...?</span>
+        <p id="texto-sabias-que" data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-primary text-pretty">
+          Un solo árbol cubierto de musgos y bromelias en Pico Bonito puede capturar cientos de litros de agua directamente de la neblina cada mes.
+        </p>
+      </article>
+
+      <!-- Tarjeta 4: Especie o elemento natural destacado (Full-bleed rectangular) -->
+      <article class="bg-light-surface text-light-on-surface overflow-hidden">
+        <div class="relative aspect-[16/10] overflow-hidden">
+          <img id="especie-imagen" src="https://lh3.googleusercontent.com/aida/ALJJyrCg7anZ3Ma3FT1rtdanZK4q3hJMIIibjAyOXaTjP5c6yFuZ0rquGVOtULxJorchuH2WmWtL-7k7Ty7z7VgvTaVzuFyC-z0P7nnfIGwljf04-B7iELVZFvzkkuOK8MrGDtLaRbwJRaQmm0Lp4AdJSCpPg8BtZeiVRl7HuVCZQ8Cqjjhgd_AFfQE25ZojCr2Xih2VoivyBnHOCurbMueUnK8eSoDsY43ChRdkAhp-ETpVYZsHyxoHcd6n2eYSQ0E" alt="Mariposa Morpho Azul" class="w-full h-full object-cover">
+          <span class="absolute top-gutter-sm left-page-margin rounded-md bg-verde text-light-on-surface px-gutter-sm py-1 font-mono text-mono-sm">Especie destacada</span>
+        </div>
+        <div class="px-page-margin py-gutter-md flex flex-col gap-1">
+          <span id="especie-cientifico" data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-primary">Morpho menelaus</span>
+          <h2 id="especie-nombre" data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface">Mariposa Morpho Azul</h2>
+          <p id="especie-descripcion" data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant text-pretty">
+            Sus alas azul metálico carecen de pigmento azul: microscópicas escamas refractan la luz solar como un prisma del bosque.
+          </p>
+        </div>
+      </article>
+
+      <!-- Tarjeta 5: ¿Cómo podemos ayudar? -->
+      <article id="titulo-ayudar" class="bg-light-surface text-light-on-surface px-page-margin py-gutter-lg flex flex-col gap-gutter-sm">
+        <h2 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface">¿Cómo podemos ayudar?</h2>
+        <ul class="flex flex-col gap-gutter-xs">
+          <li class="flex items-start gap-gutter-sm rounded-lg bg-gris-claro p-gutter-md">
+            <span class="w-6 h-6 rounded-full bg-verde text-light-on-surface flex items-center justify-center font-mono text-mono-sm shrink-0">1</span>
+            <span id="ayuda-1" data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface">Cuida el agua en casa y evita contaminar quebradas y ríos locales.</span>
+          </li>
+          <li class="flex items-start gap-gutter-sm rounded-lg bg-gris-claro p-gutter-md">
+            <span class="w-6 h-6 rounded-full bg-celeste text-light-on-surface flex items-center justify-center font-mono text-mono-sm shrink-0">2</span>
+            <span id="ayuda-2" data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface">Respeta los senderos señalizados al visitar áreas protegidas.</span>
+          </li>
+          <li class="flex items-start gap-gutter-sm rounded-lg bg-gris-claro p-gutter-md">
+            <span class="w-6 h-6 rounded-full bg-light-primary text-light-on-primary flex items-center justify-center font-mono text-mono-sm shrink-0">3</span>
+            <span id="ayuda-3" data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface">Comparte el valor del bosque nublado con tu familia y escuela.</span>
+          </li>
+        </ul>
+      </article>
+
+      <!-- Tarjeta 6: Actividad o acción ambiental del día -->
+      <article class="bg-celeste text-light-on-surface px-page-margin py-gutter-lg flex flex-col gap-gutter-md">
+        <div class="flex flex-col gap-1">
+          <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-ink">Actividad del día</span>
+          <h2 id="accion-titulo" data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface">Observa 3 especies hoy</h2>
+          <p id="accion-descripcion" data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface text-pretty">
+            Dedica 5 minutos hoy a observar aves, mariposas o plantas en tu entorno y registra lo que descubras.
+          </p>
+        </div>
+        <button id="btn-reto-movil" type="button" class="w-full rounded-full bg-ink text-light-on-primary px-gutter-lg py-3 min-h-11 font-label text-label-lg">
+          <span id="texto-reto-movil" data-design-text-token="label-lg" class="font-label text-label-lg">Aceptar reto del día</span>
+        </button>
+      </article>
+
+    </main>
+
+    <!-- NAVEGACIÓN INFERIOR (3 pestañas limpias como en Nintendo Today: Hoy, Calendario, Explorar) -->
+    <nav aria-label="Navegación principal" class="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-md z-30 bg-ink border-t border-light-outline/30 px-gutter-md py-gutter-sm">
+      <ul class="grid grid-cols-3 items-center gap-gutter-xs">
+        <li>
+          <a href="#contenido-educativo" aria-current="page" class="flex flex-col items-center justify-center gap-1 py-1.5 rounded-lg text-celeste">
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M4 10.5 12 4l8 6.5V20a1 1 0 0 1-1 1h-4.5v-5.5a2.5 2.5 0 0 0-5 0V21H5a1 1 0 0 1-1-1v-9.5Z"></path>
+            </svg>
+            <span data-design-text-token="mono-sm" class="font-label text-mono-sm">Hoy</span>
+          </a>
+        </li>
+
+        <li>
+          <a href="../calendario/Calendario.html" class="flex flex-col items-center justify-center gap-1 py-1.5 rounded-lg text-gris-claro hover:text-celeste">
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="3.5" y="5" width="17" height="15.5" rx="3"></rect>
+              <path d="M8 3.5V6.5M16 3.5V6.5M3.5 10h17"></path>
+              <circle cx="12" cy="15" r="1.5"></circle>
+            </svg>
+            <span data-design-text-token="mono-sm" class="font-label text-mono-sm">Calendario</span>
+          </a>
+        </li>
+
+        <li>
+          <a href="../detalle-efemeride/DetalleEfemeride.html" class="flex flex-col items-center justify-center gap-1 py-1.5 rounded-lg text-gris-claro hover:text-celeste">
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="8.5"></circle>
+              <polygon points="15.5 8.5 13.5 13.5 8.5 15.5 10.5 10.5 15.5 8.5"></polygon>
+            </svg>
+            <span data-design-text-token="mono-sm" class="font-label text-mono-sm">Explorar</span>
+          </a>
+        </li>
+      </ul>
+    </nav>
+
+  </div>
+
+  <!-- BASE DE DATOS ESTRUCTURADA DE EFEMÉRIDES -->
+  <script data-stitch-original-script="ed0bb6f3dddb1bd6===../../images/hero_caribbean_forest.jpg|||95160cd593855b11===../../images/explore_activities_trail.jpg|||3b7c337f9bf5bc95===../../images/species_blue_morpho.jpg|||a8cb5e9169e4c8d5===../../images/efemeride_abejas.jpg|||458b15c140f9254e===../../images/biodiversity_orquidea_honduras.jpg|||458b15c140f9254e===../../images/biodiversity_orquidea_honduras.jpg|||44b95e64ea581591===../../images/efemeride_mono.jpg|||55397e4fbfb3ff99===../../images/biodiversity_guacamaya_roja.jpg|||55397e4fbfb3ff99===../../images/biodiversity_guacamaya_roja.jpg|||4138896dd5477564===../../images/efemeride_agua.jpg|||ed0bb6f3dddb1bd6===../../images/hero_caribbean_forest.jpg|||0629d9917b30e7af===../../images/explore_biodiversity_bird.jpg|||95160cd593855b11===../../images/explore_activities_trail.jpg|||2131b6ea039e33e3===../../images/explore_resources_booklet.jpg|||55397e4fbfb3ff99===../../images/biodiversity_guacamaya_roja.jpg">
+    (function () {
+      var MESES = ['Enero', 'Febrero', 'Marzo', 'Abril', 'Mayo', 'Junio', 'Julio', 'Agosto', 'Septiembre', 'Octubre', 'Noviembre', 'Diciembre'];
+      var MESES_CORTOS = ['ENE', 'FEB', 'MAR', 'ABR', 'MAY', 'JUN', 'JUL', 'AGO', 'SEP', 'OCT', 'NOV', 'DIC'];
+      var DIAS_SEMANA = ['Domingo', 'Lunes', 'Martes', 'Miércoles', 'Jueves', 'Viernes', 'Sábado'];
+
+      var TEMAS_CROMATICOS = {
+        azul: { emblema: 'bg-azul' },
+        verde: { emblema: 'bg-verde-oliva' },
+        celeste: { emblema: 'bg-azul' },
+        oliva: { emblema: 'bg-verde-oliva' }
+      };
+
+      var EFEMERIDES_DB = {
+        '12-08': {
+          categoria: 'Efeméride del día',
+          etiqueta: 'Celebración ambiental de hoy',
+          titulo: 'Día del Bosque Nublado del Caribe',
+          ubicacion: 'Corredor Biológico del Caribe · Atlántida',
+          introduccion: 'En las montañas de Atlántida, la neblina atrapada por los árboles alimenta los ríos que dan vida a La Ceiba y al Corredor Biológico del Caribe Hondureño.',
+          imagenPrincipal: 'https://lh3.googleusercontent.com/aida/ALJJyrAIQL-6ymHXJwgq4f5rlj3SCisIUwKCU7yJbIcZC3ZDgU5Aw7Ao-0tvsknM-kycE6apmYcjAmun2n8S3KkqxDmfdQFFqlPpwxfNaaGDBRBofDEk5h62GDJuDVc32lvdwYQnnf5h6Ez908CEjkE5RzFt5UDgHELCCacMLpwJtJcIUY6IGBOF3qDqbyJsN3mgWCCUCTVaHIx_5yp-yJY-XI2t8_2IWZWTqcq2HcPjHtjcarm9yDAeGy31Owao9jVR',
+          imagenAlt: 'Bosque nublado tropical de Pico Bonito en Honduras',
+          imagenSecundaria: 'https://lh3.googleusercontent.com/aida/ALJJyrCHPMY3GiXjGyrUlOJbMLwVvAu0EdOOzICCwjAGTww152XGcs25VRtI22t3WgYY0R7OAXRE75SuWf849govCWJdcSVCRJWTmZvUtPlVLdt3KBkY9NZLTQRHjqH6m4HUb4yijwETK6JiSQ5SaLLkHchwkQTsAMXN4zXYTzvaIYpwN3Gu2ANlBqvN885m9q6-hwjNsCWsKp24BQ-rUL_zArL-Te_gF2sHUUv1yZOKoxwsP3lKCWE7SC3sNm6uoUFQDOejoA',
+          temaCromatico: 'azul',
+          queSeCelebra: 'Cada 8 de diciembre destacamos la importancia de los bosques nublados del Caribe hondureño, ecosistemas de montaña donde la humedad constante da origen a ríos y manantiales.',
+          sabiasQue: 'Un solo árbol cubierto de musgos y bromelias en Pico Bonito puede capturar cientos de litros de agua directamente de la neblina cada mes.',
+          importancia: [
+            { titulo: 'Fábrica de agua', desc: 'Abastece las cuencas hidrográficas de La Ceiba y comunidades vecinas.' },
+            { titulo: 'Refugio endémico', desc: 'Protege anfibios, orquídeas y aves que solo habitan en bosques de altura.' },
+            { titulo: 'Regulación térmica', desc: 'Estabiliza el clima local y previene deslizamientos en época lluviosa.' }
+          ],
+          especie: {
+            nombre: 'Mariposa Morpho Azul',
+            cientifico: 'Morpho menelaus',
+            descripcion: 'Sus alas azul metálico carecen de pigmento azul: microscópicas escamas refractan la luz solar como un prisma del bosque.',
+            imagen: 'https://lh3.googleusercontent.com/aida/ALJJyrCg7anZ3Ma3FT1rtdanZK4q3hJMIIibjAyOXaTjP5c6yFuZ0rquGVOtULxJorchuH2WmWtL-7k7Ty7z7VgvTaVzuFyC-z0P7nnfIGwljf04-B7iELVZFvzkkuOK8MrGDtLaRbwJRaQmm0Lp4AdJSCpPg8BtZeiVRl7HuVCZQ8Cqjjhgd_AFfQE25ZojCr2Xih2VoivyBnHOCurbMueUnK8eSoDsY43ChRdkAhp-ETpVYZsHyxoHcd6n2eYSQ0E',
+            imagenAlt: 'Mariposa Morpho Azul sobre hoja verde'
+          },
+          ayudar: [
+            'Cuida el agua en casa y evita contaminar quebradas y ríos locales.',
+            'Respeta los senderos señalizados al visitar áreas protegidas.',
+            'Comparte el valor del bosque nublado con tu familia y escuela.'
+          ],
+          accion: {
+            titulo: 'Observa 3 especies hoy',
+            descripcion: 'Dedica 5 minutos hoy a observar aves, mariposas o plantas en tu entorno y registra lo que descubras.',
+            etiqueta: 'Aceptar reto del día'
+          }
+        },
+        '05-20': {
+          categoria: 'Efeméride mundial',
+          etiqueta: 'Celebración ambiental de hoy',
+          titulo: 'Día Mundial de las Abejas',
+          ubicacion: 'Polinizadores de Honduras',
+          introduccion: 'Las abejas nativas sin aguijón y polinizadores silvestres sostienen la reproducción de bosques tropicales y cultivos locales en todo el Caribe hondureño.',
+          imagenPrincipal: 'https://lh3.googleusercontent.com/aida/ALJJyrBA4VT8aIQlEgDMqYUJXg8kbDkk1L6NUUpzcZHM19aisNckiJaXOJK1O7jQdJQ23AggMEvR9e1b5RSwoO6F5g6i6o9MhcUdxPwyIEmMZ9X91Euj2QuQTINueGvHP5BDiHoeJWlQmt3eIKBKpVf8nWLS4OeezVTjSlCE_hXx63F6PdlPBG0R8UVPBPWkz13SfnUqpWTq0Nnk7Hyhy60MXhj98u6VDS4VAsQvDGVuWI5zRTOfTVBS3v0S7LI',
+          imagenAlt: 'Abeja polinizando una flor silvestre tropical en Honduras',
+          imagenSecundaria: 'https://lh3.googleusercontent.com/aida/ALJJyrD3V-1Ga6ZDqbgEiGIkH5eQzbDdpTe2kQExuRxhEAlCY2eAYZX5lsawjCptKl5MN4aVmwvv1xR_iHhxYV91iT5KDpSFAi5fCc6PS2GBrAGsqEug-RgG0jMjcnJeZjXtQyWOu_7CGr7Du56Mi_RMNzMoeg-a1us183s2Rqh1aG7yJGiyZ0N8sUT4FcpV2lee9aSaI2WnqTilFEp7SENrtbfIgkyItvYHUQZkfwo1Ze1y_JdysYZzPuDPg-BhFIi02ajgc8EbiNFRtg',
+          temaCromatico: 'oliva',
+          queSeCelebra: 'El 20 de mayo conmemoramos el papel vital de las abejas y otros polinizadores en la seguridad alimentaria y la salud de los ecosistemas naturales.',
+          sabiasQue: 'En Honduras habitan decenas de especies de abejas nativas sin aguijón, conocidas como meliponas, cuidadas desde tiempos ancestrales.',
+          importancia: [
+            { titulo: 'Polinización vital', desc: 'Más del 75% de los cultivos alimentarios dependen en algún grado de polinizadores.' },
+            { titulo: 'Bosques vivos', desc: 'Permiten la reproducción de árboles frutales y flores silvestres del Caribe.' },
+            { titulo: 'Equilibrio ecológico', desc: 'Su presencia indica un ambiente sano y libre de pesticidas dañinos.' }
+          ],
+          especie: {
+            nombre: 'Orquídea Nacional',
+            cientifico: 'Rhyncholaelia digbyana',
+            descripcion: 'Flores como nuestra orquídea nacional dependen de polinizadores nocturnos y diurnos para mantener su diversidad genética.',
+            imagen: 'https://lh3.googleusercontent.com/aida/ALJJyrD3V-1Ga6ZDqbgEiGIkH5eQzbDdpTe2kQExuRxhEAlCY2eAYZX5lsawjCptKl5MN4aVmwvv1xR_iHhxYV91iT5KDpSFAi5fCc6PS2GBrAGsqEug-RgG0jMjcnJeZjXtQyWOu_7CGr7Du56Mi_RMNzMoeg-a1us183s2Rqh1aG7yJGiyZ0N8sUT4FcpV2lee9aSaI2WnqTilFEp7SENrtbfIgkyItvYHUQZkfwo1Ze1y_JdysYZzPuDPg-BhFIi02ajgc8EbiNFRtg',
+            imagenAlt: 'Orquídea nacional de Honduras en rama musgosa'
+          },
+          ayudar: [
+            'Planta flores nativas ricas en néctar y polen en tu jardín o balcón.',
+            'Evita el uso de insecticidas químicos en áreas verdes.',
+            'Coloca un bebedero poco profundo con agua limpia y piedritas para abejas.'
+          ],
+          accion: {
+            titulo: 'Siembra una flor polinizadora',
+            descripcion: 'Elige hoy una planta con flor nativa para atraer abejas y mariposas a tu hogar o centro educativo.',
+            etiqueta: 'Sumarme al reto polinizador'
+          }
+        },
+        '12-14': {
+          categoria: 'Efeméride mundial',
+          etiqueta: 'Celebración ambiental de hoy',
+          titulo: 'Día Mundial del Mono',
+          ubicacion: 'Dosel tropical mesoamericano',
+          introduccion: 'Los primates de Honduras, como el mono araña y el mono aullador, son dispersores clave de semillas que mantienen vivos nuestros bosques tropicales.',
+          imagenPrincipal: 'https://lh3.googleusercontent.com/aida/ALJJyrC6AbTtx0l2TjcmYXjL7ReGF2-FDmyykXcrfBUfJ30UD1b0ZBGmkE1cyfKvgiooPLkM1WKmwwOsW5i34VExXfX09S8tRU6v4dw_FUFA1KkEs4XhWq60VOJK3GkN9mJ0zFeK9kQlvJmG1mLQz26jBWmegRoCN68mq5MHW8vpJ5u_gMN3pN8ivkjkuYvSywoh0WFZnpFen4ANzKyUuqN0e6_NhJNkNYsBa0b40u48yZKUyJwJ56c8_XY',
+          imagenAlt: 'Mono araña centroamericano en rama musgosa del bosque tropical',
+          imagenSecundaria: 'https://lh3.googleusercontent.com/aida/ALJJyrBWJNHComcNP_l8xm68RCAHoiPscAB2q6g_7gov1XKcCp23Ax4_mXNbre9LI1zoPTmaE_ydttBlCYI7sZA2YXMYPQOWBeYGOfMhFSRZ2nvRsqxSKTLZfVmlV7xXsk3bNmWP_-hUxB5TYKiPq4wlTvpCoe7WUx6bd2S_O77isT4syovkqPqsIaxfjKESJTPVG-mex8PK-SALUtTd1JLVmJUVKQH5HL5hjxeWBAoqt_ZlLkdGYKeoKyJYtoM2FJs3n9x8AAow',
+          temaCromatico: 'verde',
+          queSeCelebra: 'Cada 14 de diciembre llamamos la atención sobre la conservación de los primates no humanos y la protección de los corredores boscosos que habitan.',
+          sabiasQue: 'Al alimentarse de frutos del bosque y desplazarse por las copas de los árboles, los monos ayudan a regenerar la selva de forma natural.',
+          importancia: [
+            { titulo: 'Dispersión de semillas', desc: 'Reforestan el bosque tropical de manera continua al transportar semillas.' },
+            { titulo: 'Conectividad aérea', desc: 'Necesitan copas de árboles conectadas para desplazarse sin bajar al suelo.' },
+            { titulo: 'Indicadores de selva', desc: 'Su presencia refleja bosques bien conservados y con alimento suficiente.' }
+          ],
+          especie: {
+            nombre: 'Guacamaya Roja',
+            cientifico: 'Ara macao',
+            descripcion: 'Comparte el dosel de los bosques hondureños con primates y tucanes, siendo símbolo de la conservación nacional.',
+            imagen: 'https://lh3.googleusercontent.com/aida/ALJJyrBWJNHComcNP_l8xm68RCAHoiPscAB2q6g_7gov1XKcCp23Ax4_mXNbre9LI1zoPTmaE_ydttBlCYI7sZA2YXMYPQOWBeYGOfMhFSRZ2nvRsqxSKTLZfVmlV7xXsk3bNmWP_-hUxB5TYKiPq4wlTvpCoe7WUx6bd2S_O77isT4syovkqPqsIaxfjKESJTPVG-mex8PK-SALUtTd1JLVmJUVKQH5HL5hjxeWBAoqt_ZlLkdGYKeoKyJYtoM2FJs3n9x8AAow',
+            imagenAlt: 'Guacamaya roja en el bosque tropical de Honduras'
+          },
+          ayudar: [
+            'Nunca compres ni mantengas fauna silvestre como mascota.',
+            'Apoya la conservación de corredores biológicos y pasos de fauna.',
+            'Denuncia el tráfico ilegal de especies ante las autoridades ambientales.'
+          ],
+          accion: {
+            titulo: 'Conoce los primates locales',
+            descripcion: 'Investiga y comparte hoy tres datos sobre el mono aullador y el mono araña en Honduras.',
+            etiqueta: 'Aceptar reto de conservación'
+          }
+        },
+        '03-22': {
+          categoria: 'Efeméride mundial',
+          etiqueta: 'Celebración ambiental de hoy',
+          titulo: 'Día Mundial del Agua',
+          ubicacion: 'Cuencas de Atlántida · Honduras',
+          introduccion: 'Desde las montañas de Nombre de Dios hasta el mar Caribe, el agua dulce conecta los bosques nublados con la vida cotidiana de cada comunidad.',
+          imagenPrincipal: 'https://lh3.googleusercontent.com/aida/ALJJyrCLeGAp6KGDxcESB7wYPxBqDET9JJyD75CCcFzsLg_gJP3Q_BppDOwA77ke8zs7bDT2PaFkIf2idbN8Vzga7k40DWhZ3Yu_hT6fExTCzc_gY8I2JqTIbzCW-XQYoWprZEFS8t8fGsZT3e2j9JYR5913STb1DWU_cx9Ui-0TDeKvUFR1k8mZRIDJboTyvwbPuAzmMC_nXmk0kwzcM0nIGlJd6mokfKO3RaupdTtYfJA342ngl90EGPg',
+          imagenAlt: 'Río cristalino y cascada en bosque tropical de Honduras',
+          imagenSecundaria: 'https://lh3.googleusercontent.com/aida/ALJJyrAIQL-6ymHXJwgq4f5rlj3SCisIUwKCU7yJbIcZC3ZDgU5Aw7Ao-0tvsknM-kycE6apmYcjAmun2n8S3KkqxDmfdQFFqlPpwxfNaaGDBRBofDEk5h62GDJuDVc32lvdwYQnnf5h6Ez908CEjkE5RzFt5UDgHELCCacMLpwJtJcIUY6IGBOF3qDqbyJsN3mgWCCUCTVaHIx_5yp-yJY-XI2t8_2IWZWTqcq2HcPjHtjcarm9yDAeGy31Owao9jVR',
+          temaCromatico: 'celeste',
+          queSeCelebra: 'El 22 de marzo reflexionamos sobre el acceso al agua dulce, la protección de las cuencas hidrográficas y el uso responsable de este recurso vital.',
+          sabiasQue: 'Proteger los bosques en las partes altas de las montañas es la forma más efectiva y económica de garantizar agua limpia en las ciudades.',
+          importancia: [
+            { titulo: 'Salud comunitaria', desc: 'El agua limpia es indispensable para el bienestar de todas las familias.' },
+            { titulo: 'Vida acuática', desc: 'Ríos sanos sostienen peces, anfibios y aves ribereñas del Caribe.' },
+            { titulo: 'Resiliencia climática', desc: 'Las cuencas con cobertura forestal amortiguan sequías e inundaciones.' }
+          ],
+          especie: {
+            nombre: 'Tucán Pico Iris',
+            cientifico: 'Ramphastos sulfuratus',
+            descripcion: 'Habita en los bosques húmedos cercanos a ríos y quebradas limpias del Caribe hondureño.',
+            imagen: 'https://lh3.googleusercontent.com/aida/ALJJyrDAeAG4lXvkJtLA-gOjyIg-sxp8vwIY9tNWYKwUro7pLQDmdzaebkdzjAnRgmeqkmusvbxHRUOg2i6PeK0SS_8n348GRd8wSlLUWtbMeuzCSv4jMSH1M6-ZCx7GcvQrzJ-EBcNDDUcC5uIjbZoFmMYmdUGQPiL5UXxBckIOCBtbNLMbsn1pJ_bIUKwd-HZYdn_h6UD6cZ2XAqvRv3Ow-u3wmoftM6SlHM2RYbnwVph5DY00fG5d8Kb3K324iDkcyK6KBg',
+            imagenAlt: 'Tucán tropical sobre rama en Honduras'
+          },
+          ayudar: [
+            'Repara fugas de agua y cierra la llave al cepillarte o lavar.',
+            'No arrojes aceites, plásticos ni residuos en desagües o quebradas.',
+            'Participa en jornadas locales de limpieza y reforestación de riberas.'
+          ],
+          accion: {
+            titulo: 'Auditoría de agua en casa',
+            descripcion: 'Revisa hoy grifos y tuberías en tu hogar para detectar y corregir cualquier goteo.',
+            etiqueta: 'Comprometerme con el agua'
+          }
+        }
+      };
+
+      var FALLBACK_NATURALEZA = {
+        categoria: 'Descubrimiento natural',
+        etiqueta: 'Exploración diaria de la naturaleza',
+        titulo: 'Corredor Biológico del Caribe',
+        ubicacion: 'La Ceiba, Atlántida · Honduras',
+        introduccion: 'Aunque hoy no hay una efeméride internacional registrada, cada día ofrece una oportunidad para descubrir la biodiversidad que rodea a Fundación CREDIA.',
+        imagenPrincipal: 'https://lh3.googleusercontent.com/aida/ALJJyrCHPMY3GiXjGyrUlOJbMLwVvAu0EdOOzICCwjAGTww152XGcs25VRtI22t3WgYY0R7OAXRE75SuWf849govCWJdcSVCRJWTmZvUtPlVLdt3KBkY9NZLTQRHjqH6m4HUb4yijwETK6JiSQ5SaLLkHchwkQTsAMXN4zXYTzvaIYpwN3Gu2ANlBqvN885m9q6-hwjNsCWsKp24BQ-rUL_zArL-Te_gF2sHUUv1yZOKoxwsP3lKCWE7SC3sNm6uoUFQDOejoA',
+        imagenAlt: 'Sendero interpretativo rodeado de bosque tropical en CREDIA',
+        imagenSecundaria: 'https://lh3.googleusercontent.com/aida/ALJJyrAU8Ghnj9UP3Ioh71L71bJIq37KzIfvzDeJEc_NgRz6vvQIaXpmXFzppnt4KEO-FtA737LTeP8a5pcbxR2LM2FvRhRk70RCAU2qwfLDPA7FFEatVySMHRe9ubBmU2jFpyYcSFf50rMhECegomB4LWo7uKoOKWxRHRpVsPtwI44N5ZpHr1OweWBSp5inocspwBLUA9X92l5M6A0GDDiXFdwPZdqsEy5yNiRp-ixlzUS074M3vCI5j_pvSR0YOud2YJ8GiQ',
+        temaCromatico: 'verde',
+        queSeCelebra: 'Cada jornada es parte del ciclo natural de nuestros bosques, ríos y costas. Conocer las especies cercanas es el primer paso para protegerlas.',
+        sabiasQue: 'Honduras alberga más de 770 especies de aves registradas y cerca del 3% de la biodiversidad conocida del planeta.',
+        importancia: [
+          { titulo: 'Educación viva', desc: 'Aprender en contacto con la naturaleza fortalece el cuidado comunitario.' },
+          { titulo: 'Espacios verdes', desc: 'Los senderos y jardines urbanos refugian aves e insectos polinizadores.' },
+          { titulo: 'Acción cotidiana', desc: 'Pequeños hábitos diarios reducen nuestra huella sobre el entorno.' }
+        ],
+        especie: {
+          nombre: 'Guacamaya Roja',
+          cientifico: 'Ara macao',
+          descripcion: 'Ave nacional de Honduras, símbolo de libertad y de la urgente conservación de los bosques tropicales.',
+          imagen: 'https://lh3.googleusercontent.com/aida/ALJJyrBWJNHComcNP_l8xm68RCAHoiPscAB2q6g_7gov1XKcCp23Ax4_mXNbre9LI1zoPTmaE_ydttBlCYI7sZA2YXMYPQOWBeYGOfMhFSRZ2nvRsqxSKTLZfVmlV7xXsk3bNmWP_-hUxB5TYKiPq4wlTvpCoe7WUx6bd2S_O77isT4syovkqPqsIaxfjKESJTPVG-mex8PK-SALUtTd1JLVmJUVKQH5HL5hjxeWBAoqt_ZlLkdGYKeoKyJYtoM2FJs3n9x8AAow',
+          imagenAlt: 'Guacamaya roja en el dosel tropical'
+        },
+        ayudar: [
+          'Reduce el uso de plásticos de un solo uso durante tu jornada.',
+          'Observa y respeta la fauna silvestre de tu vecindario o escuela.',
+          'Visita el Jardín Botánico de CREDIA para aprender más en familia.'
+        ],
+        accion: {
+          titulo: 'Camina y observa la naturaleza',
+          descripcion: 'Toma 10 minutos hoy para identificar árboles, aves o insectos en tu entorno cercano.',
+          etiqueta: 'Aceptar reto de exploración'
+        }
+      };
+
+      function obtenerFechaDesdeURLoSistema() {
+        try {
+          var params = new URLSearchParams(window.location.search);
+          var f = params.get('fecha');
+          if (f && /^\d{4}-\d{2}-\d{2}$/.test(f)) {
+            var p = f.split('-');
+            return new Date(Number(p[0]), Number(p[1]) - 1, Number(p[2]));
+          }
+        } catch (e) {}
+        return new Date();
+      }
+
+      function pad2(n) {
+        return n < 10 ? '0' + n : String(n);
+      }
+
+      function renderizarPorFecha(dateObj, isoSeleccionada) {
+        var dia = dateObj.getDate();
+        var mesIdx = dateObj.getMonth();
+        var anio = dateObj.getFullYear();
+        var diaSemana = DIAS_SEMANA[dateObj.getDay()];
+        var clave = pad2(mesIdx + 1) + '-' + pad2(dia);
+
+        var data = EFEMERIDES_DB[clave] || FALLBACK_NATURALEZA;
+        var tema = TEMAS_CROMATICOS[data.temaCromatico] || TEMAS_CROMATICOS.azul;
+
+        document.getElementById('hero-dia-gigante').textContent = String(dia);
+        document.getElementById('hero-anio').textContent = String(anio);
+        document.getElementById('hero-mes').textContent = MESES[mesIdx];
+        document.getElementById('hero-fecha-completa').textContent = pad2(dia) + '/' + pad2(mesIdx + 1) + '/' + anio;
+        document.getElementById('hero-dia-semana').textContent = diaSemana;
+
+        document.getElementById('hero-etiqueta-tema').textContent = data.etiqueta;
+        document.getElementById('hero-titulo').textContent = data.titulo;
+        document.getElementById('hero-introduccion').textContent = data.introduccion;
+
+        var heroImg = document.getElementById('hero-imagen');
+        heroImg.src = data.imagenPrincipal;
+        heroImg.alt = data.imagenAlt;
+
+        document.getElementById('feed-que-img').src = data.imagenSecundaria;
+
+        document.getElementById('badge-ubicacion').textContent = data.ubicacion;
+        document.getElementById('texto-que-se-celebra').textContent = data.queSeCelebra;
+        document.getElementById('texto-sabias-que').textContent = data.sabiasQue;
+
+        for (var i = 0; i < 3; i++) {
+          document.getElementById('imp-titulo-' + (i + 1)).textContent = data.importancia[i].titulo;
+          document.getElementById('imp-desc-' + (i + 1)).textContent = data.importancia[i].desc;
+          document.getElementById('ayuda-' + (i + 1)).textContent = data.ayudar[i];
+        }
+
+        var espImg = document.getElementById('especie-imagen');
+        espImg.src = data.especie.imagen;
+        espImg.alt = data.especie.imagenAlt;
+        document.getElementById('widget-especie-img').src = data.especie.imagen;
+        document.getElementById('widget-especie-nombre').textContent = data.especie.nombre;
+        document.getElementById('especie-nombre').textContent = data.especie.nombre;
+        document.getElementById('especie-cientifico').textContent = data.especie.cientifico;
+        document.getElementById('especie-descripcion').textContent = data.especie.descripcion;
+
+        document.getElementById('accion-titulo').textContent = data.accion.titulo;
+        document.getElementById('accion-descripcion').textContent = data.accion.descripcion;
+        document.getElementById('texto-reto-movil').textContent = data.accion.etiqueta;
+
+        var isoActual = isoSeleccionada || (anio + '-' + pad2(mesIdx + 1) + '-' + pad2(dia));
+        document.querySelectorAll('.fecha-btn').forEach(function (b) {
+          if (b.getAttribute('data-fecha') === isoActual) {
+            b.className = 'fecha-btn shrink-0 rounded-full bg-verde text-light-on-surface px-gutter-sm py-1 font-label text-label-sm';
+          } else {
+            b.className = 'fecha-btn shrink-0 rounded-full bg-light-surface/15 text-light-on-primary px-gutter-sm py-1 font-label text-label-sm';
+          }
+        });
+      }
+
+      renderizarPorFecha(obtenerFechaDesdeURLoSistema());
+
+      document.querySelectorAll('.fecha-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var iso = btn.getAttribute('data-fecha');
+          var p = iso.split('-');
+          renderizarPorFecha(new Date(Number(p[0]), Number(p[1]) - 1, Number(p[2])), iso);
+        });
+      });
+
+      var retoBtn = document.getElementById('btn-reto-movil');
+      var retoLabel = document.getElementById('texto-reto-movil');
+      if (retoBtn && retoLabel) {
+        var accepted = false;
+        retoBtn.addEventListener('click', function () {
+          accepted = !accepted;
+          if (accepted) {
+            retoLabel.textContent = '¡Reto aceptado!';
+            retoBtn.classList.remove('bg-ink', 'text-light-on-primary');
+            retoBtn.classList.add('bg-verde', 'text-light-on-surface');
+          } else {
+            retoLabel.textContent = 'Aceptar reto del día';
+            retoBtn.classList.remove('bg-verde', 'text-light-on-surface');
+            retoBtn.classList.add('bg-ink', 'text-light-on-primary');
+          }
+        });
+      }
+    })();
+  </script>
+
+
+</body></html>

@@ -9,7 +9,7 @@
     "dev": "node --watch src/server.js",
     "start": "node src/server.js",
     "admin:create": "node scripts/create-admin.js",
-    "check": "node --check src/server.js && node --check src/config/env.js && node --check src/config/database.js && node --check src/services/events.js && node --check src/middleware/auth.js && node --check src/lib/slug.js && node --check scripts/create-admin.js",
+    "check": "node --check src/server.js && node --check src/config/env.js && node --check src/config/database.js && node --check src/services/events.js && node --check src/middleware/auth.js && node --check src/lib/slug.js && node --check scripts/create-admin.js && node --check ../frontend/config.js && node --check ../frontend/shared/api.js && node --check ../frontend/shared/calendar.js && node --check ../frontend/shared/event-detail.js && node --check ../frontend/shared/login.js && node --check ../frontend/shared/admin-dashboard.js && node --check ../frontend/shared/event-editor.js",
     "test": "node --test"
   },
   "dependencies": {

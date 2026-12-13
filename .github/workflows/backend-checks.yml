@@ -1,16 +1,18 @@
-name: Backend checks
+name: Backend and frontend checks
 
 on:
   pull_request:
     branches: [main]
     paths:
       - 'backend/**'
+      - 'frontend/**'
       - 'database/**'
       - '.github/workflows/backend-checks.yml'
   push:
     branches: [main, feature/backend-inicial]
     paths:
       - 'backend/**'
+      - 'frontend/**'
       - 'database/**'
       - '.github/workflows/backend-checks.yml'
 

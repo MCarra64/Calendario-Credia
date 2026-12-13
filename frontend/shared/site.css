@@ -1,0 +1,31 @@
+html,body{font-family:'Poppins',sans-serif}
+body{min-height:100vh}
+.credia-oval{border-radius:52% 48% 46% 54% / 40% 42% 58% 60%}
+.credia-pebble{border-radius:62% 38% 55% 45% / 45% 58% 42% 55%}
+.credia-editorial{border-radius:6px 22px 6px 22px}
+.cal-day{width:2.65rem;height:2.65rem;border-radius:9999px;display:flex;align-items:center;justify-content:center;margin:auto;position:relative;font-weight:500;transition:background .15s ease,transform .15s ease}
+.cal-day:hover{transform:scale(1.06)}
+.cal-day.has-events:after{content:'';position:absolute;bottom:3px;left:50%;transform:translateX(-50%);width:5px;height:5px;border-radius:9999px;background:#526600}
+.cal-day.selected{background:#0061A4;color:#fff}
+.cal-day.selected:after{background:#80D2F2}
+.card-shape-rounded{border-radius:20px}
+.card-shape-capsule{border-radius:30px}
+.card-shape-oval{border-radius:32px 18px 32px 18px}
+.card-shape-editorial{border-radius:6px 22px 6px 22px}
+.card-color-ink{background:#151C25;color:#fff}
+.card-color-azul{background:#0061A4;color:#fff}
+.card-color-celeste-soft{background:#DEF4FF;color:#1A1C1C}
+.card-color-celeste{background:#80D2F2;color:#1A1C1C}
+.card-color-verde{background:#A2BF39;color:#1A1C1C}
+.card-color-verde-soft{background:#FAFFE4;color:#1A1C1C}
+.card-color-gris{background:#F2F2F2;color:#1A1C1C}
+.input-control{width:100%;border:1px solid #C6C6C7;border-radius:12px;background:#fff;padding:11px 13px;color:#1A1C1C;outline:none}
+.input-control:focus{border-color:#0061A4;box-shadow:0 0 0 2px rgba(0,97,164,.12)}
+.btn-primary{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:#0061A4;color:#fff;padding:12px 20px;border-radius:9999px;font-weight:500;transition:background .15s ease}
+.btn-primary:hover{background:#151C25}
+.btn-secondary{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:#F2F2F2;color:#1A1C1C;padding:12px 18px;border-radius:9999px;font-weight:500}
+.btn-secondary:hover{background:#DEF4FF}
+.notice{border-radius:14px;padding:12px 15px;font-size:14px}
+.notice-error{background:#FEECEC;color:#8F2020}
+.notice-success{background:#EAF7DF;color:#31550B}
+[hidden]{display:none!important}

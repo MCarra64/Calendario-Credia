@@ -5,76 +5,102 @@ API REST para administrar únicamente fechas, celebraciones, actividades y tarje
 ## Requisitos
 - Node.js 22 o superior.
 - MySQL 8.0.16 o superior.
-- Base credia_calendario creada con database/credia_calendario_3fn.sql.
+- La base \`credia_calendario\` creada con \`database/credia_calendario_3fn.sql\`.
 
-## Instalación local (Windows / PowerShell)
-Desde la carpeta backend:
-1. Copia .env.example a .env.
-2. Edita backend/.env con tus credenciales MySQL locales.
-3. Instala las dependencias y arranca la API:
+## Preparación local (Windows / PowerShell)
 
-    npm install
-    npm run admin:create
-    npm run dev
+1. Abre MySQL Workbench y comprueba que la base \`credia_calendario\` y sus tablas estén creadas.
+2. Desde la carpeta \`backend\`, copia \`.env.example\` a un archivo llamado \`.env\`.
+3. Edita \`.env\` con la contraseña del usuario MySQL de tu computadora y genera un \`JWT_SECRET\` aleatorio de al menos 32 caracteres.
+4. En una terminal dentro de \`backend\`, ejecuta:
 
-Ejemplo de conexión local:
-    DB_HOST=localhost
-    DB_PORT=3306
-    DB_NAME=credia_calendario
-    DB_USER=root
-    DB_PASSWORD=TU_PASSWORD_LOCAL
-    DB_SSL=false
+\`\`\`powershell
+npm install
+npm run admin:create
+npm run dev
+\`\`\`
 
-Comprueba la API en http://localhost:3000/api/health.
+El comando \`admin:create\` solicita nombre, correo y contraseña de la primera cuenta administradora. La contraseña se guarda como hash.
 
-## Cambiar de localhost a un hosting
-No modifiques archivos JavaScript. Cambia las variables del entorno del servidor por los valores de tu proveedor:
+Configuración local habitual:
 
-    NODE_ENV=production
-    HOST=0.0.0.0
-    PORT=3000
-    API_PUBLIC_URL=https://api.tu-dominio.com
-    CORS_ORIGINS=https://tu-dominio.com,https://www.tu-dominio.com
-    DB_HOST=HOST_MYSQL_DEL_PROVEEDOR
-    DB_PORT=3306
-    DB_NAME=BASE_DE_DATOS_DEL_PROVEEDOR
-    DB_USER=USUARIO_MYSQL_DEL_PROVEEDOR
-    DB_PASSWORD=CONTRASENA_MYSQL_DEL_PROVEEDOR
-    DB_SSL=true
-    DB_SSL_REJECT_UNAUTHORIZED=true
-    JWT_SECRET=SECRETO_ALEATORIO_LARGO_Y_UNICO
-    UPLOAD_DIR=uploads
-    TRUST_PROXY=1
+\`\`\`env
+DB_HOST=localhost
+DB_PORT=3306
+DB_NAME=credia_calendario
+DB_USER=root
+DB_PASSWORD=TU_PASSWORD_LOCAL
+DB_SSL=false
+\`\`\`
 
-Usa los datos exactos del proveedor; no utilices root en producción. Si entrega certificado CA, configura DB_SSL_CA. API_PUBLIC_URL es la URL pública de la API y genera los enlaces absolutos a las imágenes cuando frontend y backend usan dominios distintos. Nunca subas .env.
+Comprueba la API en \`http://localhost:3000/api/health\`. Debe responder con \`status: ok\` y \`database: connected\`.
+
+## Iniciar el frontend
+
+El frontend es HTML, CSS y JavaScript estático, basado en las pantallas de Stitch.
+
+1. Abre la carpeta del repositorio en Visual Studio Code.
+2. Inicia VS Code Live Server desde \`frontend/index.html\` (puerto recomendado: 5500).
+3. Abre \`http://127.0.0.1:5500/frontend/index.html\`.
+
+La URL de la API se configura en un único archivo: \`frontend/config.js\`. Para desarrollo debe apuntar a \`http://localhost:3000\`.
+
+El backend permite por defecto los orígenes \`localhost:5500\`, \`127.0.0.1:5500\`, \`localhost:5173\` y \`127.0.0.1:5173\`. Si usas otro puerto, añádelo a \`CORS_ORIGINS\` en \`.env\` y reinicia el backend.
+
+Acceso administrativo: selecciona **Administración** en el calendario o abre \`/frontend/credia_login/code.html\`. Inicia sesión con la cuenta creada mediante \`npm run admin:create\`.
+
+## Pasar de localhost a un hosting
+
+No cambies la lógica del backend. Configura las variables de entorno del servidor con los datos facilitados por el hosting:
+
+\`\`\`env
+NODE_ENV=production
+HOST=0.0.0.0
+PORT=3000
+API_PUBLIC_URL=https://api.tu-dominio.com
+CORS_ORIGINS=https://tu-dominio.com,https://www.tu-dominio.com
+DB_HOST=HOST_MYSQL_DEL_PROVEEDOR
+DB_PORT=3306
+DB_NAME=BASE_DE_DATOS_DEL_PROVEEDOR
+DB_USER=USUARIO_MYSQL_DEL_PROVEEDOR
+DB_PASSWORD=CONTRASENA_MYSQL_DEL_PROVEEDOR
+DB_SSL=true
+DB_SSL_REJECT_UNAUTHORIZED=true
+JWT_SECRET=SECRETO_ALEATORIO_LARGO_Y_UNICO
+UPLOAD_DIR=uploads
+TRUST_PROXY=1
+\`\`\`
+
+En \`frontend/config.js\`, cambia \`API_BASE_URL\` por la URL pública del backend. Utiliza los valores exactos del proveedor; nunca uses \`root\` en producción. Si el proveedor entrega un certificado CA, configura \`DB_SSL_CA\`. No subas \`.env\`, contraseñas ni secretos a GitHub.
 
 ## Endpoints
+
 Públicos:
-- GET /api/health
-- GET /api/public/calendar?month=YYYY-MM
-- GET /api/public/events/:slug
-- GET /api/public/categories
+- \`GET /api/health\`
+- \`GET /api/public/calendar?month=YYYY-MM\`
+- \`GET /api/public/events/:slug\`
+- \`GET /api/public/categories\`
 
 Autenticación:
-- POST /api/auth/login
-- GET /api/auth/me
-- Las rutas privadas requieren Authorization: Bearer <token>.
+- \`POST /api/auth/login\`
+- \`GET /api/auth/me\`
+- Las rutas privadas requieren \`Authorization: Bearer <token>\`.
 
 Administración (ADMINISTRADOR o EDITOR):
-- GET /api/admin/catalogs
-- GET /api/admin/events?page=1&limit=20&search=&estado=
-- POST /api/admin/events
-- GET /api/admin/events/:id
-- PATCH /api/admin/events/:id
-- PATCH /api/admin/events/:id/publication
-- DELETE /api/admin/events/:id (archiva el evento)
-- POST /api/admin/media (multipart/form-data, campo archivo)
-
-## Ejemplo de evento
-Envía categoria_id, titulo, fechas y tarjetas. Cada tarjeta usa un tipo del catálogo, título, orden y presentación. Una tarjeta LISTA incluye items con orden y contenido. Para una fecha anual utiliza tipo_recurrencia=ANUAL, mes y dia.
+- \`GET /api/admin/catalogs\`
+- \`GET /api/admin/events?page=1&limit=20&search=&estado=\`
+- \`POST /api/admin/events\`
+- \`GET /api/admin/events/:id\`
+- \`PATCH /api/admin/events/:id\`
+- \`PATCH /api/admin/events/:id/publication\`
+- \`DELETE /api/admin/events/:id\` (archiva)
+- \`POST /api/admin/media\` (multipart/form-data, campo \`archivo\`)
 
 ## Comprobaciones
-    npm run check
-    npm test
 
-El backend valida la conexión MySQL antes de empezar a escuchar.
+\`\`\`powershell
+npm run check
+npm test
+\`\`\`
+
+El backend comprueba la conexión MySQL antes de empezar a escuchar.

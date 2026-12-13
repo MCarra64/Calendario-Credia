@@ -19,8 +19,7 @@ function bool(name, fallback = false) {
 
 const nodeEnv = process.env.NODE_ENV || 'development';
 const jwtSecret = process.env.JWT_SECRET || '';
-if (nodeEnv === 'production' && jwtSecret.length < 32) throw new Error('En producción, JWT_SECRET debe tener al menos 32 caracteres.');
-if (jwtSecret.length < 32) console.warn('[config] Configura JWT_SECRET en backend/.env antes de usar el panel.');
+if (jwtSecret.length < 32) throw new Error('JWT_SECRET debe tener al menos 32 caracteres. Genera una clave aleatoria y configúrala en backend/.env antes de iniciar el backend.');
 
 const trustProxyRaw = process.env.TRUST_PROXY || '0';
 const trustProxy = trustProxyRaw === 'true' ? true : (Number.isInteger(Number(trustProxyRaw)) ? Number(trustProxyRaw) : false);

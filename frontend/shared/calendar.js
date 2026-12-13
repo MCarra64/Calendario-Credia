@@ -26,7 +26,7 @@
   const matches=events.filter(e=>e.fecha_calendario===selected),first=matches[0];
   $('card-fecha').textContent=fmt(selected);
   const title=$('seleccion-titulo'),desc=$('card-desc'),img=$('card-img'),category=$('card-category');
-  const view=document.querySelector('#card-action a[href]');
+  const view=document.querySelector('[data-component-id="card-action"] a[href]');
   if(first){title.textContent=first.titulo;desc.textContent=first.descripcion||first.etiqueta||'Consulta los detalles de esta actividad publicada por CREDIA.';category.textContent=first.categoria||'Actividad';
    if(first.portada_url){img.src=first.portada_url;img.alt=first.titulo;img.hidden=false;}else img.hidden=true;
    if(view){view.href=eventUrl(first,selected);view.hidden=false;}

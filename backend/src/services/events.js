@@ -162,7 +162,7 @@ export async function listPublicCalendar(month) {
     "FROM eventos e JOIN estados_publicacion ep ON ep.estado_id=e.estado_id JOIN categorias_evento c ON c.categoria_id=e.categoria_id "+
     "JOIN evento_fechas ef ON ef.evento_id=e.evento_id LEFT JOIN medios m ON m.media_id=e.portada_media_id "+
     "WHERE ep.codigo='PUBLICADO' AND ((ef.tipo_recurrencia='UNICA' AND ef.fecha_unica>=? AND ef.fecha_unica<?) "+
-    "OR (ef.tipo_recurrencia='ANUAL' AND ef.mes=MONTH(?) AND ef.dia<=DAY(LAST_DAY(?)) AND (ef.anio_inicio IS NULL OR ef.anio_inicio<=YEAR(?)) AND (ef.anio_fin IS NULL OR ef.anio_fin>=YEAR(?))) "+
+    "OR (ef.tipo_recurrencia='ANUAL' AND ef.mes=MONTH(?) AND ef.dia<=DAY(LAST_DAY(?)) AND (ef.anio_inicio IS NULL OR ef.anio_inicio<=YEAR(?)) AND (ef.anio_fin IS NULL OR ef.anio_fin>=YEAR(?)))) "+
     "ORDER BY fecha_calendario,e.titulo",
     [start,start,nextStart,start,start,start,start]
   );

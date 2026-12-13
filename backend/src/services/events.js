@@ -44,7 +44,7 @@ async function replaceDates(connection, eventId, dates) {
     if (d.tipo_recurrencia === 'UNICA') {
       await connection.execute("INSERT INTO evento_fechas (evento_id,tipo_recurrencia,fecha_unica) VALUES (?,'UNICA',?)", [eventId,d.fecha_unica]);
     } else {
-      await connection.execute("INSERT INTO evento_fechas (evento_id,tipo_recurrencia,mes,dia,anio_inicio,anio_fin) VALUES (?,'ANUAL',?,?,?,?,?)".replace('?,?,?,?,?','?,?,?,?'), [eventId,d.mes,d.dia,d.anio_inicio ?? null,d.anio_fin ?? null]);
+      await connection.execute("INSERT INTO evento_fechas (evento_id,tipo_recurrencia,mes,dia,anio_inicio,anio_fin) VALUES (?,'ANUAL',?,?,?,?)", [eventId,d.mes,d.dia,d.anio_inicio ?? null,d.anio_fin ?? null]);
     }
   }
 }

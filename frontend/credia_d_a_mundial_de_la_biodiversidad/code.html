@@ -1,54 +1,33 @@
 <!doctype html>
-<html lang="es">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>CREDIA — Actividad del calendario</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
-  <script src="https://cdn.tailwindcss.com?plugins=forms"></script>
-  <script src="../shared/tailwind-config.js"></script>
-  <link rel="stylesheet" href="../shared/site.css">
-  <script defer src="../config.js"></script>
-  <script defer src="../shared/api.js"></script>
-  <script defer src="../shared/event-detail.js"></script>
-</head>
-<body class="bg-gris-claro text-ink antialiased">
-  <header class="border-b border-light-outline-variant/70 bg-white">
-    <div class="mx-auto flex max-w-5xl items-center justify-between gap-4 px-5 py-4 md:px-8">
-      <a id="back-to-calendar" href="../credia_calendario_ambiental/code.html" class="inline-flex items-center gap-2 rounded-full bg-gris-claro px-4 py-2 text-sm font-semibold hover:bg-celeste-soft">
-        <span aria-hidden="true">←</span> Volver al calendario
-      </a>
-      <span class="text-xs font-semibold uppercase tracking-[.18em] text-light-primary">CREDIA</span>
-    </div>
-  </header>
-  <main class="mx-auto max-w-5xl px-5 py-7 md:px-8 md:py-10">
-    <div id="event-loading" class="rounded-3xl bg-white p-8 text-sm text-light-on-surface-variant">Cargando actividad...</div>
-    <div id="event-error" class="notice notice-error" hidden></div>
-    <article id="event-content" class="overflow-hidden rounded-3xl bg-white shadow-sm" hidden>
-      <div id="event-cover" class="relative min-h-64 bg-ink md:min-h-[420px]">
-        <img id="event-image" class="absolute inset-0 h-full w-full object-cover" alt="" hidden>
-        <div class="absolute inset-0 bg-gradient-to-t from-ink/90 via-ink/10 to-ink/10"></div>
-        <div class="absolute inset-x-0 bottom-0 p-6 text-white md:p-10">
-          <span id="event-category" class="inline-flex rounded-full bg-celeste px-3 py-1 text-xs font-bold text-ink">Actividad</span>
-          <p id="event-date" class="mt-4 text-sm font-semibold text-celeste"></p>
-          <h1 id="event-title" class="mt-2 max-w-3xl text-3xl font-extrabold leading-tight md:text-5xl"></h1>
-        </div>
-      </div>
-      <div class="mx-auto max-w-4xl space-y-8 px-5 py-7 md:px-10 md:py-10">
-        <div id="event-description-wrap" hidden>
-          <h2 class="mb-2 text-xl font-bold">Sobre esta actividad</h2>
-          <p id="event-description" class="whitespace-pre-line text-sm leading-7 text-light-on-surface-variant md:text-base"></p>
-        </div>
-        <p id="event-location" class="text-sm font-semibold text-light-primary" hidden></p>
-        <section>
-          <h2 class="mb-4 text-xl font-bold">Información de la fecha</h2>
-          <div id="event-cards" class="grid grid-cols-1 gap-4 md:grid-cols-12"></div>
-          <p id="no-event-cards" class="rounded-2xl bg-gris-claro p-5 text-sm text-light-on-surface-variant" hidden>Esta actividad no tiene tarjetas adicionales.</p>
-        </section>
-      </div>
-    </article>
-  </main>
-</body>
-</html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CREDIA — Detalle de actividad</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script><script src="../shared/tailwind-config.js"></script>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../shared/site.css">
+<script defer src="../config.js"></script><script defer src="../shared/api.js"></script><script defer src="../shared/event-detail.js"></script>
+<style>body{font-family:Poppins,sans-serif}.detail-hero{background:linear-gradient(180deg,rgba(21,28,37,.18),rgba(21,28,37,.92));}</style>
+</head><body class="min-h-screen bg-gris-claro text-light-on-surface antialiased">
+<div class="mx-auto min-h-screen max-w-5xl overflow-hidden bg-white shadow-sm">
+<header class="relative overflow-hidden bg-ink text-white">
+<div id="event-cover" class="relative min-h-[360px] md:min-h-[500px]">
+<img id="event-image" class="absolute inset-0 h-full w-full object-cover" alt="" hidden>
+<div class="detail-hero absolute inset-0"></div>
+<div class="relative z-10 flex min-h-[360px] flex-col justify-between p-6 md:min-h-[500px] md:p-12">
+<a id="back-to-calendar" href="../credia_calendario_ambiental/code.html" class="inline-flex w-fit items-center gap-2 rounded-full bg-white/95 px-4 py-2 text-sm font-semibold text-ink">← Volver al calendario</a>
+<div class="max-w-3xl">
+<p id="event-category" class="mb-3 inline-flex rounded-full bg-celeste-soft px-4 py-2 text-xs font-bold uppercase tracking-wider text-ink">Actividad</p>
+<p id="event-date" class="mb-3 text-sm font-semibold text-celeste">Fecha</p>
+<h1 id="event-title" class="text-4xl font-extrabold leading-tight md:text-6xl">Cargando actividad...</h1>
+</div></div></div></header>
+<main class="px-5 py-8 md:px-12 md:py-12">
+<div id="event-loading" class="rounded-2xl bg-celeste-soft p-6 text-sm">Cargando información de la actividad...</div>
+<div id="event-error" class="rounded-2xl bg-red-50 p-6 text-sm text-red-800" role="alert" hidden></div>
+<div id="event-content" hidden>
+<div id="event-description-wrap" class="mb-8 max-w-3xl"><p id="event-description" class="text-base leading-8 text-light-on-surface-variant md:text-lg"></p></div>
+<p id="event-location" class="mb-8 text-sm font-semibold text-light-primary" hidden></p>
+<section aria-label="Información adicional" class="grid grid-cols-1 gap-5 md:grid-cols-12" id="event-cards"></section>
+<div id="no-event-cards" class="rounded-2xl bg-gris-claro p-6 text-sm text-light-on-surface-variant" hidden>Esta actividad todavía no tiene tarjetas adicionales.</div>
+<a href="../credia_calendario_ambiental/code.html" class="btn-primary mt-10 inline-flex">← Regresar al calendario</a>
+</div></main>
+<footer class="border-t border-light-outline-variant px-6 py-6 text-center text-xs text-light-on-surface-variant">CREDIA · Calendario Ambiental · La Ceiba, Honduras</footer>
+</div></body></html>

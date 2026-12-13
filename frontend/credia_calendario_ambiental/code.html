@@ -120,9 +120,9 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       transform: rotate(-12deg);
     }
   </style>
-</head>
+<style>@media(min-width:768px){main{max-width:1100px;margin-inline:auto;width:100%}} .cal-day.has-events{box-shadow:inset 0 -3px 0 #526600} .cal-day.selected{background:#0061A4!important;color:white!important}</style></head>
 <body class="bg-gris-claro text-light-on-surface font-body antialiased">
-  <div class="min-h-[884px] max-w-md mx-auto bg-light-surface relative overflow-x-hidden flex flex-col" data-stitch-vh="min-h-[884px]===min-h-screen">
+  <div class="min-h-screen max-w-5xl mx-auto bg-light-surface relative overflow-x-hidden flex flex-col" data-stitch-vh="min-h-[884px]===min-h-screen">
 
     <!-- 1. ENCABEZADO: Logotipo CREDIA + título «Calendario Ambiental» -->
     <header class="px-page-margin pt-gutter-lg pb-gutter-md flex items-center justify-between gap-gutter-md bg-light-surface relative z-10">
@@ -166,7 +166,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           </button>
 
           <div class="flex flex-col items-center">
-            <span id="mes-titulo" data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface">Diciembre 2027</span>
+            <span id="mes-titulo" data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface">Calendario ambiental</span>
             <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">5 celebraciones este mes</span>
           </div>
 
@@ -277,7 +277,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           </div>
           <div class="flex items-center gap-gutter-xs">
             <span class="w-3 h-3 rounded-full bg-verde" aria-hidden="true"></span>
-            <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Efeméride</span>
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Actividad publicada</span>
           </div>
         </div>
       </section>
@@ -292,7 +292,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             <span id="card-fecha" data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-primary uppercase">08 de diciembre, 2027</span>
             <span class="inline-flex items-center gap-1 rounded-full bg-light-surface px-gutter-sm py-1">
               <span class="w-2 h-2 rounded-full bg-verde" aria-hidden="true"></span>
-              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface">Destacada</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface"id="card-category" class="font-label text-label-sm text-light-on-surface">Actividad</span>
             </span>
           </div>
 
@@ -319,7 +319,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
               </svg>
             </a>
 
-            <a id="btn-agregar-evento" href="../crear-evento/CrearEvento.html?fecha=2027-12-08" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="w-full inline-flex items-center justify-center gap-gutter-sm rounded-full bg-light-surface text-light-on-surface px-gutter-lg py-3 min-h-12 transition-colors duration-state-change ease-state-change hover:bg-verde focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary">
+            <a id="btn-agregar-evento" href="../credia_login/code.html" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="w-full inline-flex items-center justify-center gap-gutter-sm rounded-full bg-light-surface text-light-on-surface px-gutter-lg py-3 min-h-12 transition-colors duration-state-change ease-state-change hover:bg-verde focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary">
               <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <path d="M12 5v14"></path>
                 <path d="M5 12h14"></path>
@@ -381,7 +381,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     </main>
 
     <!-- 6. NAVEGACIÓN INFERIOR (Idéntica a Inicio.html y DetalleEfemeride.html) -->
-    <nav aria-label="Navegación principal" class="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-md z-30 bg-light-surface border-t border-light-outline-variant px-gutter-md py-gutter-sm">
+    <nav aria-label="Navegación principal" class="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-5xl z-30 bg-light-surface border-t border-light-outline-variant px-gutter-md py-gutter-sm">
       <ul class="grid grid-cols-3 items-center gap-gutter-xs">
         <li>
           <a href="../inicio/Inicio.html" class="flex flex-col items-center justify-center gap-1 py-1.5 rounded-lg text-light-on-surface-variant hover:text-light-on-surface focus-visible:outline focus-visible:outline-2 focus-visible:outline-light-primary">
@@ -423,82 +423,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
   </div>
 
-  <script data-stitch-original-script="2131b6ea039e33e3===../../images/explore_resources_booklet.jpg|||ed0bb6f3dddb1bd6===../../images/hero_caribbean_forest.jpg|||95160cd593855b11===../../images/explore_activities_trail.jpg|||0629d9917b30e7af===../../images/explore_biodiversity_bird.jpg|||458b15c140f9254e===../../images/biodiversity_orquidea_honduras.jpg">
-    (function () {
-      var events = {
-        '5': {
-          fecha: '05 de diciembre, 2027',
-          titulo: 'Día Mundial del Suelo',
-          desc: 'Celebramos la fertilidad natural de nuestros bosques y prácticas agrícolas sostenibles.',
-          img: 'https://lh3.googleusercontent.com/aida/ALJJyrAU8Ghnj9UP3Ioh71L71bJIq37KzIfvzDeJEc_NgRz6vvQIaXpmXFzppnt4KEO-FtA737LTeP8a5pcbxR2LM2FvRhRk70RCAU2qwfLDPA7FFEatVySMHRe9ubBmU2jFpyYcSFf50rMhECegomB4LWo7uKoOKWxRHRpVsPtwI44N5ZpHr1OweWBSp5inocspwBLUA9X92l5M6A0GDDiXFdwPZdqsEy5yNiRp-ixlzUS074M3vCI5j_pvSR0YOud2YJ8GiQ'
-        },
-        '8': {
-          fecha: '08 de diciembre, 2027',
-          titulo: 'Día del Bosque Nublado del Caribe',
-          desc: 'Los bosques de Atlántida capturan la neblina que alimenta nuestros ríos y cuencas.',
-          img: 'https://lh3.googleusercontent.com/aida/ALJJyrAIQL-6ymHXJwgq4f5rlj3SCisIUwKCU7yJbIcZC3ZDgU5Aw7Ao-0tvsknM-kycE6apmYcjAmun2n8S3KkqxDmfdQFFqlPpwxfNaaGDBRBofDEk5h62GDJuDVc32lvdwYQnnf5h6Ez908CEjkE5RzFt5UDgHELCCacMLpwJtJcIUY6IGBOF3qDqbyJsN3mgWCCUCTVaHIx_5yp-yJY-XI2t8_2IWZWTqcq2HcPjHtjcarm9yDAeGy31Owao9jVR'
-        },
-        '11': {
-          fecha: '11 de diciembre, 2027',
-          titulo: 'Día Internacional de las Montañas',
-          desc: 'Protegemos la cordillera Nombre de Dios y su biodiversidad única en Honduras.',
-          img: 'https://lh3.googleusercontent.com/aida/ALJJyrCHPMY3GiXjGyrUlOJbMLwVvAu0EdOOzICCwjAGTww152XGcs25VRtI22t3WgYY0R7OAXRE75SuWf849govCWJdcSVCRJWTmZvUtPlVLdt3KBkY9NZLTQRHjqH6m4HUb4yijwETK6JiSQ5SaLLkHchwkQTsAMXN4zXYTzvaIYpwN3Gu2ANlBqvN885m9q6-hwjNsCWsKp24BQ-rUL_zArL-Te_gF2sHUUv1yZOKoxwsP3lKCWE7SC3sNm6uoUFQDOejoA'
-        },
-        '14': {
-          fecha: '14 de diciembre, 2027',
-          titulo: 'Aves del Corredor del Caribe',
-          desc: 'Jornada de observación de tucanes, guacamayas y aves migratorias en La Ceiba.',
-          img: 'https://lh3.googleusercontent.com/aida/ALJJyrDAeAG4lXvkJtLA-gOjyIg-sxp8vwIY9tNWYKwUro7pLQDmdzaebkdzjAnRgmeqkmusvbxHRUOg2i6PeK0SS_8n348GRd8wSlLUWtbMeuzCSv4jMSH1M6-ZCx7GcvQrzJ-EBcNDDUcC5uIjbZoFmMYmdUGQPiL5UXxBckIOCBtbNLMbsn1pJ_bIUKwd-HZYdn_h6UD6cZ2XAqvRv3Ow-u3wmoftM6SlHM2RYbnwVph5DY00fG5d8Kb3K324iDkcyK6KBg'
-        },
-        '21': {
-          fecha: '21 de diciembre, 2027',
-          titulo: 'Flora y Cuencas Vivas',
-          desc: 'Importancia de las orquídeas y plantas epífitas para conservar la humedad del bosque.',
-          img: 'https://lh3.googleusercontent.com/aida/ALJJyrD3V-1Ga6ZDqbgEiGIkH5eQzbDdpTe2kQExuRxhEAlCY2eAYZX5lsawjCptKl5MN4aVmwvv1xR_iHhxYV91iT5KDpSFAi5fCc6PS2GBrAGsqEug-RgG0jMjcnJeZjXtQyWOu_7CGr7Du56Mi_RMNzMoeg-a1us183s2Rqh1aG7yJGiyZ0N8sUT4FcpV2lee9aSaI2WnqTilFEp7SENrtbfIgkyItvYHUQZkfwo1Ze1y_JdysYZzPuDPg-BhFIi02ajgc8EbiNFRtg'
-        }
-      };
-
-      var dayButtons = document.querySelectorAll('.cal-day');
-      var cardFecha = document.getElementById('card-fecha');
-      var cardTitulo = document.getElementById('seleccion-titulo');
-      var cardDesc = document.getElementById('card-desc');
-      var cardImg = document.getElementById('card-img');
-      var btnAgregarEvento = document.getElementById('btn-agregar-evento');
-
-      dayButtons.forEach(function (btn) {
-        btn.addEventListener('click', function () {
-          var day = btn.getAttribute('data-day');
-          var dayPad = day.length === 1 ? '0' + day : day;
-          dayButtons.forEach(function (b) {
-            b.classList.remove('bg-light-primary', 'text-light-on-primary', 'cal-selected');
-            b.removeAttribute('aria-pressed');
-            if (b.getAttribute('data-event') === 'true') {
-              b.classList.add('bg-verde', 'text-light-on-surface');
-            }
-          });
-          btn.classList.remove('bg-verde', 'bg-celeste', 'text-light-on-surface');
-          btn.classList.add('bg-light-primary', 'text-light-on-primary', 'cal-selected');
-          btn.setAttribute('aria-pressed', 'true');
-
-          if (btnAgregarEvento) {
-            btnAgregarEvento.setAttribute('href', '../crear-evento/CrearEvento.html?fecha=2027-12-' + dayPad);
-          }
-
-          var info = events[day];
-          if (info && cardFecha && cardTitulo && cardDesc && cardImg) {
-            cardFecha.textContent = info.fecha;
-            cardTitulo.textContent = info.titulo;
-            cardDesc.textContent = info.desc;
-            cardImg.src = info.img;
-          } else if (cardFecha && cardTitulo && cardDesc) {
-            cardFecha.textContent = dayPad + ' de diciembre, 2027';
-            cardTitulo.textContent = 'Día de Exploración Natural';
-            cardDesc.textContent = 'Descubre una especie o sendero del Jardín Botánico CREDIA en tu visita de hoy.';
-          }
-        });
-      });
-    })();
-  </script>
+  <script defer src="../config.js"></script><script defer src="../shared/api.js"></script><script defer src="../shared/calendar.js"></script>
 
 
 </body></html>

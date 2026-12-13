@@ -1,102 +1,429 @@
-<!doctype html>
-<html lang="es">
-<head>
+<!DOCTYPE html><html lang="es"><head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>CREDIA — Calendario Ambiental</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
-  <script src="https://cdn.tailwindcss.com?plugins=forms"></script>
-  <script src="../shared/tailwind-config.js"></script>
-  <link rel="stylesheet" href="../shared/site.css">
-  <script defer src="../config.js"></script>
-  <script defer src="../shared/api.js"></script>
-  <script defer src="../shared/calendar.js"></script>
-</head>
-<body class="bg-gris-claro text-ink antialiased">
-  <header class="sticky top-0 z-20 border-b border-light-outline-variant/70 bg-white/95">
-    <div class="mx-auto flex max-w-7xl items-center justify-between gap-4 px-5 py-4 md:px-8">
-      <a href="../index.html" class="flex items-center gap-3">
-        <span class="flex h-11 w-11 items-center justify-center rounded-full bg-celeste-soft">
-          <svg class="h-7 w-7" viewBox="0 0 32 32" fill="none" aria-hidden="true">
-            <path d="M15.5 16C12 9 4.5 6.5 4 12.5C3.6 17 9.5 18.5 15.5 16Z" fill="#2B88D9"/>
-            <path d="M16.5 16C20 9 27.5 6.5 28 12.5C28.4 17 22.5 18.5 16.5 16Z" fill="#80D2F2"/>
-            <path d="M15.5 16.8C11.5 17.8 6.5 21 8.5 24.8C10.2 28 14.2 23.5 15.5 16.8Z" fill="#80D2F2"/>
-            <path d="M16.5 16.8C20.5 17.8 25.5 21 23.5 24.8C21.8 28 17.8 23.5 16.5 16.8Z" fill="#2B88D9"/>
-            <path d="M16 11V24" stroke="#151C25" stroke-width="1.6" stroke-linecap="round"/>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'azul': '#2B88D9',
+        'celeste': '#80D2F2',
+        'verde': '#A2BF39',
+        'verde-oliva': '#A2A63C',
+        'gris-claro': '#F2F2F2',
+        'azul-soft': '#EAF1FF',
+        'celeste-soft': '#DEF4FF',
+        'verde-soft': '#FAFFE4',
+        'ink': '#151C25',
+        'light-primary': '#0061A4',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#D1E4FF',
+        'light-on-primary-container': '#001D36',
+        'light-secondary': '#526600',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#D0EF64',
+        'light-on-secondary-container': '#171E00',
+        'light-tertiary': '#006781',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#B9EAFF',
+        'light-on-tertiary-container': '#001F29',
+        'light-surface': '#FFFFFF',
+        'light-on-surface': '#1A1C1C',
+        'light-surface-container-low': '#FCFCFC',
+        'light-surface-container': '#F2F2F2',
+        'light-surface-container-high': '#E2E2E2',
+        'light-on-surface-variant': '#454747',
+        'light-outline': '#767777',
+        'light-outline-variant': '#C6C6C7',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '16px',
+        'md': '20px',
+        'lg': '24px',
+        'xl': '32px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '40px',
+        'page-margin': '20px',
+      },
+      fontFamily: {
+        'display': ['"Poppins"', 'sans-serif'],
+        'headline': ['"Poppins"', 'sans-serif'],
+        'title': ['"Poppins"', 'sans-serif'],
+        'body': ['"Poppins"', 'sans-serif'],
+        'label': ['"Poppins"', 'sans-serif'],
+        'mono': ['"Poppins"', 'monospace'],
+      },
+      fontSize: {
+        'display-black': ['56px', { lineHeight: '58px', letterSpacing: '-1.5px', fontWeight: '900' }],
+        'display-black-mobile': ['32px', { lineHeight: '36px', letterSpacing: '-0.8px', fontWeight: '900' }],
+        'display-lg': ['48px', { lineHeight: '52px', letterSpacing: '-1px', fontWeight: '800' }],
+        'display-lg-mobile': ['30px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '800' }],
+        'headline-lg': ['34px', { lineHeight: '40px', letterSpacing: '-0.6px', fontWeight: '800' }],
+        'headline-lg-mobile': ['26px', { lineHeight: '32px', letterSpacing: '-0.4px', fontWeight: '800' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '-0.1px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '-0.1px', fontWeight: '700' }],
+        'body-md': ['15px', { lineHeight: '23px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '19px', letterSpacing: '0px', fontWeight: '300' }],
+        'label-lg': ['14px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.3px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.4px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '260ms',
+        'surface-exit': '160ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&amp;display=swap" rel="stylesheet">
+  <style>
+    html, body {
+      font-family: 'Poppins', sans-serif;
+    }
+    .credia-oval-frame {
+      border-radius: 52% 48% 46% 54% / 40% 42% 58% 60%;
+    }
+    .credia-oval-horizontal {
+      border-radius: 44% / 50%;
+    }
+    .credia-pebble-frame {
+      border-radius: 62% 38% 55% 45% / 45% 58% 42% 55%;
+    }
+    .credia-tilt-oval {
+      border-radius: 50%;
+      transform: rotate(-12deg);
+    }
+  </style>
+<style>@media(min-width:768px){main{max-width:1100px;margin-inline:auto;width:100%}} .cal-day.has-events{box-shadow:inset 0 -3px 0 #526600} .cal-day.selected{background:#0061A4!important;color:white!important}</style></head>
+<body class="bg-gris-claro text-light-on-surface font-body antialiased">
+  <div class="min-h-[884px] max-w-md mx-auto bg-light-surface relative overflow-x-hidden flex flex-col" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- 1. ENCABEZADO: Logotipo CREDIA + título «Calendario Ambiental» -->
+    <header class="px-page-margin pt-gutter-lg pb-gutter-md flex items-center justify-between gap-gutter-md bg-light-surface relative z-10">
+      <div class="flex items-center gap-gutter-sm">
+        <div class="flex items-center justify-center w-11 h-11 rounded-full bg-celeste-soft shrink-0">
+          <svg class="w-7 h-7" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+            <path d="M15.5 16C12 9 4.5 6.5 4 12.5C3.6 17 9.5 18.5 15.5 16Z" fill="#2B88D9"></path>
+            <path d="M16.5 16C20 9 27.5 6.5 28 12.5C28.4 17 22.5 18.5 16.5 16Z" fill="#80D2F2"></path>
+            <path d="M15.5 16.8C11.5 17.8 6.5 21 8.5 24.8C10.2 28 14.2 23.5 15.5 16.8Z" fill="#80D2F2"></path>
+            <path d="M16.5 16.8C20.5 17.8 25.5 21 23.5 24.8C21.8 28 17.8 23.5 16.5 16.8Z" fill="#2B88D9"></path>
+            <path d="M16 11V24" stroke="#151C25" stroke-width="1.6" stroke-linecap="round"></path>
           </svg>
-        </span>
-        <span>
-          <span class="block text-xs font-semibold uppercase tracking-[.18em] text-light-primary">CREDIA</span>
-          <span class="block text-lg font-bold leading-tight md:text-xl">Calendario Ambiental</span>
-        </span>
-      </a>
-      <a href="../credia_login/code.html" class="rounded-full border border-light-outline-variant px-4 py-2 text-sm font-medium text-ink transition hover:bg-celeste-soft">Administración</a>
-    </div>
-  </header>
-
-  <main class="mx-auto grid max-w-7xl gap-6 px-5 py-7 md:px-8 md:py-10 lg:grid-cols-[minmax(0,1.15fr)_minmax(360px,.85fr)]">
-    <section class="rounded-3xl bg-white p-5 shadow-sm md:p-8">
-      <div class="mb-6 flex items-start justify-between gap-4">
-        <div>
-          <p class="mb-2 text-xs font-semibold uppercase tracking-[.18em] text-light-primary">Explora las fechas</p>
-          <h1 class="text-2xl font-extrabold tracking-tight md:text-3xl">Nuestro calendario</h1>
-          <p class="mt-2 max-w-xl text-sm leading-6 text-light-on-surface-variant">Consulta las celebraciones y actividades programadas por CREDIA.</p>
         </div>
-        <span class="hidden h-16 w-16 shrink-0 rounded-full bg-verde-soft md:block"></span>
-      </div>
-
-      <div class="mb-5 flex items-center justify-between gap-3 rounded-2xl bg-gris-claro p-3 md:p-4">
-        <button id="btn-prev-mes" type="button" aria-label="Mes anterior" class="flex h-11 w-11 items-center justify-center rounded-full bg-white text-xl transition hover:bg-celeste-soft">‹</button>
-        <div class="text-center">
-          <h2 id="mes-titulo" class="text-lg font-bold md:text-xl">Cargando calendario...</h2>
-          <p id="mes-resumen" class="text-xs text-light-on-surface-variant">Consultando actividades</p>
+        <div class="flex flex-col">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-primary uppercase tracking-wider leading-none">CREDIA</span>
+          <h1 data-design-text-token="headline-md" class="font-title text-headline-md text-light-on-surface leading-tight">Calendario Ambiental</h1>
         </div>
-        <button id="btn-next-mes" type="button" aria-label="Mes siguiente" class="flex h-11 w-11 items-center justify-center rounded-full bg-white text-xl transition hover:bg-celeste-soft">›</button>
       </div>
 
-      <div class="mb-2 grid grid-cols-7 text-center text-xs font-semibold text-light-on-surface-variant">
-        <span>L</span><span>M</span><span>X</span><span>J</span><span>V</span><span>S</span><span>D</span>
-      </div>
-      <div id="calendario-grid" class="grid grid-cols-7 gap-y-2 text-center" aria-label="Días del mes"></div>
+      <span class="inline-flex items-center gap-gutter-xs rounded-full bg-verde-soft px-gutter-md py-1.5 shrink-0">
+        <span class="w-2 h-2 rounded-full bg-verde" aria-hidden="true"></span>
+        <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface">2027</span>
+      </span>
+    </header>
 
-      <div class="mt-6 flex flex-wrap items-center gap-5 border-t border-light-outline-variant/60 pt-4 text-xs text-light-on-surface-variant">
-        <span class="inline-flex items-center gap-2"><span class="h-3 w-3 rounded-full bg-light-primary"></span> Fecha seleccionada</span>
-        <span class="inline-flex items-center gap-2"><span class="h-3 w-3 rounded-full bg-verde"></span> Tiene actividad</span>
-      </div>
-      <p id="calendar-message" class="mt-4 text-sm text-light-on-surface-variant" role="status"></p>
-    </section>
+    <!-- CONTENIDO PRINCIPAL -->
+    <main class="flex-1 flex flex-col gap-gutter-xl px-page-margin pb-28">
 
-    <aside class="flex flex-col gap-5">
-      <section class="rounded-3xl bg-celeste-soft p-5 md:p-7">
-        <p class="text-xs font-semibold uppercase tracking-[.18em] text-light-primary">Fecha seleccionada</p>
-        <h2 id="selected-date-title" class="mt-2 text-2xl font-extrabold">Selecciona un día</h2>
-        <p id="selected-date-summary" class="mt-1 text-sm text-light-on-surface-variant">Aquí aparecerán las actividades registradas para esa fecha.</p>
+      <!-- 2 y 3. SELECTOR DE MES + CALENDARIO MENSUAL EDITORIAL -->
+      <section aria-label="Selector y cuadrícula mensual" class="relative rounded-xl bg-gris-claro p-gutter-md overflow-hidden flex flex-col gap-gutter-md">
+        <!-- Formas orgánicas de identidad CREDIA integradas en el fondo del calendario -->
+        <div aria-hidden="true" class="absolute -top-8 -right-8 w-28 h-28 rounded-full bg-celeste/55"></div>
+        <div aria-hidden="true" class="absolute -bottom-10 -left-8 w-28 h-36 credia-tilt-oval bg-verde/30"></div>
+
+        <!-- Selector de mes y año -->
+        <div class="relative z-10 flex items-center justify-between gap-gutter-sm">
+          <button id="btn-prev-mes" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Mes anterior" class="w-11 h-11 rounded-full bg-light-surface text-light-on-surface flex items-center justify-center transition-colors duration-state-change ease-state-change hover:bg-celeste-soft focus-visible:outline focus-visible:outline-2 focus-visible:outline-light-primary">
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="m15 18-6-6 6-6"></path>
+            </svg>
+          </button>
+
+          <div class="flex flex-col items-center">
+            <span id="mes-titulo" data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface">Diciembre 2027</span>
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">5 celebraciones este mes</span>
+          </div>
+
+          <button id="btn-next-mes" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Mes siguiente" class="w-11 h-11 rounded-full bg-light-surface text-light-on-surface flex items-center justify-center transition-colors duration-state-change ease-state-change hover:bg-celeste-soft focus-visible:outline focus-visible:outline-2 focus-visible:outline-light-primary">
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="m9 18 6-6-6-6"></path>
+            </svg>
+          </button>
+        </div>
+
+        <!-- Días de la semana -->
+        <div class="relative z-10 grid grid-cols-7 text-center gap-1 pt-gutter-xs">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">L</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">M</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">X</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">J</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">V</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">S</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">D</span>
+        </div>
+
+        <!-- Cuadrícula de fechas (Diciembre 2027 comienza en Miércoles) -->
+        <div id="calendario-grid" class="relative z-10 grid grid-cols-7 gap-y-2 gap-x-1 text-center items-center">
+          <!-- Lunes y Martes vacíos -->
+          <span aria-hidden="true"></span>
+          <span aria-hidden="true"></span>
+
+          <!-- 1..4 -->
+          <button type="button" data-day="1" class="cal-day h-10 w-10 mx-auto rounded-full flex items-center justify-center text-body-md font-body text-light-on-surface hover:bg-light-surface">1</button>
+          <button type="button" data-day="2" class="cal-day h-10 w-10 mx-auto rounded-full flex items-center justify-center text-body-md font-body text-light-on-surface hover:bg-light-surface">2</button>
+          <button type="button" data-day="3" class="cal-day h-10 w-10 mx-auto rounded-full flex items-center justify-center text-body-md font-body text-light-on-surface hover:bg-light-surface">3</button>
+          <button type="button" data-day="4" class="cal-day h-10 w-10 mx-auto rounded-full flex items-center justify-center text-body-md font-body text-light-on-surface hover:bg-light-surface">4</button>
+
+          <!-- 5: Efeméride (Día del Suelo) -->
+          <button type="button" data-day="5" data-event="true" aria-label="5 de diciembre, Día Mundial del Suelo" class="cal-day relative h-10 w-10 mx-auto rounded-full bg-verde text-light-on-surface font-title text-label-lg flex items-center justify-center transition-transform duration-state-change hover:scale-105">
+            5
+            <span aria-hidden="true" class="absolute -bottom-0.5 w-2 h-2 rounded-full bg-verde-oliva"></span>
+          </button>
+
+          <!-- 6..7 -->
+          <button type="button" data-day="6" class="cal-day h-10 w-10 mx-auto rounded-full flex items-center justify-center text-body-md font-body text-light-on-surface hover:bg-light-surface">6</button>
+          <button type="button" data-day="7" class="cal-day h-10 w-10 mx-auto rounded-full flex items-center justify-center text-body-md font-body text-light-on-surface hover:bg-light-surface">7</button>
+
+          <!-- 8: Seleccionado por defecto (Día del Bosque Nublado del Caribe) -->
+          <button type="button" data-day="8" data-event="true" aria-pressed="true" aria-label="8 de diciembre, Día del Bosque Nublado del Caribe" class="cal-day cal-selected relative h-10 w-10 mx-auto rounded-full bg-light-primary text-light-on-primary font-title text-label-lg flex items-center justify-center transition-transform duration-state-change">
+            8
+            <!-- Pequeño símbolo de mariposa CREDIA sobre el día seleccionado -->
+            <svg aria-hidden="true" class="w-3.5 h-3.5 absolute -top-1 -right-1" viewBox="0 0 32 32" fill="none">
+              <path d="M15.5 16C12 9 4.5 6.5 4 12.5C3.6 17 9.5 18.5 15.5 16Z" fill="#80D2F2"></path>
+              <path d="M16.5 16C20 9 27.5 6.5 28 12.5C28.4 17 22.5 18.5 16.5 16Z" fill="#A2BF39"></path>
+              <path d="M15.5 16.8C11.5 17.8 6.5 21 8.5 24.8C10.2 28 14.2 23.5 15.5 16.8Z" fill="#A2BF39"></path>
+              <path d="M16.5 16.8C20.5 17.8 25.5 21 23.5 24.8C21.8 28 17.8 23.5 16.5 16.8Z" fill="#80D2F2"></path>
+            </svg>
+          </button>
+
+          <!-- 9..10 -->
+          <button type="button" data-day="9" class="cal-day h-10 w-10 mx-auto rounded-full flex items-center justify-center text-body-md font-body text-light-on-surface hover:bg-light-surface">9</button>
+          <button type="button" data-day="10" class="cal-day h-10 w-10 mx-auto rounded-full flex items-center justify-center text-body-md font-body text-light-on-surface hover:bg-light-surface">10</button>
+
+          <!-- 11: Efeméride (Día Internacional de las Montañas) -->
+          <button type="button" data-day="11" data-event="true" aria-label="11 de diciembre, Día Internacional de las Montañas" class="cal-day relative h-10 w-10 mx-auto rounded-full bg-verde text-light-on-surface font-title text-label-lg flex items-center justify-center transition-transform duration-state-change hover:scale-105">
+            11
+            <span aria-hidden="true" class="absolute -bottom-0.5 w-2 h-2 rounded-full bg-verde-oliva"></span>
+          </button>
+
+          <!-- 12..13 -->
+          <button type="button" data-day="12" class="cal-day h-10 w-10 mx-auto rounded-full flex items-center justify-center text-body-md font-body text-light-on-surface hover:bg-light-surface">12</button>
+          <button type="button" data-day="13" class="cal-day h-10 w-10 mx-auto rounded-full flex items-center justify-center text-body-md font-body text-light-on-surface hover:bg-light-surface">13</button>
+
+          <!-- 14: Efeméride (Conservación de Aves del Caribe) -->
+          <button type="button" data-day="14" data-event="true" aria-label="14 de diciembre, Día de las Aves del Caribe" class="cal-day relative h-10 w-10 mx-auto rounded-full bg-verde text-light-on-surface font-title text-label-lg flex items-center justify-center transition-transform duration-state-change hover:scale-105">
+            14
+            <span aria-hidden="true" class="absolute -bottom-0.5 w-2 h-2 rounded-full bg-verde-oliva"></span>
+          </button>
+
+          <!-- 15..20 -->
+          <button type="button" data-day="15" class="cal-day h-10 w-10 mx-auto rounded-full flex items-center justify-center text-body-md font-body text-light-on-surface hover:bg-light-surface">15</button>
+          <button type="button" data-day="16" class="cal-day h-10 w-10 mx-auto rounded-full flex items-center justify-center text-body-md font-body text-light-on-surface hover:bg-light-surface">16</button>
+          <button type="button" data-day="17" class="cal-day h-10 w-10 mx-auto rounded-full flex items-center justify-center text-body-md font-body text-light-on-surface hover:bg-light-surface">17</button>
+          <button type="button" data-day="18" class="cal-day h-10 w-10 mx-auto rounded-full flex items-center justify-center text-body-md font-body text-light-on-surface hover:bg-light-surface">18</button>
+          <button type="button" data-day="19" class="cal-day h-10 w-10 mx-auto rounded-full flex items-center justify-center text-body-md font-body text-light-on-surface hover:bg-light-surface">19</button>
+          <button type="button" data-day="20" class="cal-day h-10 w-10 mx-auto rounded-full flex items-center justify-center text-body-md font-body text-light-on-surface hover:bg-light-surface">20</button>
+
+          <!-- 21: Efeméride (Cuidado de Cuencas y Ríos) -->
+          <button type="button" data-day="21" data-event="true" aria-label="21 de diciembre, Día de las Cuencas y Ríos" class="cal-day relative h-10 w-10 mx-auto rounded-full bg-verde text-light-on-surface font-title text-label-lg flex items-center justify-center transition-transform duration-state-change hover:scale-105">
+            21
+            <span aria-hidden="true" class="absolute -bottom-0.5 w-2 h-2 rounded-full bg-verde-oliva"></span>
+          </button>
+
+          <!-- 22..31 -->
+          <button type="button" data-day="22" class="cal-day h-10 w-10 mx-auto rounded-full flex items-center justify-center text-body-md font-body text-light-on-surface hover:bg-light-surface">22</button>
+          <button type="button" data-day="23" class="cal-day h-10 w-10 mx-auto rounded-full flex items-center justify-center text-body-md font-body text-light-on-surface hover:bg-light-surface">23</button>
+          <button type="button" data-day="24" class="cal-day h-10 w-10 mx-auto rounded-full flex items-center justify-center text-body-md font-body text-light-on-surface hover:bg-light-surface">24</button>
+          <button type="button" data-day="25" class="cal-day h-10 w-10 mx-auto rounded-full flex items-center justify-center text-body-md font-body text-light-on-surface hover:bg-light-surface">25</button>
+          <button type="button" data-day="26" class="cal-day h-10 w-10 mx-auto rounded-full flex items-center justify-center text-body-md font-body text-light-on-surface hover:bg-light-surface">26</button>
+          <button type="button" data-day="27" class="cal-day h-10 w-10 mx-auto rounded-full flex items-center justify-center text-body-md font-body text-light-on-surface hover:bg-light-surface">27</button>
+          <button type="button" data-day="28" class="cal-day h-10 w-10 mx-auto rounded-full flex items-center justify-center text-body-md font-body text-light-on-surface hover:bg-light-surface">28</button>
+          <button type="button" data-day="29" class="cal-day h-10 w-10 mx-auto rounded-full flex items-center justify-center text-body-md font-body text-light-on-surface hover:bg-light-surface">29</button>
+          <button type="button" data-day="30" class="cal-day h-10 w-10 mx-auto rounded-full flex items-center justify-center text-body-md font-body text-light-on-surface hover:bg-light-surface">30</button>
+          <button type="button" data-day="31" class="cal-day h-10 w-10 mx-auto rounded-full flex items-center justify-center text-body-md font-body text-light-on-surface hover:bg-light-surface">31</button>
+        </div>
+
+        <!-- Leyenda compacta de indicadores -->
+        <div class="relative z-10 flex items-center justify-center gap-gutter-lg pt-gutter-xs border-t border-light-outline-variant/60">
+          <div class="flex items-center gap-gutter-xs">
+            <span class="w-3 h-3 rounded-full bg-light-primary" aria-hidden="true"></span>
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Seleccionado</span>
+          </div>
+          <div class="flex items-center gap-gutter-xs">
+            <span class="w-3 h-3 rounded-full bg-verde" aria-hidden="true"></span>
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Efeméride</span>
+          </div>
+        </div>
       </section>
-      <section class="rounded-3xl bg-white p-5 shadow-sm md:p-7">
-        <div class="mb-4 flex items-center justify-between gap-3">
-          <h2 class="text-lg font-bold">Actividades de esta fecha</h2>
-          <span id="selected-count" class="rounded-full bg-verde-soft px-3 py-1 text-xs font-semibold text-ink">0</span>
-        </div>
-        <div id="eventos-dia" class="flex flex-col gap-3">
-          <div class="rounded-2xl bg-gris-claro p-4 text-sm text-light-on-surface-variant">Cargando actividades...</div>
-        </div>
-      </section>
-      <section class="rounded-3xl bg-white p-5 shadow-sm md:p-7">
-        <h2 class="mb-4 text-lg font-bold">Próximas fechas del mes</h2>
-        <div id="proximas-fechas" class="flex flex-col gap-3">
-          <p class="text-sm text-light-on-surface-variant">Cargando...</p>
-        </div>
-      </section>
-    </aside>
-  </main>
 
-  <footer class="border-t border-light-outline-variant/60 bg-white">
-    <div class="mx-auto flex max-w-7xl flex-col gap-2 px-5 py-6 text-xs text-light-on-surface-variant md:flex-row md:items-center md:justify-between md:px-8">
-      <span>CREDIA · Calendario Ambiental</span>
-      <span>La Ceiba, Atlántida, Honduras</span>
-    </div>
-  </footer>
-</body>
-</html>
+      <!-- 4. TARJETA DE CELEBRACIÓN SELECCIONADA -->
+      <section aria-labelledby="seleccion-titulo" class="flex flex-col gap-gutter-sm">
+        <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="relative rounded-xl bg-celeste-soft p-gutter-lg overflow-hidden flex flex-col gap-gutter-md">
+          <div aria-hidden="true" class="absolute -top-8 -right-8 w-28 h-28 rounded-full bg-celeste"></div>
+          <div aria-hidden="true" class="absolute -bottom-6 -left-6 w-20 h-20 rounded-full bg-verde/45"></div>
+
+          <div class="relative z-10 flex items-center justify-between gap-gutter-sm">
+            <span id="card-fecha" data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-primary uppercase">08 de diciembre, 2027</span>
+            <span class="inline-flex items-center gap-1 rounded-full bg-light-surface px-gutter-sm py-1">
+              <span class="w-2 h-2 rounded-full bg-verde" aria-hidden="true"></span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface">Destacada</span>
+            </span>
+          </div>
+
+          <div class="relative z-10 flex flex-col gap-gutter-md">
+            <div class="w-full aspect-[16/10] rounded-lg overflow-hidden bg-light-surface">
+              <img id="card-img" src="https://lh3.googleusercontent.com/aida/ALJJyrAIQL-6ymHXJwgq4f5rlj3SCisIUwKCU7yJbIcZC3ZDgU5Aw7Ao-0tvsknM-kycE6apmYcjAmun2n8S3KkqxDmfdQFFqlPpwxfNaaGDBRBofDEk5h62GDJuDVc32lvdwYQnnf5h6Ez908CEjkE5RzFt5UDgHELCCacMLpwJtJcIUY6IGBOF3qDqbyJsN3mgWCCUCTVaHIx_5yp-yJY-XI2t8_2IWZWTqcq2HcPjHtjcarm9yDAeGy31Owao9jVR" alt="Bosque Nublado del Caribe en Honduras" class="w-full h-full object-cover">
+            </div>
+            <div class="flex flex-col gap-gutter-xs">
+              <h2 id="seleccion-titulo" data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface text-balance">
+                Día del Bosque Nublado del Caribe
+              </h2>
+              <p id="card-desc" data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface text-pretty">
+                Los bosques de Atlántida capturan la neblina que alimenta nuestros ríos y cuencas.
+              </p>
+            </div>
+          </div>
+
+          <div class="relative z-10 flex flex-col gap-gutter-sm">
+            <a href="../detalle-efemeride/DetalleEfemeride.html" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="w-full inline-flex items-center justify-center gap-gutter-sm rounded-full bg-light-primary text-light-on-primary px-gutter-lg py-3 min-h-12 transition-colors duration-state-change ease-state-change hover:bg-ink focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary">
+              <span data-design-text-token="label-lg" class="font-label text-label-lg">Ver celebración</span>
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M5 12h14"></path>
+                <path d="m12 5 7 7-7 7"></path>
+              </svg>
+            </a>
+
+            <a id="btn-agregar-evento" href="../crear-evento/CrearEvento.html?fecha=2027-12-08" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="w-full inline-flex items-center justify-center gap-gutter-sm rounded-full bg-light-surface text-light-on-surface px-gutter-lg py-3 min-h-12 transition-colors duration-state-change ease-state-change hover:bg-verde focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary">
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M12 5v14"></path>
+                <path d="M5 12h14"></path>
+              </svg>
+              <span data-design-text-token="label-lg" class="font-label text-label-lg">Agregar evento</span>
+            </a>
+          </div>
+        </article>
+      </section>
+
+      <!-- 5. PRÓXIMAS FECHAS AMBIENTALES (Tarjetas rectangulares amplias) -->
+      <section aria-labelledby="proximas-titulo" class="flex flex-col gap-gutter-md">
+        <div class="flex items-baseline justify-between gap-gutter-sm">
+          <h2 id="proximas-titulo" data-design-text-token="headline-md" class="font-title text-headline-md text-light-on-surface">
+            Próximas fechas ambientales
+          </h2>
+          <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Diciembre</span>
+        </div>
+
+        <div class="flex flex-col gap-gutter-md">
+          <!-- Tarjeta 1 -->
+          <a href="../detalle-efemeride/DetalleEfemeride.html" data-component-id="card-proxima-1" data-component-type="card" data-component-variant="interactive" class="rounded-xl bg-verde-soft overflow-hidden flex flex-col transition-transform duration-state-change ease-state-change hover:scale-[1.01] focus-visible:outline focus-visible:outline-2 focus-visible:outline-light-primary">
+            <div class="w-full aspect-[16/10] overflow-hidden bg-light-surface">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrCHPMY3GiXjGyrUlOJbMLwVvAu0EdOOzICCwjAGTww152XGcs25VRtI22t3WgYY0R7OAXRE75SuWf849govCWJdcSVCRJWTmZvUtPlVLdt3KBkY9NZLTQRHjqH6m4HUb4yijwETK6JiSQ5SaLLkHchwkQTsAMXN4zXYTzvaIYpwN3Gu2ANlBqvN885m9q6-hwjNsCWsKp24BQ-rUL_zArL-Te_gF2sHUUv1yZOKoxwsP3lKCWE7SC3sNm6uoUFQDOejoA" alt="Sendero en montaña tropical de Honduras" class="w-full h-full object-cover">
+            </div>
+            <div class="p-gutter-md flex flex-col gap-0.5">
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-secondary">11 DIC · 2027</span>
+              <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Día de las Montañas</h3>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Cuidado de la cordillera Nombre de Dios.</p>
+            </div>
+          </a>
+
+          <!-- Tarjeta 2 -->
+          <a href="../detalle-efemeride/DetalleEfemeride.html" data-component-id="card-proxima-2" data-component-type="card" data-component-variant="interactive" class="rounded-xl bg-gris-claro overflow-hidden flex flex-col transition-transform duration-state-change ease-state-change hover:scale-[1.01] focus-visible:outline focus-visible:outline-2 focus-visible:outline-light-primary">
+            <div class="w-full aspect-[16/10] overflow-hidden bg-light-surface">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrDAeAG4lXvkJtLA-gOjyIg-sxp8vwIY9tNWYKwUro7pLQDmdzaebkdzjAnRgmeqkmusvbxHRUOg2i6PeK0SS_8n348GRd8wSlLUWtbMeuzCSv4jMSH1M6-ZCx7GcvQrzJ-EBcNDDUcC5uIjbZoFmMYmdUGQPiL5UXxBckIOCBtbNLMbsn1pJ_bIUKwd-HZYdn_h6UD6cZ2XAqvRv3Ow-u3wmoftM6SlHM2RYbnwVph5DY00fG5d8Kb3K324iDkcyK6KBg" alt="Tucán en bosque del Caribe" class="w-full h-full object-cover">
+            </div>
+            <div class="p-gutter-md flex flex-col gap-0.5">
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-primary">14 DIC · 2027</span>
+              <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Aves del Caribe</h3>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Conteo comunitario de especies migratorias.</p>
+            </div>
+          </a>
+
+          <!-- Tarjeta 3 -->
+          <a href="../detalle-efemeride/DetalleEfemeride.html" data-component-id="card-proxima-3" data-component-type="card" data-component-variant="interactive" class="rounded-xl bg-azul-soft overflow-hidden flex flex-col transition-transform duration-state-change ease-state-change hover:scale-[1.01] focus-visible:outline focus-visible:outline-2 focus-visible:outline-light-primary">
+            <div class="w-full aspect-[16/10] overflow-hidden bg-light-surface">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrD3V-1Ga6ZDqbgEiGIkH5eQzbDdpTe2kQExuRxhEAlCY2eAYZX5lsawjCptKl5MN4aVmwvv1xR_iHhxYV91iT5KDpSFAi5fCc6PS2GBrAGsqEug-RgG0jMjcnJeZjXtQyWOu_7CGr7Du56Mi_RMNzMoeg-a1us183s2Rqh1aG7yJGiyZ0N8sUT4FcpV2lee9aSaI2WnqTilFEp7SENrtbfIgkyItvYHUQZkfwo1Ze1y_JdysYZzPuDPg-BhFIi02ajgc8EbiNFRtg" alt="Orquídea nacional en bosque húmedo" class="w-full h-full object-cover">
+            </div>
+            <div class="p-gutter-md flex flex-col gap-0.5">
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-primary">21 DIC · 2027</span>
+              <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Flora y Cuencas</h3>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Protección de orquídeas y nacientes.</p>
+            </div>
+          </a>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- 6. NAVEGACIÓN INFERIOR (Idéntica a Inicio.html y DetalleEfemeride.html) -->
+    <nav aria-label="Navegación principal" class="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-md z-30 bg-light-surface border-t border-light-outline-variant px-gutter-md py-gutter-sm">
+      <ul class="grid grid-cols-3 items-center gap-gutter-xs">
+        <li>
+          <a href="../inicio/Inicio.html" class="flex flex-col items-center justify-center gap-1 py-1.5 rounded-lg text-light-on-surface-variant hover:text-light-on-surface focus-visible:outline focus-visible:outline-2 focus-visible:outline-light-primary">
+            <span class="inline-flex items-center justify-center w-12 h-7 rounded-full">
+              <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M4 10.5 12 4l8 6.5V20a1 1 0 0 1-1 1h-4.5v-5.5a2.5 2.5 0 0 0-5 0V21H5a1 1 0 0 1-1-1v-9.5Z"></path>
+              </svg>
+            </span>
+            <span data-design-text-token="mono-sm" class="font-label text-mono-sm">Inicio</span>
+          </a>
+        </li>
+
+        <li>
+          <a href="#calendario" aria-current="page" class="flex flex-col items-center justify-center gap-1 py-1.5 rounded-lg text-light-primary focus-visible:outline focus-visible:outline-2 focus-visible:outline-light-primary">
+            <span class="inline-flex items-center justify-center w-12 h-7 rounded-full bg-celeste-soft">
+              <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="3.5" y="5" width="17" height="15.5" rx="3"></rect>
+                <path d="M8 3.5V6.5M16 3.5V6.5M3.5 10h17"></path>
+                <circle cx="12" cy="15" r="1.5"></circle>
+              </svg>
+            </span>
+            <span data-design-text-token="mono-sm" class="font-label text-mono-sm">Calendario</span>
+          </a>
+        </li>
+
+        <li>
+          <a href="../detalle-efemeride/DetalleEfemeride.html" class="flex flex-col items-center justify-center gap-1 py-1.5 rounded-lg text-light-on-surface-variant hover:text-light-on-surface focus-visible:outline focus-visible:outline-2 focus-visible:outline-light-primary">
+            <span class="inline-flex items-center justify-center w-12 h-7 rounded-full">
+              <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="12" cy="12" r="8.5"></circle>
+                <polygon points="15.5 8.5 13.5 13.5 8.5 15.5 10.5 10.5 15.5 8.5"></polygon>
+              </svg>
+            </span>
+            <span data-design-text-token="mono-sm" class="font-label text-mono-sm">Explorar</span>
+          </a>
+        </li>
+      </ul>
+    </nav>
+
+  </div>
+
+  <script defer src="../config.js"></script><script defer src="../shared/api.js"></script><script defer src="../shared/calendar.js"></script>
+
+
+</body></html>

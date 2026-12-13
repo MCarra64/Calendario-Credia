@@ -122,7 +122,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
   </style>
 <style>@media(min-width:768px){main{max-width:1100px;margin-inline:auto;width:100%}} .cal-day.has-events{box-shadow:inset 0 -3px 0 #526600} .cal-day.selected{background:#0061A4!important;color:white!important}</style></head>
 <body class="bg-gris-claro text-light-on-surface font-body antialiased">
-  <div class="min-h-[884px] max-w-md mx-auto bg-light-surface relative overflow-x-hidden flex flex-col" data-stitch-vh="min-h-[884px]===min-h-screen">
+  <div class="min-h-screen max-w-5xl mx-auto bg-light-surface relative overflow-x-hidden flex flex-col" data-stitch-vh="min-h-[884px]===min-h-screen">
 
     <!-- 1. ENCABEZADO: Logotipo CREDIA + título «Calendario Ambiental» -->
     <header class="px-page-margin pt-gutter-lg pb-gutter-md flex items-center justify-between gap-gutter-md bg-light-surface relative z-10">
@@ -166,7 +166,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           </button>
 
           <div class="flex flex-col items-center">
-            <span id="mes-titulo" data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface">Diciembre 2027</span>
+            <span id="mes-titulo" data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface">Calendario ambiental</span>
             <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">5 celebraciones este mes</span>
           </div>
 
@@ -277,7 +277,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           </div>
           <div class="flex items-center gap-gutter-xs">
             <span class="w-3 h-3 rounded-full bg-verde" aria-hidden="true"></span>
-            <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Efeméride</span>
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Actividad publicada</span>
           </div>
         </div>
       </section>
@@ -292,7 +292,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             <span id="card-fecha" data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-primary uppercase">08 de diciembre, 2027</span>
             <span class="inline-flex items-center gap-1 rounded-full bg-light-surface px-gutter-sm py-1">
               <span class="w-2 h-2 rounded-full bg-verde" aria-hidden="true"></span>
-              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface">Destacada</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface"id="card-category" class="font-label text-label-sm text-light-on-surface">Actividad</span>
             </span>
           </div>
 
@@ -319,7 +319,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
               </svg>
             </a>
 
-            <a id="btn-agregar-evento" href="../crear-evento/CrearEvento.html?fecha=2027-12-08" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="w-full inline-flex items-center justify-center gap-gutter-sm rounded-full bg-light-surface text-light-on-surface px-gutter-lg py-3 min-h-12 transition-colors duration-state-change ease-state-change hover:bg-verde focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary">
+            <a id="btn-agregar-evento" href="../credia_login/code.html" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="w-full inline-flex items-center justify-center gap-gutter-sm rounded-full bg-light-surface text-light-on-surface px-gutter-lg py-3 min-h-12 transition-colors duration-state-change ease-state-change hover:bg-verde focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary">
               <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <path d="M12 5v14"></path>
                 <path d="M5 12h14"></path>
@@ -381,7 +381,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     </main>
 
     <!-- 6. NAVEGACIÓN INFERIOR (Idéntica a Inicio.html y DetalleEfemeride.html) -->
-    <nav aria-label="Navegación principal" class="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-md z-30 bg-light-surface border-t border-light-outline-variant px-gutter-md py-gutter-sm">
+    <nav aria-label="Navegación principal" class="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-5xl z-30 bg-light-surface border-t border-light-outline-variant px-gutter-md py-gutter-sm">
       <ul class="grid grid-cols-3 items-center gap-gutter-xs">
         <li>
           <a href="../inicio/Inicio.html" class="flex flex-col items-center justify-center gap-1 py-1.5 rounded-lg text-light-on-surface-variant hover:text-light-on-surface focus-visible:outline focus-visible:outline-2 focus-visible:outline-light-primary">

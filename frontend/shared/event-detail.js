@@ -19,20 +19,25 @@
   const safeShape = (value) => ['rounded', 'capsule', 'oval', 'editorial'].includes(value) ? value : 'rounded';
   const safeSize = (value) => ({ full: 'md:col-span-12', '7': 'md:col-span-7', '6': 'md:col-span-6', '5': 'md:col-span-5' }[value] || 'md:col-span-12');
 
-  function displayDate(event) {
-    if (dateParam && /^\d{4}-\d{2}-\d{2}$/.test(dateParam)) {
-      const p = dateParam.split('-').map(Number);
-      return new Date(p[0], p[1] - 1, p[2]).toLocaleDateString('es-HN', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
+  function getEventDate(event) {
+    let iso = dateParam && /^\\d{4}-\\d{2}-\\d{2}$/.test(dateParam) ? dateParam : '';
+    if (!iso) {
+      const date = (event.fechas || [])[0];
+      if (!date) return null;
+      iso = date.fecha_unica;
+      if (date.tipo_recurrencia === 'ANUAL') {
+        const now = new Date();
+        iso = now.getFullYear() + '-' + String(date.mes).padStart(2, '0') + '-' + String(date.dia).padStart(2, '0');
+      }
     }
-    const date = (event.fechas || [])[0];
-    if (!date) return 'Fecha por confirmar';
-    let iso = date.fecha_unica;
-    if (date.tipo_recurrencia === 'ANUAL') {
-      const now = new Date();
-      iso = now.getFullYear() + '-' + String(date.mes).padStart(2, '0') + '-' + String(date.dia).padStart(2, '0');
-    }
+    if (!iso) return null;
     const p = iso.split('-').map(Number);
-    return new Date(p[0], p[1] - 1, p[2]).toLocaleDateString('es-HN', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
+    return new Date(p[0], p[1] - 1, p[2]);
+  }
+
+  function displayDate(event) {
+    const date = getEventDate(event);
+    return date ? date.toLocaleDateString('es-HN', { day: '2-digit', month: '2-digit', year: 'numeric' }) : 'Fecha por confirmar';
   }
 
   function wireReturnLinks() {
@@ -94,8 +99,19 @@
       const event = result.data;
       document.title = 'CREDIA — ' + event.titulo;
       document.getElementById('event-title').textContent = event.titulo;
+      const eventDate = getEventDate(event);
       document.getElementById('event-date').textContent = displayDate(event);
       document.getElementById('event-category').textContent = event.categoria || event.etiqueta || 'Actividad';
+      if (eventDate) {
+        document.getElementById('event-cover-day').textContent = String(eventDate.getDate());
+        document.getElementById('event-cover-month').textContent = eventDate.toLocaleDateString('es-HN', { month: 'long' }).toUpperCase();
+        document.getElementById('event-cover-year').textContent = String(eventDate.getFullYear());
+        document.getElementById('event-weekday').textContent = eventDate.toLocaleDateString('es-HN', { weekday: 'long' });
+      } else {
+        document.getElementById('event-cover-day').textContent = '—';
+        document.getElementById('event-cover-month').textContent = 'POR CONFIRMAR';
+        document.getElementById('event-cover-year').textContent = '';
+      }
 
       const cover = document.getElementById('event-cover');
       const style = ['fullbleed', 'oval', 'framed'].includes(event.estilo_portada) ? event.estilo_portada : 'fullbleed';

@@ -201,20 +201,15 @@
                     <div id="preview-cards" class="mt-4 flex flex-col gap-3"></div><button id="preview-refresh"
                         type="button" class="btn-secondary mt-4 w-full">Actualizar vista previa</button>
                 </section>
-                <section class="rounded-3xl bg-white p-5 shadow-sm md:p-6">
-                    <p class="text-xs font-semibold uppercase tracking-[.16em] text-light-primary">Publicación</p>
-                    <h2 class="mt-1 text-lg font-bold">Guardar y publicar</h2>
-                    <p class="mt-2 text-xs leading-5 text-light-on-surface-variant">Los borradores solo son visibles
-                        para usuarios autorizados. Al publicar, la actividad aparecerá en el calendario público.</p>
-                    <button id="save-draft" type="button" class="btn-secondary mt-5 w-full">Guardar
-                        borrador</button><button id="publish-event" type="button"
-                        class="btn-primary mt-3 w-full">Guardar y publicar</button><a href="administracion.html"
-                        class="mt-4 block text-center text-xs font-semibold text-light-primary hover:underline">Volver
-                        al listado de eventos</a>
-                </section>
+                
             </aside>
         </div>
     </main>
+    <div class="editor-action-dock" role="group" aria-label="Acciones del evento">
+        <button id="preview-toggle" type="button" class="btn-secondary editor-preview-toggle">Vista previa</button>
+        <button id="save-draft" type="button" class="btn-secondary editor-save-draft">Guardar borrador</button>
+        <button id="publish-event" type="button" class="btn-primary editor-publish">Guardar y publicar</button>
+    </div>
 </body>
 
 </html>

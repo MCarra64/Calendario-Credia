@@ -1463,3 +1463,25 @@ body.page-editor.editor-preview-mode .editor-public-cover{min-height:clamp(300px
  body.page-editor.editor-preview-mode .editor-public-cover{min-height:390px}
 }
 @media(max-width:380px){body.page-editor .editor-context-title h1{font-size:16px}body.page-editor .editor-status{font-size:8px}body.page-editor .editor-add-grid button{padding:10px}}
+
+
+/* Selector circular de la paleta institucional para el fondo de portada */
+body.page-editor .editor-color-help{margin:2px 0 5px;color:#697579;font-size:11px;font-weight:400;line-height:1.5}
+body.page-editor .cover-color-options{display:flex;align-items:center;flex-wrap:wrap;gap:12px;margin-top:7px}
+body.page-editor .cover-color-swatch{display:grid;place-items:center;width:42px;height:42px;padding:4px;border:2px solid transparent;border-radius:50%;background:transparent;cursor:pointer;transition:border-color .15s,transform .15s}
+body.page-editor .cover-color-swatch:hover{transform:translateY(-2px)}
+body.page-editor .cover-color-swatch:focus-visible{outline:2px solid #0061A4;outline-offset:3px}
+body.page-editor .cover-color-swatch span{display:block;width:30px;height:30px;border:1px solid rgba(21,28,37,.16);border-radius:50%;background:var(--swatch-color)}
+body.page-editor .cover-color-swatch.is-selected{border-color:#0061A4}
+body.page-editor .cover-color-swatch.is-selected span{box-shadow:inset 0 0 0 2px #fff,0 0 0 1px #0061A4}
+body.page-editor .editor-cover-scrim{background:linear-gradient(180deg,rgba(10,18,16,.04),rgba(10,18,16,.10) 42%,rgba(10,18,16,.82))}
+@media(max-width:767px){body.page-editor .cover-color-options{gap:8px}body.page-editor .cover-color-swatch{width:40px;height:40px}}
+/* La portada pública conserva el color elegido como base y lo mezcla con el degradado */
+#event-cover.cover-theme-ink{background:#151C25;color:#fff}
+#event-cover.cover-theme-azul{background:#2B88D9;color:#151C25}
+#event-cover.cover-theme-celeste{background:#80D2F2;color:#151C25}
+#event-cover.cover-theme-verde{background:#A2BF39;color:#151C25}
+#event-cover.cover-theme-verde-oliva{background:#A2A63C;color:#151C25}
+#event-cover.cover-theme-gris{background:#F2F2F2;color:#151C25}
+#event-cover.cover-theme-blanco{background:#FFFFFF;color:#151C25}
+#event-cover.cover-theme-azul-acciones{background:#0061A4;color:#fff}

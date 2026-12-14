@@ -1102,3 +1102,46 @@ body.page-detail .credia-shared-header>div>a span{
   body.page-detail #event-cards{grid-template-columns:minmax(0,1fr)!important;gap:16px}
   body.page-detail #event-cards>*{grid-column:1/-1!important}
 }
+
+
+/* Portada editorial: composición de Stitch, fotografía y bloque editorial continuo */
+body.page-detail #event-cover.cover-style-fullbleed{display:flex;flex-direction:column;min-height:0!important;overflow:hidden;background:#151C25!important;color:#fff}
+body.page-detail #event-cover.cover-style-fullbleed .editorial-photo-stage{position:relative;isolation:isolate;width:100%;height:clamp(360px,78vw,660px);min-height:360px;overflow:hidden;background:#243B35}
+body.page-detail #event-cover.cover-style-fullbleed .editorial-photo-stage #event-image{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 48%}
+body.page-detail #event-cover.cover-style-fullbleed .editorial-photo-stage .detail-hero{position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,18,16,.18),rgba(10,18,16,.04) 48%,rgba(10,18,16,.68))}
+body.page-detail #event-cover.cover-style-fullbleed .editorial-photo-brand{position:absolute;z-index:3;top:clamp(18px,4vw,30px);left:clamp(18px,4vw,30px);display:inline-flex;align-items:center;gap:8px;padding:9px 15px;border-radius:999px;background:rgba(250,251,249,.94);color:#26343B;font-size:12px;font-weight:600;box-shadow:0 4px 18px rgba(0,0,0,.12)}
+body.page-detail #event-cover.cover-style-fullbleed .editorial-photo-brand:first-letter{color:#58A9C7}
+body.page-detail #event-cover.cover-style-fullbleed .editorial-photo-day{position:absolute;z-index:3;top:0;right:0;min-width:82px;padding:12px 18px 15px;border-radius:0 0 0 18px;background:rgba(82,151,177,.72);color:#fff;font-size:clamp(38px,8vw,58px);font-weight:800;line-height:1;text-align:center}
+body.page-detail #event-cover.cover-style-fullbleed .editorial-photo-month{position:absolute;z-index:3;right:clamp(18px,4vw,30px);bottom:18px;display:flex;flex-direction:column;align-items:flex-end;color:#fff;text-align:right;text-shadow:0 2px 12px rgba(0,0,0,.35)}
+body.page-detail #event-cover.cover-style-fullbleed .editorial-photo-month span{color:#8AD7F1;font-size:12px;font-weight:600;line-height:1.2}
+body.page-detail #event-cover.cover-style-fullbleed .editorial-photo-month strong{font-size:clamp(24px,5vw,36px);font-weight:800;line-height:1.05}
+body.page-detail #event-cover.cover-style-fullbleed>.event-cover-copy{display:block;width:100%;max-width:none;margin:0;padding:0 clamp(18px,4vw,42px) 34px;border-radius:0;background:#151C25;box-shadow:none;backdrop-filter:none}
+body.page-detail #event-cover.cover-style-fullbleed .event-cover-copy>a{display:none!important}
+body.page-detail #event-cover.cover-style-fullbleed .event-date-strip{display:flex;align-items:center;gap:9px;min-height:48px;border-top:1px solid rgba(255,255,255,.12);border-bottom:1px solid rgba(255,255,255,.12);color:#fff}
+body.page-detail #event-cover.cover-style-fullbleed .event-date-icon{color:#8AD7F1;font-size:17px;line-height:1}
+body.page-detail #event-cover.cover-style-fullbleed .event-cover-date{color:#fff;font-size:13px;font-weight:600;text-transform:none}
+body.page-detail #event-cover.cover-style-fullbleed .event-date-weekday{margin-left:auto;color:#8AD7F1;font-size:11px;font-weight:500}
+body.page-detail #event-cover.cover-style-fullbleed .event-cover-copy-inner{max-width:900px;padding-top:17px}
+body.page-detail #event-cover.cover-style-fullbleed .event-cover-category{display:block;margin:0 0 3px;padding:0;background:transparent;color:#8AD7F1;font-size:11px;font-weight:500;letter-spacing:.015em;text-transform:none}
+body.page-detail #event-cover.cover-style-fullbleed .event-cover-copy h1{margin:0;color:#fff;font-size:clamp(25px,4vw,40px);font-weight:800;line-height:1.14;letter-spacing:-.025em}
+body.page-detail #event-cover.cover-style-fullbleed .event-cover-description{margin-top:8px;color:rgba(255,255,255,.9);font-size:14px;line-height:1.55}
+body.page-detail #event-cover.cover-style-fullbleed .event-cover-location{margin-top:10px;color:#8AD7F1;font-size:12px}
+body.page-detail #event-cover.cover-style-fullbleed.cover-without-image .editorial-photo-stage{background:linear-gradient(135deg,#1D3943,#18252D)}
+@media(min-width:768px){
+ body.page-detail #event-cover.cover-style-fullbleed .editorial-photo-stage{height:clamp(500px,52vw,760px);min-height:500px}
+ body.page-detail #event-cover.cover-style-fullbleed>.event-cover-copy{padding:0 clamp(32px,7vw,112px) 48px}
+ body.page-detail #event-cover.cover-style-fullbleed .event-cover-copy-inner{max-width:1100px;padding-top:22px}
+ body.page-detail #event-cover.cover-style-fullbleed .event-date-strip{min-height:54px}
+}
+@media(max-width:767px){
+ body.page-detail #event-cover.cover-style-fullbleed .editorial-photo-stage{height:clamp(340px,112vw,410px);min-height:340px}
+ body.page-detail #event-cover.cover-style-fullbleed .editorial-photo-brand{top:18px;left:16px;padding:8px 12px;font-size:11px}
+ body.page-detail #event-cover.cover-style-fullbleed .editorial-photo-day{min-width:72px;padding:10px 14px 12px;border-radius:0 0 0 15px;font-size:42px}
+ body.page-detail #event-cover.cover-style-fullbleed .editorial-photo-month{right:16px;bottom:15px}
+ body.page-detail #event-cover.cover-style-fullbleed .editorial-photo-month strong{font-size:24px}
+ body.page-detail #event-cover.cover-style-fullbleed>.event-cover-copy{padding:0 16px 28px}
+ body.page-detail #event-cover.cover-style-fullbleed .event-date-strip{min-height:44px;gap:7px}
+ body.page-detail #event-cover.cover-style-fullbleed .event-cover-date{font-size:12px}
+ body.page-detail #event-cover.cover-style-fullbleed .event-cover-copy-inner{padding-top:14px}
+ body.page-detail #event-cover.cover-style-fullbleed .event-cover-copy h1{font-size:23px}
+}

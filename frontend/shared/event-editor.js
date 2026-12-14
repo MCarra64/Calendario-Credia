@@ -88,39 +88,65 @@
     renderPreview();
   }
   function renderPreview() {
-    if ($('editor-mini-title')) $('editor-mini-title').textContent = $('input-title').value.trim() || 'Título del evento';
-    if ($('editor-mini-label')) $('editor-mini-label').textContent = $('input-label').value.trim() || 'Actividad CREDIA';
-    if ($('editor-mini-date')) {
-      const rawDate = getDateMode() === 'ANUAL'
-        ? String($('input-day').value || '1').padStart(2, '0') + '/' + String($('input-month').value || '1').padStart(2, '0')
-        : ($('input-date').value ? $('input-date').value.split('-').reverse().join('/') : '--');
-      $('editor-mini-date').textContent = rawDate;
+    const title = $('input-title').value.trim() || 'Título del evento';
+    const label = $('input-label').value.trim() || $('input-category').selectedOptions[0]?.textContent || 'Actividad';
+    const description = $('input-description').value.trim();
+    const location = $('input-location').value.trim();
+    let date = null, dateText = 'Fecha por confirmar';
+    if (getDateMode() === 'ANUAL') {
+      const day = Number($('input-day').value) || 1, month = Number($('input-month').value) || 1;
+      date = new Date(2024, month - 1, day);
+      dateText = date.toLocaleDateString('es-HN', {day:'2-digit',month:'long'});
+    } else if ($('input-date').value) {
+      const parts = $('input-date').value.split('-').map(Number);
+      date = new Date(parts[0], parts[1]-1, parts[2]);
+      dateText = date.toLocaleDateString('es-HN', {day:'2-digit',month:'long',year:'numeric'});
     }
-    $('preview-title').textContent = $('input-title').value.trim() || 'Título del evento';
-    $('preview-label').textContent = $('input-label').value.trim() || 'Actividad CREDIA';
-    $('preview-description').textContent = $('input-description').value.trim() || 'La descripción del evento aparecerá aquí.';
-    const coverColor = selectedCoverColor();
-    const gradient = 'linear-gradient(to top, rgba(21,28,37,.92),rgba(21,28,37,.10) 72%,rgba(21,28,37,.04))';
-    $('preview-cover').style.backgroundColor = coverColor;
-    $('preview-cover').style.backgroundImage = coverUrl ? gradient + ',url("' + coverUrl.replace(/"/g, '%22') + '")' : gradient;
-    $('preview-cover').style.backgroundSize = 'cover'; $('preview-cover').style.backgroundPosition = 'center';
-    $('editor-cover-preview').style.backgroundColor = coverColor;
-    $('editor-cover-preview').style.setProperty('--cover-background-color', coverColor);
-    let dateText = '--';
-    if (getDateMode() === 'ANUAL') { const d = Number($('input-day').value) || 1, m = Number($('input-month').value) || 1; dateText = d + '/' + String(m).padStart(2, '0'); }
-    else if ($('input-date').value) { const p = $('input-date').value.split('-'); dateText = p[2] + '/' + p[1] + '/' + p[0]; }
-    $('preview-date').textContent = dateText;
-    const preview = $('preview-cards'); preview.replaceChildren();
-    cards.forEach(card => {
-      const box = make('article', 'card-color-' + (colorOptions.includes(card.color) ? card.color : 'gris') + ' card-shape-' + (shapeOptions.includes(card.forma) ? card.forma : 'rounded') + ' p-4');
-      if (card.tipo === 'CIFRA' && card.valor_destacado) box.appendChild(make('p', 'text-3xl font-extrabold', card.valor_destacado));
-      box.appendChild(make('h3', 'font-bold', card.titulo || 'Tarjeta'));
-      if (card.tipo === 'IMAGEN' && card.media_url) { const img = make('img', 'my-2 max-h-28 w-full rounded-lg object-cover'); img.src = card.media_url; img.alt = card.texto_alternativo || ''; box.appendChild(img); }
-      if (card.contenido) box.appendChild(make('p', 'mt-1 whitespace-pre-line text-xs leading-5 opacity-90', card.contenido));
-      if (card.tipo === 'LISTA') (card.items || []).forEach((item, i) => box.appendChild(make('p', 'mt-1 text-xs', (i + 1) + '. ' + item.contenido)));
-      if (card.tipo === 'ACCION' && card.texto_boton) box.appendChild(make('span', 'mt-2 inline-block rounded-full bg-white/80 px-3 py-1 text-[10px] font-bold text-ink', card.texto_boton));
-      preview.appendChild(box);
+    const day = date ? String(date.getDate()) : '—';
+    const month = date ? date.toLocaleDateString('es-HN',{month:'long'}).toUpperCase() : 'POR CONFIRMAR';
+    const year = date && getDateMode() !== 'ANUAL' ? String(date.getFullYear()) : '';
+    $('preview-event-day').textContent = day;
+    $('preview-event-month').textContent = month;
+    $('preview-event-year').textContent = year;
+    $('preview-event-date').textContent = dateText;
+    $('preview-event-weekday').textContent = date ? date.toLocaleDateString('es-HN',{weekday:'long'}) : '';
+    $('preview-event-title').textContent = title;
+    $('preview-event-category').textContent = label;
+    $('preview-event-description').textContent = description;
+    $('preview-event-description').hidden = !description;
+    $('preview-event-location').textContent = location ? 'Lugar: ' + location : '';
+    $('preview-event-location').hidden = !location;
+    const color = selectedCoverColor();
+    const cover = $('preview-event-cover');
+    cover.className = 'detail-preview-cover cover-style-fullbleed cover-theme-' + $('input-theme').value;
+    cover.style.backgroundColor = color;
+    const stage = cover.querySelector('.editorial-photo-stage');
+    stage.style.backgroundColor = color;
+    stage.querySelector('.detail-hero').style.background = 'linear-gradient(180deg,rgba(10,18,16,.18),rgba(10,18,16,.04) 48%,rgba(10,18,16,.68)),linear-gradient(135deg,' + color + '99,' + color + '22)';
+    const image = $('preview-event-image');
+    if (coverUrl) { image.src = coverUrl; image.alt = $('input-cover-alt').value.trim() || title; image.hidden = false; }
+    else { image.removeAttribute('src'); image.hidden = true; }
+    const preview = $('preview-cards');
+    preview.replaceChildren();
+    const activeCards = cards.filter(card => card.activo !== false);
+    activeCards.forEach((card, index) => {
+      const article = make('article', 'card-color-' + (colorOptions.includes(card.color) ? card.color : 'gris') + ' card-shape-' + (shapeOptions.includes(card.forma) ? card.forma : 'rounded') + ' event-info-card overflow-hidden p-5');
+      if (card.tipo === 'IMAGEN' && card.media_url) {
+        const img = make('img','mb-4 max-h-72 w-full rounded-xl object-cover');
+        img.src = card.media_url; img.alt = card.texto_alternativo || card.titulo || 'Imagen de la actividad'; img.loading='lazy'; article.appendChild(img);
+      }
+      if (card.tipo === 'CIFRA' && card.valor_destacado) article.appendChild(make('p','mb-2 text-4xl font-extrabold leading-none',card.valor_destacado));
+      article.appendChild(make('h3','text-lg font-bold leading-snug',card.titulo || ''));
+      if (card.contenido) article.appendChild(make('p','mt-2 whitespace-pre-line text-sm leading-6 opacity-90',card.contenido));
+      if (card.tipo === 'LISTA' && card.items?.length) {
+        const list=make('ol','mt-4 flex flex-col gap-3');
+        card.items.forEach((item,i)=>{const li=make('li','flex items-start gap-3 text-sm leading-6');li.appendChild(make('span','flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-white/70 text-xs font-bold text-ink',String(i+1)));li.appendChild(make('span','pt-0.5',item.contenido));list.appendChild(li);});
+        article.appendChild(list);
+      }
+      if (card.tipo === 'ACCION' && card.texto_boton) article.appendChild(make('span','mt-4 inline-flex rounded-full bg-white/85 px-4 py-2 text-xs font-bold text-ink',card.texto_boton));
+      preview.appendChild(article);
     });
+    $('preview-no-cards').hidden = activeCards.length > 0;
   }
   function hydrateEvent(event) {
     currentStatus = event.estado_codigo || 'BORRADOR'; $('editor-heading').textContent = 'Editar evento'; $('event-status').textContent = event.estado || currentStatus;
@@ -155,9 +181,9 @@
   function showMessage(text, error = false) { message.textContent = text; message.className = 'notice mb-6 ' + (error ? 'notice-error' : 'notice-success'); message.hidden = false; message.scrollIntoView({ behavior: 'smooth', block: 'nearest' }); }
 
   document.querySelectorAll('input[name="date-mode"]').forEach(radio => radio.addEventListener('change', () => { toggleDateMode(); renderPreview(); }));
-  ['input-date', 'input-month', 'input-day', 'input-title', 'input-label', 'input-description'].forEach(id => $(id).addEventListener('input', renderPreview));
+  ['input-date', 'input-month', 'input-day', 'input-title', 'input-label', 'input-description', 'input-location', 'input-cover-alt'].forEach(id => $(id).addEventListener('input', renderPreview));
+  $('input-category').addEventListener('change', renderPreview);
   document.querySelectorAll('[data-add-card]').forEach(button => button.addEventListener('click', () => addCard(button.dataset.addCard)));
-  $('preview-refresh').addEventListener('click', renderPreview);
   document.querySelectorAll('[data-cover-color]').forEach(button => button.addEventListener('click', () => setCoverTheme(button.dataset.coverColor)));
   function setEditorMode(mode) {
     const preview = mode === 'preview';

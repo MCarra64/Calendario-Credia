@@ -100,7 +100,7 @@
   function hydrateEvent(event) {
     currentStatus = event.estado_codigo || 'BORRADOR'; $('editor-heading').textContent = 'Editar evento'; $('event-status').textContent = event.estado || currentStatus;
     $('input-title').value = event.titulo || ''; $('input-label').value = event.etiqueta || ''; $('input-description').value = event.descripcion || ''; $('input-location').value = event.ubicacion || '';
-    $('input-category').value = String(event.categoria_id); $('input-theme').value = event.tema_portada || 'ink'; $('input-cover-style').value = event.estilo_portada || 'fullbleed'; $('input-cover-alt').value = event.portada_alt || '';
+    $('input-category').value = String(event.categoria_id); $('input-theme').value = event.tema_portada || 'ink'; $('input-cover-alt').value = event.portada_alt || '';
     coverMediaId = event.portada_media_id || null; coverUrl = event.portada_url || '';
     if (coverUrl) { $('cover-preview').src = coverUrl; $('cover-preview').hidden = false; $('cover-empty').hidden = true; $('cover-upload-status').textContent = 'Portada guardada. Selecciona otra para reemplazarla.'; }
     const date = (event.fechas || [])[0];
@@ -119,7 +119,7 @@
     if (!title) throw new Error('El título del evento es obligatorio.');
     if (!categoryId) throw new Error('Selecciona una categoría.');
     if (cards.some(card => card.tipo === 'IMAGEN' && !card.media_id)) throw new Error('Carga una imagen en cada tarjeta de tipo Imagen antes de guardar.');
-    const payload = { categoria_id: categoryId, titulo: title, etiqueta: $('input-label').value.trim() || null, descripcion: $('input-description').value.trim() || null, ubicacion: $('input-location').value.trim() || null, portada_media_id: coverMediaId, portada_alt: $('input-cover-alt').value.trim() || null, tema_portada: $('input-theme').value, estilo_portada: $('input-cover-style').value, fechas: currentDates(), tarjetas: cardPayload() };
+    const payload = { categoria_id: categoryId, titulo: title, etiqueta: $('input-label').value.trim() || null, descripcion: $('input-description').value.trim() || null, ubicacion: $('input-location').value.trim() || null, portada_media_id: coverMediaId, portada_alt: $('input-cover-alt').value.trim() || null, tema_portada: $('input-theme').value, estilo_portada: 'fullbleed', fechas: currentDates(), tarjetas: cardPayload() };
     let result;
     if (eventId) result = await api.patch('/api/admin/events/' + eventId, payload);
     else { payload.estado_codigo = 'BORRADOR'; result = await api.post('/api/admin/events', payload); eventId = result.data.evento_id; history.replaceState(null, '', window.location.pathname + '?id=' + encodeURIComponent(eventId)); $('editor-heading').textContent = 'Editar evento'; }
@@ -132,7 +132,17 @@
   document.querySelectorAll('input[name="date-mode"]').forEach(radio => radio.addEventListener('change', () => { toggleDateMode(); renderPreview(); }));
   ['input-date', 'input-month', 'input-day', 'input-title', 'input-label', 'input-description'].forEach(id => $(id).addEventListener('input', renderPreview));
   document.querySelectorAll('[data-add-card]').forEach(button => button.addEventListener('click', () => addCard(button.dataset.addCard)));
-  $('preview-refresh').addEventListener('click', renderPreview); $('save-draft').addEventListener('click', saveDraft); $('publish-event').addEventListener('click', publishEvent); $('logout-button').addEventListener('click', () => api.logout());
+  $('preview-refresh').addEventListener('click', renderPreview);
+  $('preview-toggle').addEventListener('click', () => {
+    if (window.matchMedia('(max-width: 767px)').matches) {
+      const active = document.body.classList.toggle('editor-preview-mode');
+      $('preview-toggle').textContent = active ? 'Seguir editando' : 'Vista previa';
+      $('editor-preview-panel').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    } else {
+      $('editor-preview-panel').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  });
+  $('save-draft').addEventListener('click', saveDraft); $('publish-event').addEventListener('click', publishEvent); $('logout-button').addEventListener('click', () => api.logout());
   coverFile.addEventListener('change', async (event) => {
     event.preventDefault();
     event.stopPropagation();

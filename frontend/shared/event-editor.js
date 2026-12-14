@@ -76,6 +76,14 @@
     });
   }
   function renderPreview() {
+    if ($('editor-mini-title')) $('editor-mini-title').textContent = $('input-title').value.trim() || 'Título del evento';
+    if ($('editor-mini-label')) $('editor-mini-label').textContent = $('input-label').value.trim() || 'Actividad CREDIA';
+    if ($('editor-mini-date')) {
+      const rawDate = getDateMode() === 'ANUAL'
+        ? String($('input-day').value || '1').padStart(2, '0') + '/' + String($('input-month').value || '1').padStart(2, '0')
+        : ($('input-date').value ? $('input-date').value.split('-').reverse().join('/') : '--');
+      $('editor-mini-date').textContent = rawDate;
+    }
     $('preview-title').textContent = $('input-title').value.trim() || 'Título del evento';
     $('preview-label').textContent = $('input-label').value.trim() || 'Actividad CREDIA';
     $('preview-description').textContent = $('input-description').value.trim() || 'La descripción del evento aparecerá aquí.';

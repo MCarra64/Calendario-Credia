@@ -71,7 +71,7 @@
       return;
     }
     const back = document.getElementById('back-to-calendar');
-    if (dateParam) back.href = '../credia_calendario_ambiental/code.html?' + new URLSearchParams({ month: dateParam.slice(0, 7), date: dateParam }).toString();
+    if (dateParam) back.href = 'calendario.html?' + new URLSearchParams({ month: dateParam.slice(0, 7), date: dateParam }).toString();
     try {
       const result = await api.get('/api/public/events/' + encodeURIComponent(slug), { auth: false });
       const event = result.data;

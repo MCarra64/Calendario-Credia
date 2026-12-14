@@ -129,7 +129,7 @@ app.post('/api/admin/media', upload.single('archivo'), asyncRoute(async (req, re
 app.use((req, res) => res.status(404).json({ error: 'Recurso no encontrado.' }));
 app.use((error, _req, res, _next) => {
   if (res.headersSent) return;
-  if (error instanceof multer.MulterError) return res.status(error.code === 'LIMIT_FILE_SIZE' ? 413 : 400).json({ error: error.message });
+  if (error instanceof multer.MulterError) return res.status(error.code === 'LIMIT_FILE_SIZE' ? 413 : 400).json({ error: error.code === 'LIMIT_FILE_SIZE' ? 'La imagen supera el límite permitido de ' + Math.round(env.maxUploadBytes / 1024 / 1024) + ' MB.' : error.message });
   if (error.code === 'ER_DUP_ENTRY') return res.status(409).json({ error: 'Ya existe un registro con esos datos.' });
   const status = Number.isInteger(error.status) ? error.status : 500;
   if (status >= 500) console.error('[CREDIA API]', error);

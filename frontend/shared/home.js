@@ -117,7 +117,7 @@
     const todayKey = dateKey(today());
     const upcoming = [];
     try {
-      for (let offset = 0; offset < 12 && upcoming.length < 6; offset += 1) {
+      for (let offset = 0; offset < 12 && upcoming.length < 3; offset += 1) {
         const monthDate = new Date(today().getFullYear(), today().getMonth() + offset, 1);
         const month = monthDate.getFullYear() + '-' + pad(monthDate.getMonth() + 1);
         const result = await api.get('/api/public/calendar?month=' + month, { auth: false });
@@ -136,7 +136,7 @@
         container.appendChild(make('p', 'col-span-full rounded-xl bg-gris-claro p-6 text-sm text-light-on-surface-variant', 'Todavía no hay próximas fechas publicadas. Vuelve pronto para descubrir nuevas actividades.'));
         return;
       }
-      unique.slice(0, 6).forEach((event, index) => {
+      unique.slice(0, 3).forEach((event, index) => {
         const link = make('a', 'group flex h-full flex-col overflow-hidden rounded-2xl border border-light-outline-variant/60 bg-white transition-all duration-200 hover:-translate-y-1 hover:shadow-lg focus-visible:outline focus-visible:outline-2 focus-visible:outline-light-primary');
         link.href = eventUrl(event);
         if (event.portada_url) {

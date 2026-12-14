@@ -251,8 +251,30 @@
       </div>
     </section>
 
-    <!-- 3. CONTENIDO EDUCATIVO DINÁMICO (FOTOGRAFÍAS RECTANGULARES DE GRAN FORMATO) -->
+    <!-- 3. CONTENIDO DINÁMICO DE LA FECHA DESTACADA -->
+    <section id="actividad-relacionada" class="mx-auto w-full max-w-7xl px-gutter-xl" aria-labelledby="actividad-relacionada-titulo" hidden>
+      <div class="mb-gutter-lg flex flex-col gap-2">
+        <span class="font-mono text-mono-sm uppercase tracking-wider text-light-primary">Conoce más</span>
+        <h2 id="actividad-relacionada-titulo" class="font-headline text-headline-lg text-light-on-surface">Sobre esta actividad</h2>
+        <p id="actividad-relacionada-intro" class="max-w-3xl text-body-md leading-7 text-light-on-surface-variant"></p>
+      </div>
+      <div id="actividad-relacionada-tarjetas" class="grid grid-cols-1 gap-gutter-lg md:grid-cols-2 lg:grid-cols-3"></div>
+    </section>
 
+    <!-- 4. PRÓXIMAS FECHAS AMBIENTALES -->
+    <section id="proximas-fechas" class="mx-auto w-full max-w-7xl px-gutter-xl pb-gutter-xl" aria-labelledby="proximas-fechas-titulo">
+      <div class="mb-gutter-lg flex flex-wrap items-end justify-between gap-3">
+        <div>
+          <span class="font-mono text-mono-sm uppercase tracking-wider text-light-primary">Reserva la fecha</span>
+          <h2 id="proximas-fechas-titulo" class="mt-1 font-headline text-headline-lg text-light-on-surface">Próximas fechas ambientales</h2>
+          <p class="mt-2 text-body-sm text-light-on-surface-variant">Descubre las siguientes actividades del calendario de CREDIA.</p>
+        </div>
+        <a href="calendario.html" class="inline-flex items-center gap-2 rounded-full border border-light-outline-variant px-5 py-2.5 text-sm font-semibold text-light-primary transition-colors hover:bg-celeste-soft">Ver calendario <span aria-hidden="true">→</span></a>
+      </div>
+      <div id="proximas-fechas-lista" class="grid grid-cols-1 gap-gutter-lg sm:grid-cols-2 lg:grid-cols-3" aria-live="polite">
+        <p class="col-span-full rounded-xl bg-gris-claro p-6 text-sm text-light-on-surface-variant">Cargando próximas fechas...</p>
+      </div>
+    </section>
 
   </main>
 

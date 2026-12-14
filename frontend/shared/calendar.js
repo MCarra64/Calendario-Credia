@@ -24,12 +24,9 @@
         }
     }
     async function loadUpcomingDates() {
-        const currentList = $('fechas-mes-lista'), laterList = $('otras-fechas-lista');
-        if (!currentList || !laterList) return;
-        currentList.replaceChildren(); laterList.replaceChildren();
-        const monthLabel = month.toLocaleDateString('es-HN', { month: 'long', year: 'numeric' });
-        $('fechas-mes-titulo').textContent = 'Fechas de ' + monthLabel;
-        $('otras-fechas-titulo').textContent = 'Fechas posteriores';
+        const list = $('proximas-fechas-lista');
+        if (!list) return;
+        list.replaceChildren();
         const all = [], seen = new Set();
         for (let offset = 0; offset < 12; offset++) {
             const cursor = new Date(month.getFullYear(), month.getMonth() + offset, 1);
@@ -49,18 +46,14 @@
         all.sort((a,b) => a.fecha_calendario.localeCompare(b.fecha_calendario) || a.titulo.localeCompare(b.titulo));
         upcomingEvents = all;
         upcomingLoadedFor = monthKey();
-        const thisMonth = all.filter(event => event.fecha_calendario.slice(0,7) === monthKey());
-        const later = all.filter(event => event.fecha_calendario.slice(0,7) !== monthKey());
-        function renderList(target, items, emptyText) {
-            if (!items.length) {
-                target.appendChild(make('p', 'rounded-xl bg-gris-claro px-4 py-4 text-sm text-light-on-surface-variant', emptyText));
-                return;
-            }
-            items.forEach(event => {
+        if (!all.length) {
+            list.appendChild(make('p', 'rounded-xl bg-gris-claro px-4 py-4 text-sm text-light-on-surface-variant', 'Todavía no hay próximas fechas publicadas.'));
+        } else {
+            all.forEach(event => {
                 const link = make('a', 'group flex h-full min-w-0 flex-col overflow-hidden rounded-2xl border border-light-outline-variant/60 bg-white transition-all duration-200 hover:-translate-y-1 hover:shadow-lg focus-visible:outline focus-visible:outline-2 focus-visible:outline-light-primary');
                 link.href = eventUrl(event, event.fecha_calendario);
                 if (event.portada_url) {
-                    const image = make('img', 'h-48 w-full object-cover transition-transform duration-300 group-hover:scale-[1.02]');
+                    const image = make('img', 'event-date-thumb w-full object-cover transition-transform duration-300 group-hover:scale-[1.02]');
                     image.src = event.portada_url;
                     image.alt = event.portada_alt || event.titulo;
                     image.loading = 'lazy';
@@ -68,11 +61,11 @@
                     image.addEventListener('error', () => { image.remove(); }, { once: true });
                     link.appendChild(image);
                 } else {
-                    const placeholder = make('div', 'event-date-placeholder flex h-48 w-full items-center justify-center bg-celeste-soft text-5xl font-extrabold text-light-primary', event.fecha_calendario.slice(8,10));
+                    const placeholder = make('div', 'event-date-placeholder flex w-full items-center justify-center bg-celeste-soft text-5xl font-extrabold text-light-primary', event.fecha_calendario.slice(8,10));
                     placeholder.setAttribute('aria-hidden', 'true');
                     link.appendChild(placeholder);
                 }
-                const info = make('div', 'flex flex-1 flex-col p-5');
+                const info = make('div', 'event-date-info flex flex-1 flex-col p-5');
                 const date = new Date(event.fecha_calendario + 'T12:00:00');
                 info.appendChild(make('span', 'font-mono text-xs font-semibold uppercase tracking-wide text-light-primary', date.toLocaleDateString('es-HN',{day:'2-digit',month:'short',year:'numeric'})));
                 info.appendChild(make('h4', 'mt-2 text-lg font-bold leading-snug text-light-on-surface', event.titulo));
@@ -80,11 +73,9 @@
                 if (event.descripcion) info.appendChild(make('p', 'mt-2 line-clamp-3 text-sm leading-6 text-light-on-surface-variant', event.descripcion));
                 info.appendChild(make('span', 'mt-auto pt-5 text-sm font-bold text-light-primary', 'Descubrir más →'));
                 link.appendChild(info);
-                target.appendChild(link);
+                list.appendChild(link);
             });
         }
-        renderList(currentList, thisMonth, 'No hay actividades publicadas para este mes.');
-        renderList(laterList, later, 'Todavía no hay otras fechas publicadas.');
         if (!events.some(event => event.fecha_calendario === selected)) renderSelected();
     }
     let upcomingEvents = [];

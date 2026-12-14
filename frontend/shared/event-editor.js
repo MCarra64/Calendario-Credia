@@ -75,6 +75,18 @@
       panel.appendChild(appearance); cardList.appendChild(panel);
     });
   }
+  const coverPalette = { ink:'#151C25', azul:'#2B88D9', celeste:'#80D2F2', verde:'#A2BF39', 'verde-oliva':'#A2A63C', gris:'#F2F2F2', blanco:'#FFFFFF', 'azul-acciones':'#0061A4' };
+  function selectedCoverColor() { return coverPalette[$('input-theme').value] || coverPalette.ink; }
+  function setCoverTheme(theme) {
+    const value = coverPalette[theme] ? theme : 'ink';
+    $('input-theme').value = value;
+    document.querySelectorAll('[data-cover-color]').forEach(button => {
+      const selected = button.dataset.coverColor === value;
+      button.classList.toggle('is-selected', selected);
+      button.setAttribute('aria-pressed', String(selected));
+    });
+    renderPreview();
+  }
   function renderPreview() {
     if ($('editor-mini-title')) $('editor-mini-title').textContent = $('input-title').value.trim() || 'Título del evento';
     if ($('editor-mini-label')) $('editor-mini-label').textContent = $('input-label').value.trim() || 'Actividad CREDIA';
@@ -87,8 +99,13 @@
     $('preview-title').textContent = $('input-title').value.trim() || 'Título del evento';
     $('preview-label').textContent = $('input-label').value.trim() || 'Actividad CREDIA';
     $('preview-description').textContent = $('input-description').value.trim() || 'La descripción del evento aparecerá aquí.';
-    $('preview-cover').style.backgroundImage = coverUrl ? 'linear-gradient(to top, rgba(21,28,37,.9),rgba(21,28,37,.08)),url("' + coverUrl.replace(/"/g, '%22') + '")' : '';
+    const coverColor = selectedCoverColor();
+    const gradient = 'linear-gradient(to top, rgba(21,28,37,.92),rgba(21,28,37,.10) 72%,rgba(21,28,37,.04))';
+    $('preview-cover').style.backgroundColor = coverColor;
+    $('preview-cover').style.backgroundImage = coverUrl ? gradient + ',url("' + coverUrl.replace(/"/g, '%22') + '")' : gradient;
     $('preview-cover').style.backgroundSize = 'cover'; $('preview-cover').style.backgroundPosition = 'center';
+    $('editor-cover-preview').style.backgroundColor = coverColor;
+    $('editor-cover-preview').style.setProperty('--cover-background-color', coverColor);
     let dateText = '--';
     if (getDateMode() === 'ANUAL') { const d = Number($('input-day').value) || 1, m = Number($('input-month').value) || 1; dateText = d + '/' + String(m).padStart(2, '0'); }
     else if ($('input-date').value) { const p = $('input-date').value.split('-'); dateText = p[2] + '/' + p[1] + '/' + p[0]; }
@@ -108,7 +125,7 @@
   function hydrateEvent(event) {
     currentStatus = event.estado_codigo || 'BORRADOR'; $('editor-heading').textContent = 'Editar evento'; $('event-status').textContent = event.estado || currentStatus;
     $('input-title').value = event.titulo || ''; $('input-label').value = event.etiqueta || ''; $('input-description').value = event.descripcion || ''; $('input-location').value = event.ubicacion || '';
-    $('input-category').value = String(event.categoria_id); $('input-theme').value = event.tema_portada || 'ink'; $('input-cover-alt').value = event.portada_alt || '';
+    $('input-category').value = String(event.categoria_id); $('input-theme').value = coverPalette[event.tema_portada] ? event.tema_portada : 'ink'; $('input-cover-alt').value = event.portada_alt || ''; setCoverTheme($('input-theme').value);
     coverMediaId = event.portada_media_id || null; coverUrl = event.portada_url || '';
     if (coverUrl) { $('cover-preview').src = coverUrl; $('cover-preview').hidden = false; $('cover-empty').hidden = true; $('cover-upload-status').textContent = 'Portada guardada. Selecciona otra para reemplazarla.'; }
     const date = (event.fechas || [])[0];
@@ -141,6 +158,7 @@
   ['input-date', 'input-month', 'input-day', 'input-title', 'input-label', 'input-description'].forEach(id => $(id).addEventListener('input', renderPreview));
   document.querySelectorAll('[data-add-card]').forEach(button => button.addEventListener('click', () => addCard(button.dataset.addCard)));
   $('preview-refresh').addEventListener('click', renderPreview);
+  document.querySelectorAll('[data-cover-color]').forEach(button => button.addEventListener('click', () => setCoverTheme(button.dataset.coverColor)));
   function setEditorMode(mode) {
     const preview = mode === 'preview';
     document.body.classList.toggle('editor-preview-mode', preview);

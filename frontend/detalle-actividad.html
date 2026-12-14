@@ -19,7 +19,7 @@
         }
 
         .detail-hero {
-            background: linear-gradient(180deg, rgba(21, 28, 37, .18), rgba(21, 28, 37, .92));
+            background: linear-gradient(180deg, rgba(21, 28, 37, .10), rgba(21, 28, 37, .96));
         }
     </style>
 </head>
@@ -55,16 +55,15 @@
                 <img id="event-image" class="absolute inset-0 h-full w-full object-cover" alt="" hidden>
                 <div class="detail-hero absolute inset-0"></div>
                 <div class="relative z-10 flex min-h-[360px] flex-col justify-between p-6 md:min-h-[500px] md:p-12">
-                    <a id="back-to-calendar" href="calendario.html"
+                    <a id="back-to-calendar" data-return-previous href="calendario.html"
                         class="inline-flex w-fit items-center gap-2 rounded-full bg-white/95 px-4 py-2 text-sm font-semibold text-ink">←
-                        Volver al calendario</a>
-                    <div class="max-w-3xl">
-                        <p id="event-category"
-                            class="mb-3 inline-flex rounded-full bg-celeste-soft px-4 py-2 text-xs font-bold uppercase tracking-wider text-ink">
-                            Actividad</p>
-                        <p id="event-date" class="mb-3 text-sm font-semibold text-celeste">Fecha</p>
-                        <h1 id="event-title" class="text-4xl font-extrabold leading-tight md:text-6xl">Cargando
-                            actividad...</h1>
+                        <span>Regresar</span></a>
+                    <div class="event-cover-copy max-w-3xl">
+                        <p id="event-date" class="event-cover-date mb-3 text-sm font-semibold">Fecha</p>
+                        <p id="event-category" class="event-cover-category mb-3 text-xs font-bold uppercase">Actividad</p>
+                        <h1 id="event-title" class="text-4xl font-extrabold leading-tight md:text-6xl">Cargando actividad...</h1>
+                        <p id="event-description" class="event-cover-description mt-5 max-w-3xl text-base leading-8" hidden></p>
+                        <p id="event-location" class="event-cover-location mt-4 text-sm font-semibold" hidden></p>
                     </div>
                 </div>
             </div>
@@ -74,16 +73,11 @@
                 actividad...</div>
             <div id="event-error" class="rounded-2xl bg-red-50 p-6 text-sm text-red-800" role="alert" hidden></div>
             <div id="event-content" hidden>
-                <div id="event-description-wrap" class="mb-8 max-w-3xl">
-                    <p id="event-description" class="text-base leading-8 text-light-on-surface-variant md:text-lg"></p>
-                </div>
-                <p id="event-location" class="mb-8 text-sm font-semibold text-light-primary" hidden></p>
-                <section aria-label="Información adicional" class="grid grid-cols-1 gap-5 md:grid-cols-12"
+                                <section aria-label="Información adicional" class="grid grid-cols-1 gap-5 md:grid-cols-12"
                     id="event-cards"></section>
                 <div id="no-event-cards" class="rounded-2xl bg-gris-claro p-6 text-sm text-light-on-surface-variant"
                     hidden>Esta actividad todavía no tiene tarjetas adicionales.</div>
-                <a href="calendario.html" class="btn-primary mt-10 inline-flex">← Regresar al
-                    calendario</a>
+                <a id="back-to-previous-bottom" data-return-previous href="calendario.html" class="btn-primary mt-10 inline-flex">← Regresar</a>
             </div>
         </main>
         <footer

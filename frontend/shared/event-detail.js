@@ -116,7 +116,7 @@
       cover.style.backgroundColor = palette[theme] || palette.ink;
       cover.querySelector('.event-cover-copy').style.backgroundColor = palette[theme] || palette.ink;
       cover.querySelector('.editorial-photo-stage').style.backgroundColor = palette[theme] || palette.ink;
-      cover.querySelector('.detail-hero').style.background = 'linear-gradient(180deg,rgba(10,18,16,.18),rgba(10,18,16,.04) 48%,rgba(10,18,16,.68)),linear-gradient(135deg,' + (palette[theme] || palette.ink) + '99,' + (palette[theme] || palette.ink) + '22)';
+      cover.querySelector('.detail-hero').style.background = 'linear-gradient(to top,' + (palette[theme] || palette.ink) + 'F2 0%,' + (palette[theme] || palette.ink) + 'B8 22%,' + (palette[theme] || palette.ink) + '55 46%,' + (palette[theme] || palette.ink) + '00 76%)';
       if (event.portada_url) {
         const image = document.getElementById('event-image');
         image.src = event.portada_url;

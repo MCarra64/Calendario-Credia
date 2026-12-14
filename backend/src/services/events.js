@@ -157,7 +157,7 @@ export async function listPublicCalendar(month) {
   const next = new Date(Date.UTC(year, monthNumber, 1));
   const nextStart = next.getUTCFullYear() + '-' + String(next.getUTCMonth() + 1).padStart(2, '0') + '-01';
   const [rows] = await pool.execute(
-    "SELECT DISTINCT e.evento_id,e.titulo,e.etiqueta,e.slug,e.ubicacion,c.nombre AS categoria,e.portada_media_id,m.ruta_archivo AS portada_ruta," +
+    "SELECT DISTINCT e.evento_id,e.titulo,e.etiqueta,e.descripcion,e.slug,e.ubicacion,e.portada_alt,c.nombre AS categoria,e.portada_media_id,m.ruta_archivo AS portada_ruta," +
     "CASE WHEN ef.tipo_recurrencia='UNICA' THEN DATE_FORMAT(ef.fecha_unica,'%Y-%m-%d') ELSE CONCAT(YEAR(?),'-',LPAD(ef.mes,2,'0'),'-',LPAD(ef.dia,2,'0')) END AS fecha_calendario " +
     "FROM eventos e JOIN estados_publicacion ep ON ep.estado_id=e.estado_id JOIN categorias_evento c ON c.categoria_id=e.categoria_id " +
     "JOIN evento_fechas ef ON ef.evento_id=e.evento_id LEFT JOIN medios m ON m.media_id=e.portada_media_id " +

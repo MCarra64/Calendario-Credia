@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CREDIA — Acceso administrativo</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com?plugins=forms"></script>
+    <script src="shared/tailwind-config.js"></script>
+    <link rel="stylesheet" href="shared/site.css">
+    <script defer src="config.js"></script>
+    <script defer src="shared/api.js"></script>
+    <script defer src="shared/login.js"></script>
+</head>
+
+<body class="flex min-h-screen items-center justify-center bg-gris-claro px-5 py-10 text-ink">
+    <main class="grid w-full max-w-4xl overflow-hidden rounded-3xl bg-white shadow-sm md:grid-cols-2">
+        <section
+            class="relative hidden min-h-[560px] overflow-hidden bg-ink p-10 text-white md:flex md:flex-col md:justify-between">
+            <div class="absolute -right-16 -top-16 h-64 w-64 rounded-full bg-azul/40"></div>
+            <div class="absolute -bottom-20 -left-12 h-64 w-64 rounded-full bg-verde/40"></div>
+            <div class="relative z-10 flex items-center gap-3"><span
+                    class="flex h-12 w-12 items-center justify-center rounded-full bg-celeste-soft text-ink font-black">C</span><span><strong
+                        class="block text-xs uppercase tracking-[.2em] text-celeste">CREDIA</strong><span
+                        class="font-semibold">Calendario Ambiental</span></span></div>
+            <div class="relative z-10">
+                <p class="mb-3 text-xs font-semibold uppercase tracking-[.2em] text-celeste">Panel administrativo</p>
+                <h1 class="text-4xl font-extrabold leading-tight">Gestiona las fechas y actividades.</h1>
+                <p class="mt-4 max-w-sm text-sm leading-7 text-white/75">Acceso reservado al personal autorizado de
+                    CREDIA.</p>
+            </div>
+            <p class="relative z-10 text-xs text-white/60">La Ceiba, Atlántida, Honduras</p>
+        </section>
+        <section class="flex flex-col justify-center p-7 md:p-10">
+            <a href="calendario.html"
+                class="mb-8 text-sm font-semibold text-light-primary hover:underline">← Volver al calendario público</a>
+            <p class="text-xs font-semibold uppercase tracking-[.18em] text-light-primary">Acceso seguro</p>
+            <h2 class="mt-2 text-3xl font-extrabold tracking-tight">Iniciar sesión</h2>
+            <p class="mt-2 text-sm leading-6 text-light-on-surface-variant">Introduce las credenciales de tu cuenta
+                administrativa.</p>
+            <div id="login-message" class="notice mt-5" role="alert" hidden></div>
+            <form id="login-form" class="mt-6 flex flex-col gap-5">
+                <label class="flex flex-col gap-2"><span class="text-sm font-semibold">Correo electrónico</span><input
+                        id="login-email" class="input-control" type="email" autocomplete="username" required
+                        maxlength="190" placeholder="nombre@credia.hn"></label>
+                <label class="flex flex-col gap-2"><span class="text-sm font-semibold">Contraseña</span><input
+                        id="login-password" class="input-control" type="password" autocomplete="current-password"
+                        required></label>
+                <button id="login-submit" class="btn-primary mt-1 w-full" type="submit">Ingresar al panel</button>
+            </form>
+            <p class="mt-8 text-xs leading-5 text-light-on-surface-variant">Si no tienes una cuenta, solicita acceso al
+                administrador del sistema.</p>
+        </section>
+    </main>
+</body>
+
+</html>

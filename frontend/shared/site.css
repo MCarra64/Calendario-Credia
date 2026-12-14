@@ -1145,3 +1145,32 @@ body.page-detail #event-cover.cover-style-fullbleed.cover-without-image .editori
  body.page-detail #event-cover.cover-style-fullbleed .event-cover-copy-inner{padding-top:14px}
  body.page-detail #event-cover.cover-style-fullbleed .event-cover-copy h1{font-size:23px}
 }
+
+
+/* Ajustes editoriales: degradado inferior y cierre compacto de la portada */
+body.page-detail #event-cover.cover-style-fullbleed .editorial-photo-stage .detail-hero{
+  background:linear-gradient(
+    180deg,
+    rgba(10,18,16,.12) 0%,
+    rgba(10,18,16,.02) 42%,
+    rgba(12,20,24,.28) 66%,
+    rgba(21,28,37,.78) 88%,
+    #151C25 100%
+  )!important;
+}
+body.page-detail #event-cover.cover-style-fullbleed>.event-cover-copy{
+  padding-bottom:clamp(18px,2.4vw,28px)!important;
+}
+body.page-detail #event-cover.cover-style-fullbleed .event-cover-copy-inner{
+  padding-bottom:0!important;
+}
+body.page-detail .detail-main{
+  background:#fff;
+  padding-top:clamp(22px,3vw,40px)!important;
+}
+@media(max-width:767px){
+  body.page-detail #event-cover.cover-style-fullbleed>.event-cover-copy{
+    padding-bottom:20px!important;
+  }
+  body.page-detail .detail-main{padding-top:20px!important}
+}

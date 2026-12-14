@@ -28,7 +28,7 @@
     const d = dates[0];
     if (d.tipo_recurrencia === 'ANUAL') return 'Cada ' + d.dia + ' de ' + new Date(2024, d.mes - 1, 1).toLocaleDateString('es-HN', { month: 'long' });
     const p = d.fecha_unica.split('-').map(Number);
-    return new Date(p[0], p[1]-1, p[2]).toLocaleDateString('es-HN', { day:'numeric', month:'long', year:'numeric' });
+    return new Date(p[0], p[1] - 1, p[2]).toLocaleDateString('es-HN', { day: 'numeric', month: 'long', year: 'numeric' });
   }
   function statusBadge(code, label) {
     const color = code === 'PUBLICADO' ? 'bg-verde-soft text-[#36540b]' : code === 'ARCHIVADO' ? 'bg-gris-claro text-light-on-surface-variant' : 'bg-celeste-soft text-light-primary';
@@ -71,7 +71,7 @@
   async function loadEvents() {
     loading.hidden = false; list.hidden = true; empty.hidden = true;
     try {
-      const query = new URLSearchParams({ page:String(page), limit:'20', search:search.value.trim(), estado:status.value });
+      const query = new URLSearchParams({ page: String(page), limit: '20', search: search.value.trim(), estado: status.value });
       const result = await api.get('/api/admin/events?' + query.toString());
       renderEvents(result.data || []);
       totalPages = result.pagination?.pages || 1;

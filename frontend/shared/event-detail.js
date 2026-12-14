@@ -13,24 +13,24 @@
     if (text !== undefined) el.textContent = text;
     return el;
   };
-  const safeColor = (value) => ['ink','azul','celeste-soft','celeste','verde','verde-soft','gris'].includes(value) ? value : 'gris';
-  const safeShape = (value) => ['rounded','capsule','oval','editorial'].includes(value) ? value : 'rounded';
-  const safeSize = (value) => ({ full:'md:col-span-12', '7':'md:col-span-7', '6':'md:col-span-6', '5':'md:col-span-5' }[value] || 'md:col-span-12');
+  const safeColor = (value) => ['ink', 'azul', 'celeste-soft', 'celeste', 'verde', 'verde-soft', 'gris'].includes(value) ? value : 'gris';
+  const safeShape = (value) => ['rounded', 'capsule', 'oval', 'editorial'].includes(value) ? value : 'rounded';
+  const safeSize = (value) => ({ full: 'md:col-span-12', '7': 'md:col-span-7', '6': 'md:col-span-6', '5': 'md:col-span-5' }[value] || 'md:col-span-12');
 
   function displayDate(event) {
     if (dateParam && /^\d{4}-\d{2}-\d{2}$/.test(dateParam)) {
       const p = dateParam.split('-').map(Number);
-      return new Date(p[0], p[1]-1, p[2]).toLocaleDateString('es-HN', { weekday:'long', day:'numeric', month:'long', year:'numeric' });
+      return new Date(p[0], p[1] - 1, p[2]).toLocaleDateString('es-HN', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
     }
     const date = (event.fechas || [])[0];
     if (!date) return 'Fecha por confirmar';
     let iso = date.fecha_unica;
     if (date.tipo_recurrencia === 'ANUAL') {
       const now = new Date();
-      iso = now.getFullYear() + '-' + String(date.mes).padStart(2,'0') + '-' + String(date.dia).padStart(2,'0');
+      iso = now.getFullYear() + '-' + String(date.mes).padStart(2, '0') + '-' + String(date.dia).padStart(2, '0');
     }
     const p = iso.split('-').map(Number);
-    return new Date(p[0], p[1]-1, p[2]).toLocaleDateString('es-HN', { weekday:'long', day:'numeric', month:'long', year:'numeric' });
+    return new Date(p[0], p[1] - 1, p[2]).toLocaleDateString('es-HN', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
   }
 
   function renderCard(card) {
@@ -71,7 +71,7 @@
       return;
     }
     const back = document.getElementById('back-to-calendar');
-    if (dateParam) back.href = '../credia_calendario_ambiental/code.html?' + new URLSearchParams({ month: dateParam.slice(0,7), date: dateParam }).toString();
+    if (dateParam) back.href = '../credia_calendario_ambiental/code.html?' + new URLSearchParams({ month: dateParam.slice(0, 7), date: dateParam }).toString();
     try {
       const result = await api.get('/api/public/events/' + encodeURIComponent(slug), { auth: false });
       const event = result.data;
@@ -98,8 +98,8 @@
       }
       const cards = document.getElementById('event-cards');
       cards.replaceChildren();
-      (event.tarjetas || []).filter((card) => card.activo).sort((a,b)=>a.orden-b.orden).forEach((card) => cards.appendChild(renderCard(card)));
-      document.getElementById('no-event-cards').hidden = (event.tarjetas || []).some((card)=>card.activo);
+      (event.tarjetas || []).filter((card) => card.activo).sort((a, b) => a.orden - b.orden).forEach((card) => cards.appendChild(renderCard(card)));
+      document.getElementById('no-event-cards').hidden = (event.tarjetas || []).some((card) => card.activo);
       loading.hidden = true;
       content.hidden = false;
     } catch (err) {

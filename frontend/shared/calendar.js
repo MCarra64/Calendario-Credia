@@ -47,6 +47,8 @@
             }
         }
         all.sort((a,b) => a.fecha_calendario.localeCompare(b.fecha_calendario) || a.titulo.localeCompare(b.titulo));
+        upcomingEvents = all;
+        upcomingLoadedFor = monthKey();
         const thisMonth = all.filter(event => event.fecha_calendario.slice(0,7) === monthKey());
         const later = all.filter(event => event.fecha_calendario.slice(0,7) !== monthKey());
         function renderList(target, items, emptyText) {
@@ -55,49 +57,63 @@
                 return;
             }
             items.forEach(event => {
-                const link = make('a', 'flex items-center gap-4 rounded-xl border border-light-outline-variant/60 bg-light-surface p-3 transition-colors hover:bg-verde-soft focus-visible:outline focus-visible:outline-2 focus-visible:outline-light-primary');
+                const link = make('a', 'group flex h-full min-w-0 flex-col overflow-hidden rounded-2xl border border-light-outline-variant/60 bg-white transition-all duration-200 hover:-translate-y-1 hover:shadow-lg focus-visible:outline focus-visible:outline-2 focus-visible:outline-light-primary');
                 link.href = eventUrl(event, event.fecha_calendario);
-                const date = make('div', 'flex w-16 shrink-0 flex-col items-center justify-center rounded-xl bg-verde-soft px-2 py-3 text-center');
-                date.appendChild(make('span', 'text-xl font-bold leading-none text-light-on-surface', event.fecha_calendario.slice(8,10)));
-                date.appendChild(make('span', 'mt-1 text-xs font-semibold uppercase text-light-on-surface-variant', new Date(event.fecha_calendario + 'T12:00:00').toLocaleDateString('es-HN',{month:'short'}).replace('.','')));
                 if (event.portada_url) {
-                    const image = make('img', 'event-date-thumb');
+                    const image = make('img', 'h-48 w-full object-cover transition-transform duration-300 group-hover:scale-[1.02]');
                     image.src = event.portada_url;
-                    image.alt = 'Imagen de ' + event.titulo;
+                    image.alt = event.portada_alt || event.titulo;
                     image.loading = 'lazy';
                     image.decoding = 'async';
                     image.addEventListener('error', () => { image.remove(); }, { once: true });
                     link.appendChild(image);
+                } else {
+                    const placeholder = make('div', 'flex h-48 w-full items-center justify-center bg-celeste-soft text-5xl font-extrabold text-light-primary', event.fecha_calendario.slice(8,10));
+                    placeholder.setAttribute('aria-hidden', 'true');
+                    link.appendChild(placeholder);
                 }
-                const info = make('div', 'min-w-0 flex-1');
-                info.appendChild(make('h4', 'font-semibold text-light-on-surface', event.titulo));
+                const info = make('div', 'flex flex-1 flex-col p-5');
+                const date = new Date(event.fecha_calendario + 'T12:00:00');
+                info.appendChild(make('span', 'font-mono text-xs font-semibold uppercase tracking-wide text-light-primary', date.toLocaleDateString('es-HN',{day:'2-digit',month:'short',year:'numeric'})));
+                info.appendChild(make('h4', 'mt-2 text-lg font-bold leading-snug text-light-on-surface', event.titulo));
                 info.appendChild(make('p', 'mt-1 text-sm text-light-on-surface-variant', event.categoria || 'Actividad'));
-                if (event.descripcion) info.appendChild(make('p', 'mt-1 text-sm text-light-on-surface-variant', event.descripcion));
-                const arrow = make('span', 'shrink-0 text-xl text-light-primary', '›');
-                arrow.setAttribute('aria-hidden','true');
-                link.append(date, info, arrow);
+                if (event.descripcion) info.appendChild(make('p', 'mt-2 line-clamp-3 text-sm leading-6 text-light-on-surface-variant', event.descripcion));
+                info.appendChild(make('span', 'mt-auto pt-5 text-sm font-bold text-light-primary', 'Descubrir más →'));
+                link.appendChild(info);
                 target.appendChild(link);
             });
         }
         renderList(currentList, thisMonth, 'No hay actividades publicadas para este mes.');
         renderList(laterList, later, 'Todavía no hay otras fechas publicadas.');
+        if (!events.some(event => event.fecha_calendario === selected)) renderSelected();
     }
-        function renderSelected() {
-        const matches = events.filter(e => e.fecha_calendario === selected), first = matches[0];
+    let upcomingEvents = [];
+    let upcomingLoadedFor = '';
+
+    function renderSelected() {
+        const matches = events.filter(e => e.fecha_calendario === selected);
+        const nextEvent = upcomingEvents.find(e => e.fecha_calendario >= selected);
+        const first = matches[0] || nextEvent;
+        const usingNextEvent = !matches.length && !!nextEvent;
         const detailCard = document.querySelector('[data-component-id="card-action"]');
         const emptyState = $('sin-evento');
         if (detailCard) detailCard.hidden = !first;
         if (emptyState) emptyState.hidden = !!first;
-        if (!first) { loadUpcomingDates(); return; }
-        $('card-fecha').textContent = fmt(selected);
+        if (!first) {
+            if (upcomingLoadedFor !== monthKey()) loadUpcomingDates();
+            return;
+        }
+        $('card-fecha').textContent = usingNextEvent
+            ? 'Próxima fecha · ' + fmt(first.fecha_calendario)
+            : fmt(selected);
         const title = $('seleccion-titulo'), desc = $('card-desc'), img = $('card-img'), category = $('card-category');
         const view = document.querySelector('[data-component-id="card-action"] a[href]');
         title.textContent = first.titulo;
         desc.textContent = first.descripcion || first.etiqueta || 'Consulta los detalles de esta actividad publicada por CREDIA.';
-        category.textContent = first.categoria || 'Actividad';
-        if (first.portada_url) { img.src = first.portada_url; img.alt = first.titulo; img.hidden = false; } else img.hidden = true;
-        if (view) { view.href = eventUrl(first, selected); view.hidden = false; }
-        loadUpcomingDates();
+        category.textContent = usingNextEvent ? 'Próxima actividad' : (first.categoria || 'Actividad');
+        if (first.portada_url) { img.src = first.portada_url; img.alt = first.titulo; img.hidden = false; }
+        else img.hidden = true;
+        if (view) { view.href = eventUrl(first, first.fecha_calendario); view.hidden = false; }
         const add = $('btn-agregar-evento'); if (add) add.hidden = true;
     }
     async function load() { $('mes-titulo').textContent = 'Cargando calendario...'; try { const result = await api.get('/api/public/calendar?month=' + monthKey(), { auth: false }); events = result.data || []; if (selected.slice(0, 7) !== monthKey()) selected = iso(month); renderGrid(); renderSelected(); } catch (error) { $('mes-titulo').textContent = 'No se pudo cargar el calendario'; const status = make('p', 'mt-3 text-sm text-red-700', error.message); grid.parentElement.appendChild(status); } }

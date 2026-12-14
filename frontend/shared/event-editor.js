@@ -2,6 +2,8 @@
   const api = window.CrediaAPI;
   const form = document.getElementById('event-form');
   if (!api || !form) return;
+  // El editor guarda mediante botones y API; nunca debe enviar el formulario HTML ni recargar la página.
+  form.addEventListener('submit', (event) => event.preventDefault());
   const params = new URLSearchParams(window.location.search);
   let eventId = Number(params.get('id')) || null;
   let currentStatus = 'BORRADOR';
@@ -133,7 +135,52 @@
   ['input-date', 'input-month', 'input-day', 'input-title', 'input-label', 'input-description'].forEach(id => $(id).addEventListener('input', renderPreview));
   document.querySelectorAll('[data-add-card]').forEach(button => button.addEventListener('click', () => addCard(button.dataset.addCard)));
   $('preview-refresh').addEventListener('click', renderPreview); $('save-draft').addEventListener('click', saveDraft); $('publish-event').addEventListener('click', publishEvent); $('logout-button').addEventListener('click', () => api.logout());
-  coverFile.addEventListener('change', async () => { const file = coverFile.files?.[0]; if (!file) return; try { await upload(file, media => { coverMediaId = media.media_id; coverUrl = media.url; $('cover-preview').src = coverUrl; $('cover-preview').hidden = false; $('cover-empty').hidden = true; }, $('cover-upload-status')); } catch { } });
+  coverFile.addEventListener('change', async () => {
+    const file = coverFile.files?.[0];
+    if (!file) return;
+    const status = $('cover-upload-status');
+    const preview = $('cover-preview');
+    const empty = $('cover-empty');
+    const previousUrl = coverUrl;
+    const previousMediaId = coverMediaId;
+    if (!['image/jpeg', 'image/png', 'image/webp', 'image/avif'].includes(file.type)) {
+      status.textContent = 'Formato no válido. Usa JPG, PNG, WEBP o AVIF.';
+      coverFile.value = '';
+      return;
+    }
+    if (file.size > 15 * 1024 * 1024) {
+      status.textContent = 'La imagen supera el límite de 15 MB.';
+      coverFile.value = '';
+      return;
+    }
+    const localUrl = URL.createObjectURL(file);
+    preview.src = localUrl;
+    preview.hidden = false;
+    empty.hidden = true;
+    status.textContent = 'Preparando imagen y subiendo al servidor...';
+    try {
+      const result = await api.uploadMedia(file);
+      coverMediaId = result.data.media_id;
+      coverUrl = result.data.url;
+      preview.src = coverUrl;
+      status.textContent = 'Imagen cargada correctamente.';
+    } catch (error) {
+      coverMediaId = previousMediaId;
+      coverUrl = previousUrl;
+      if (previousUrl) {
+        preview.src = previousUrl;
+        preview.hidden = false;
+        empty.hidden = true;
+      } else {
+        preview.removeAttribute('src');
+        preview.hidden = true;
+        empty.hidden = false;
+      }
+      status.textContent = 'No se pudo subir la imagen: ' + error.message;
+    } finally {
+      URL.revokeObjectURL(localUrl);
+    }
+  });
 
   async function init() {
     if (!(await guard())) return;

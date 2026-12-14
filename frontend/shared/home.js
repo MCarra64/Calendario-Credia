@@ -63,7 +63,7 @@
     const cta = $('hero-cta');
     if (cta) {
       cta.href = 'calendario.html';
-      cta.setAttribute('aria-label', 'Explorar el calendario de CREDIA');
+      cta.setAttribute('aria-label', 'Descubre más fechas y actividades de CREDIA');
     }
   }
 

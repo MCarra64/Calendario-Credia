@@ -57,7 +57,23 @@
             <input id="input-cover-file" class="editor-file-input" type="file" accept="image/jpeg,image/png,image/webp,image/avif">
           </div>
           <label class="editor-field mt-4">Texto alternativo<input id="input-cover-alt" class="input-control" type="text" maxlength="255" placeholder="Describe brevemente la fotografía"></label>
-          <div class="editor-theme-row"><label class="editor-field">Tema de portada<select id="input-theme" class="input-control"><option value="ink">Oscuro</option><option value="azul">Azul</option><option value="celeste">Celeste</option><option value="verde">Verde</option><option value="verde-oliva">Verde oliva</option><option value="gris">Gris claro</option></select></label></div>
+          <div class="editor-theme-row">
+            <div class="editor-field">
+              <span>Color de fondo de portada</span>
+              <p class="editor-color-help">El color se verá detrás de la fotografía y se integrará con el difuminado.</p>
+              <div id="cover-color-options" class="cover-color-options" role="group" aria-label="Seleccionar color de fondo">
+                <button type="button" class="cover-color-swatch is-selected" data-cover-color="ink" aria-label="Texto oscuro" aria-pressed="true" title="Texto oscuro"><span style="--swatch-color:#151C25"></span></button>
+                <button type="button" class="cover-color-swatch" data-cover-color="azul" aria-label="Azul" aria-pressed="false" title="Azul"><span style="--swatch-color:#2B88D9"></span></button>
+                <button type="button" class="cover-color-swatch" data-cover-color="celeste" aria-label="Celeste" aria-pressed="false" title="Celeste"><span style="--swatch-color:#80D2F2"></span></button>
+                <button type="button" class="cover-color-swatch" data-cover-color="verde" aria-label="Verde" aria-pressed="false" title="Verde"><span style="--swatch-color:#A2BF39"></span></button>
+                <button type="button" class="cover-color-swatch" data-cover-color="verde-oliva" aria-label="Verde oliva" aria-pressed="false" title="Verde oliva"><span style="--swatch-color:#A2A63C"></span></button>
+                <button type="button" class="cover-color-swatch" data-cover-color="gris" aria-label="Gris claro" aria-pressed="false" title="Gris claro"><span style="--swatch-color:#F2F2F2"></span></button>
+                <button type="button" class="cover-color-swatch" data-cover-color="blanco" aria-label="Blanco" aria-pressed="false" title="Blanco"><span style="--swatch-color:#FFFFFF"></span></button>
+                <button type="button" class="cover-color-swatch" data-cover-color="azul-acciones" aria-label="Azul de acciones" aria-pressed="false" title="Azul de acciones"><span style="--swatch-color:#0061A4"></span></button>
+              </div>
+              <input id="input-theme" type="hidden" value="ink">
+            </div>
+          </div>
         </section>
 
         <section class="editor-section">

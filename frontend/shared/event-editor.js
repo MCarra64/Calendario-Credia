@@ -2,8 +2,6 @@
   const api = window.CrediaAPI;
   const form = document.getElementById('event-form');
   if (!api || !form) return;
-  // El editor guarda mediante botones y API; nunca debe enviar el formulario HTML ni recargar la página.
-  form.addEventListener('submit', (event) => event.preventDefault());
   const params = new URLSearchParams(window.location.search);
   let eventId = Number(params.get('id')) || null;
   let currentStatus = 'BORRADOR';
@@ -135,7 +133,9 @@
   ['input-date', 'input-month', 'input-day', 'input-title', 'input-label', 'input-description'].forEach(id => $(id).addEventListener('input', renderPreview));
   document.querySelectorAll('[data-add-card]').forEach(button => button.addEventListener('click', () => addCard(button.dataset.addCard)));
   $('preview-refresh').addEventListener('click', renderPreview); $('save-draft').addEventListener('click', saveDraft); $('publish-event').addEventListener('click', publishEvent); $('logout-button').addEventListener('click', () => api.logout());
-  coverFile.addEventListener('change', async () => {
+  coverFile.addEventListener('change', async (event) => {
+    event.preventDefault();
+    event.stopPropagation();
     const file = coverFile.files?.[0];
     if (!file) return;
     const status = $('cover-upload-status');
@@ -160,6 +160,7 @@
     status.textContent = 'Preparando imagen y subiendo al servidor...';
     try {
       const result = await api.uploadMedia(file);
+      if (!result?.data?.media_id || !result?.data?.url) throw new Error('El servidor no confirmó el registro de la imagen en la base de datos.');
       coverMediaId = result.data.media_id;
       coverUrl = result.data.url;
       preview.src = coverUrl;

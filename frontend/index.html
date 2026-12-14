@@ -295,7 +295,7 @@
       const day = document.getElementById('hero-dia-gigante'); if (day) day.textContent = now.getDate();
       const title = document.getElementById('hero-titulo'); if (title) title.textContent = 'Un calendario para conectar con la naturaleza';
       const intro = document.getElementById('hero-introduccion'); if (intro) intro.textContent = 'Conoce las fechas ambientales y las actividades que CREDIA comparte para promover la protección de nuestro entorno.';
-      const cta = document.getElementById('hero-cta'); if (cta) { cta.href = 'calendario.html'; cta.textContent = 'Explorar calendario'; }
+      const cta = document.getElementById('hero-cta'); if (cta) { cta.href = 'calendario.html'; const label = cta.querySelector('span'); if (label) label.textContent = 'Descubre más'; }
     })();
   </script>
 

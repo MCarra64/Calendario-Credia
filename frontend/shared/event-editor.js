@@ -122,6 +122,7 @@
     cover.style.backgroundColor = color;
     const stage = cover.querySelector('.editorial-photo-stage');
     stage.style.backgroundColor = color;
+    cover.querySelector('.event-cover-copy').style.backgroundColor = color;
     stage.querySelector('.detail-hero').style.background = 'linear-gradient(180deg,rgba(10,18,16,.18),rgba(10,18,16,.04) 48%,rgba(10,18,16,.68)),linear-gradient(135deg,' + color + '99,' + color + '22)';
     const image = $('preview-event-image');
     if (coverUrl) { image.src = coverUrl; image.alt = $('input-cover-alt').value.trim() || title; image.hidden = false; }

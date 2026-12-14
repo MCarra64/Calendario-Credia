@@ -154,7 +154,7 @@ CREATE TABLE IF NOT EXISTS eventos (
   slug               VARCHAR(220) NOT NULL,
   portada_media_id   BIGINT UNSIGNED NULL,
   portada_alt        VARCHAR(255) NULL,
-  tema_portada       ENUM('ink', 'azul', 'celeste', 'verde', 'verde-oliva', 'gris')
+  tema_portada       ENUM('ink', 'azul', 'celeste', 'verde', 'verde-oliva', 'gris', 'blanco', 'azul-acciones')
                      NOT NULL DEFAULT 'ink',
   estilo_portada     ENUM('fullbleed', 'oval', 'framed')
                      NOT NULL DEFAULT 'fullbleed',

@@ -12,7 +12,7 @@
             list.replaceChildren();
             if (!events.length) { list.appendChild(make('p', 'text-sm text-light-on-surface-variant', 'No hay próximas actividades publicadas.')); return; }
             for (const e of events) {
-                const a = make('a', 'rounded-xl bg-verde-soft overflow-hidden flex flex-col hover:scale-[1.01] transition-transform'); a.href = '../credia_d_a_mundial_de_la_biodiversidad/code.html?' + new URLSearchParams({ slug: e.slug, date: e.fecha_calendario, from: e.fecha_calendario.slice(0, 7) });
+                const a = make('a', 'rounded-xl bg-verde-soft overflow-hidden flex flex-col hover:scale-[1.01] transition-transform'); a.href = 'detalle-actividad.html?' + new URLSearchParams({ slug: e.slug, date: e.fecha_calendario, from: e.fecha_calendario.slice(0, 7) });
                 if (e.portada_url) { const img = make('img', 'w-full aspect-[16/10] object-cover'); img.src = e.portada_url; img.alt = e.titulo; img.loading = 'lazy'; a.appendChild(img); }
                 const body = make('div', 'p-gutter-md flex flex-col gap-1'); body.appendChild(make('span', 'font-mono text-mono-sm text-light-secondary', fmt(e.fecha_calendario))); body.appendChild(make('h3', 'font-title text-title-md text-light-on-surface', e.titulo)); body.appendChild(make('p', 'font-body text-body-sm text-light-on-surface-variant', e.categoria || 'Actividad')); a.appendChild(body); list.appendChild(a);
             }

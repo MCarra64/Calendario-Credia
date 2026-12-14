@@ -1294,3 +1294,46 @@ body.page-detail #event-cover.cover-style-framed .event-cover-location{color:#08
  body.page-detail #event-cover.cover-style-framed .event-date-weekday{font-size:10px}
  body.page-detail #event-cover.cover-style-framed .event-cover-copy>a{top:16px;left:16px}
 }
+
+
+/* Editor de eventos: composición amplia y acciones siempre accesibles */
+body.page-editor{padding-bottom:96px}
+body.page-editor .editor-main{max-width:none!important}
+body.page-editor .editor-layout{width:100%;align-items:start;grid-template-columns:minmax(0,1.45fr) minmax(370px,.75fr);gap:clamp(22px,2.4vw,38px)}
+body.page-editor #event-form{min-width:0}
+body.page-editor .editor-preview-panel{position:sticky;top:92px;max-height:calc(100vh - 116px);overflow-y:auto;padding-right:4px;scrollbar-width:thin}
+body.page-editor #preview-event{border-radius:8px}
+body.page-editor #preview-cover{min-height:300px;padding:24px;background-color:#151C25;background-size:cover;background-position:center}
+body.page-editor #preview-title{max-width:22ch;font-size:clamp(22px,2vw,32px);line-height:1.12}
+body.page-editor .editor-action-dock{
+ position:fixed;z-index:45;left:0;right:0;bottom:0;display:flex;align-items:center;justify-content:flex-end;
+ gap:10px;padding:12px clamp(16px,3vw,48px);background:rgba(255,255,255,.96);
+ border-top:1px solid #D9DEDF;box-shadow:0 -8px 28px rgba(21,28,37,.08);backdrop-filter:blur(14px)
+}
+body.page-editor .editor-action-dock button{min-height:46px;padding:0 22px;border-radius:999px;font-size:13px;font-weight:700}
+body.page-editor .editor-preview-toggle{margin-right:auto}
+body.page-editor .editor-publish{min-width:190px}
+body.page-editor .editor-save-draft{min-width:150px}
+@media(min-width:1500px){
+ body.page-editor .editor-main{padding-left:clamp(40px,4vw,80px);padding-right:clamp(40px,4vw,80px)}
+ body.page-editor .editor-layout{grid-template-columns:minmax(0,1.55fr) minmax(420px,.72fr);gap:42px}
+}
+@media(max-width:1100px){
+ body.page-editor .editor-layout{grid-template-columns:minmax(0,1.1fr) minmax(320px,.9fr)}
+}
+@media(max-width:767px){
+ body.page-editor{padding-bottom:112px}
+ body.page-editor .editor-main{padding:22px 14px 28px}
+ body.page-editor .editor-layout{display:flex;flex-direction:column;gap:18px}
+ body.page-editor #event-form{width:100%}
+ body.page-editor .editor-preview-panel{position:static;width:100%;max-height:none;overflow:visible;padding:0}
+ body.page-editor .editor-preview-panel{display:none}
+ body.page-editor.editor-preview-mode #event-form{display:none}
+ body.page-editor.editor-preview-mode .editor-preview-panel{display:flex}
+ body.page-editor .editor-action-dock{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:10px 12px calc(10px + env(safe-area-inset-bottom))}
+ body.page-editor .editor-action-dock button{min-width:0;min-height:44px;padding:0 10px;font-size:12px}
+ body.page-editor .editor-preview-toggle{grid-column:1/-1;margin:0}
+ body.page-editor .editor-publish{grid-column:2}
+ body.page-editor .editor-save-draft{grid-column:1}
+ body.page-editor #preview-cover{min-height:250px}
+}

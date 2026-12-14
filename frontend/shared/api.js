@@ -82,7 +82,7 @@
     },
     logout() {
       clearToken();
-      window.location.href = '../credia_login/code.html';
+      window.location.href = 'login.html';
     }
   });
 })();

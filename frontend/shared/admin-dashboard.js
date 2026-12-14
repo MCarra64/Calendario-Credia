@@ -35,9 +35,9 @@
     return el('span', 'inline-flex rounded-full px-3 py-1 text-[11px] font-bold ' + color, label);
   }
   async function loadProfile() {
-    if (!api.getToken()) { window.location.href = '../credia_login/code.html'; return false; }
+    if (!api.getToken()) { window.location.href = 'login.html'; return false; }
     try { const profile = await api.me(); document.getElementById('admin-user').textContent = profile.usuario.nombre_completo; return true; }
-    catch { api.clearToken(); window.location.href = '../credia_login/code.html'; return false; }
+    catch { api.clearToken(); window.location.href = 'login.html'; return false; }
   }
   function renderEvents(data) {
     list.replaceChildren();
@@ -49,7 +49,7 @@
       main.append(top, el('h2', 'truncate text-base font-bold', event.titulo), el('p', 'mt-1 text-xs text-light-on-surface-variant', formatEventDate(event.fechas) + (event.ubicacion ? ' · ' + event.ubicacion : '')));
       const actions = el('div', 'flex shrink-0 flex-wrap gap-2');
       const edit = el('a', 'btn-secondary text-xs', 'Editar');
-      edit.href = '../credia_crear_evento/code.html?id=' + encodeURIComponent(event.evento_id);
+      edit.href = 'crear-actividad.html?id=' + encodeURIComponent(event.evento_id);
       actions.appendChild(edit);
       if (event.estado_codigo !== 'ARCHIVADO') {
         const archive = el('button', 'rounded-full border border-[#e7b7b7] px-4 py-2 text-xs font-semibold text-[#8F2020] hover:bg-[#FEECEC]', 'Archivar');

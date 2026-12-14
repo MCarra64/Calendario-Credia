@@ -47,12 +47,7 @@
     document.querySelectorAll('[data-return-previous]').forEach((link) => {
       link.href = fallback;
       link.addEventListener('click', (event) => {
-        let sameSitePrevious = false;
-        try {
-          const previous = new URL(document.referrer);
-          sameSitePrevious = previous.origin === window.location.origin && previous.href !== window.location.href;
-        } catch (_) {}
-        if (sameSitePrevious && window.history.length > 1) {
+        if (window.history.length > 1) {
           event.preventDefault();
           window.history.back();
         }

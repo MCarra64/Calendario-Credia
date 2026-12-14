@@ -42,7 +42,7 @@
   }
   function addCard(type, data = {}) { cards.push({ localId: cardSequence++, tipo: type, titulo: data.titulo || ({ TEXTO: 'Información de la actividad', IMAGEN: 'Imagen de la actividad', CIFRA: 'Dato destacado', LISTA: 'Agenda de actividades', DETALLE: 'Información complementaria', ACCION: 'Actividad' }[type] || 'Tarjeta'), contenido: data.contenido || '', valor_destacado: data.valor_destacado || '', media_id: data.media_id || null, media_url: data.media_url || '', texto_alternativo: data.texto_alternativo || '', texto_boton: data.texto_boton || 'Ver actividad', items: (data.items || []).map(item => ({ contenido: item.contenido })), forma: data.forma || 'rounded', tamano: data.tamano || 'full', color: data.color || 'gris', activo: data.activo !== false }); renderCards(); renderPreview(); }
   function renderCards() {
-    cardList.replaceChildren(); $('card-count').textContent = cards.length + (cards.length === 1 ? ' tarjeta' : ' tarjetas');
+    cardList.replaceChildren(); $('card-count').textContent = cards.length + (cards.length === 1 ? ' tarjeta' : ' tarjetas'); if ($('header-cards-count')) $('header-cards-count').textContent = $('card-count').textContent;
     if (!cards.length) { cardList.appendChild(make('div', 'rounded-2xl border border-dashed border-light-outline-variant p-6 text-center text-sm text-light-on-surface-variant', 'Todavía no hay tarjetas. Agrega las que necesites para esta fecha.')); return; }
     cards.forEach((card, index) => {
       const panel = make('article', 'rounded-2xl border border-light-outline-variant/70 bg-gris-claro p-4');
@@ -133,15 +133,20 @@
   ['input-date', 'input-month', 'input-day', 'input-title', 'input-label', 'input-description'].forEach(id => $(id).addEventListener('input', renderPreview));
   document.querySelectorAll('[data-add-card]').forEach(button => button.addEventListener('click', () => addCard(button.dataset.addCard)));
   $('preview-refresh').addEventListener('click', renderPreview);
-  $('preview-toggle').addEventListener('click', () => {
-    if (window.matchMedia('(max-width: 767px)').matches) {
-      const active = document.body.classList.toggle('editor-preview-mode');
-      $('preview-toggle').textContent = active ? 'Seguir editando' : 'Vista previa';
-      $('editor-preview-panel').scrollIntoView({ behavior: 'smooth', block: 'start' });
-    } else {
-      $('editor-preview-panel').scrollIntoView({ behavior: 'smooth', block: 'start' });
-    }
-  });
+  function setEditorMode(mode) {
+    const preview = mode === 'preview';
+    document.body.classList.toggle('editor-preview-mode', preview);
+    $('tab-configurar').classList.toggle('is-active', !preview);
+    $('tab-preview').classList.toggle('is-active', preview);
+    $('tab-configurar').setAttribute('aria-selected', String(!preview));
+    $('tab-preview').setAttribute('aria-selected', String(preview));
+    $('preview-toggle').textContent = preview ? 'Seguir editando' : 'Vista previa';
+    if (preview) renderPreview();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+  $('tab-configurar').addEventListener('click', () => setEditorMode('editor'));
+  $('tab-preview').addEventListener('click', () => setEditorMode('preview'));
+  $('preview-toggle').addEventListener('click', () => setEditorMode(document.body.classList.contains('editor-preview-mode') ? 'editor' : 'preview'));
   $('save-draft').addEventListener('click', saveDraft); $('publish-event').addEventListener('click', publishEvent); $('logout-button').addEventListener('click', () => api.logout());
   coverFile.addEventListener('change', async (event) => {
     event.preventDefault();

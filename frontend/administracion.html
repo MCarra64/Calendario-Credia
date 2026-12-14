@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CREDIA — Administración</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com?plugins=forms"></script>
+    <script src="shared/tailwind-config.js"></script>
+    <link rel="stylesheet" href="shared/site.css">
+    <script defer src="config.js"></script>
+    <script defer src="shared/api.js"></script>
+    <script defer src="shared/admin-dashboard.js"></script>
+</head>
+
+<body class="bg-gris-claro text-ink antialiased">
+    <header class="border-b border-light-outline-variant/70 bg-white">
+        <div class="mx-auto flex max-w-7xl items-center justify-between gap-4 px-5 py-4 md:px-8">
+            <a href="calendario.html" class="flex items-center gap-3"><span
+                    class="flex h-10 w-10 items-center justify-center rounded-full bg-celeste-soft text-sm font-black text-light-primary">C</span><span><span
+                        class="block text-[10px] font-bold uppercase tracking-[.18em] text-light-primary">CREDIA</span><span
+                        class="block font-bold">Administración del calendario</span></span></a>
+            <div class="flex items-center gap-3"><span id="admin-user"
+                    class="hidden text-sm font-medium text-light-on-surface-variant sm:block"></span><button
+                    id="logout-button" type="button" class="btn-secondary text-xs">Cerrar sesión</button></div>
+        </div>
+    </header>
+    <main class="mx-auto max-w-7xl px-5 py-8 md:px-8">
+        <div class="mb-7 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+            <div>
+                <p class="text-xs font-semibold uppercase tracking-[.18em] text-light-primary">Panel privado</p>
+                <h1 class="mt-2 text-3xl font-extrabold tracking-tight">Fechas y actividades</h1>
+                <p class="mt-2 text-sm text-light-on-surface-variant">Crea, edita y publica el contenido que aparece en
+                    el calendario.</p>
+            </div><a href="crear-actividad.html" class="btn-primary">＋ Crear evento</a>
+        </div>
+        <div id="dashboard-message" class="notice mb-5" role="status" hidden></div>
+        <section class="rounded-3xl bg-white p-5 shadow-sm md:p-7">
+            <div class="mb-5 grid gap-3 md:grid-cols-[minmax(0,1fr)_220px_auto]">
+                <label class="flex flex-col gap-1 text-xs font-semibold text-light-on-surface-variant">Buscar<input
+                        id="search-events" class="input-control" type="search" placeholder="Título o etiqueta"></label>
+                <label class="flex flex-col gap-1 text-xs font-semibold text-light-on-surface-variant">Estado<select
+                        id="filter-status" class="input-control">
+                        <option value="">Todos los estados</option>
+                        <option value="BORRADOR">Borradores</option>
+                        <option value="PUBLICADO">Publicados</option>
+                        <option value="ARCHIVADO">Archivados</option>
+                    </select></label>
+                <button id="refresh-events" type="button" class="btn-secondary self-end">Actualizar</button>
+            </div>
+            <div id="events-loading" class="rounded-2xl bg-gris-claro p-5 text-sm text-light-on-surface-variant">
+                Cargando eventos...</div>
+            <div id="events-empty" class="rounded-2xl bg-gris-claro p-7 text-center" hidden>
+                <h2 class="font-bold">Todavía no hay eventos</h2>
+                <p class="mt-1 text-sm text-light-on-surface-variant">Crea el primer evento para comenzar a llenar el
+                    calendario.</p><a href="crear-actividad.html" class="btn-primary mt-4">Crear primer
+                    evento</a>
+            </div>
+            <div id="events-list" class="flex flex-col divide-y divide-light-outline-variant/60" hidden></div>
+            <div class="mt-5 flex items-center justify-between gap-3"><span id="pagination-info"
+                    class="text-xs text-light-on-surface-variant"></span>
+                <div class="flex gap-2"><button id="prev-page" type="button"
+                        class="btn-secondary text-xs">Anterior</button><button id="next-page" type="button"
+                        class="btn-secondary text-xs">Siguiente</button></div>
+            </div>
+        </section>
+        <p class="mt-6 text-center text-xs text-light-on-surface-variant">Los visitantes solo pueden consultar los
+            eventos publicados.</p>
+    </main>
+</body>
+
+</html>

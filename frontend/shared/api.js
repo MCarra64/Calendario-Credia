@@ -46,7 +46,7 @@
 
     if (!response.ok) {
       if (response.status === 401 && options.auth !== false) clearToken();
-      throw new Error(payload.error || 'No se pudo completar la solicitud.');
+      throw new Error((payload.error || 'No se pudo completar la solicitud.') + ' (HTTP ' + response.status + ')');
     }
     return payload;
   }

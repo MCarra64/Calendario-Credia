@@ -360,3 +360,79 @@ body.page-calendar .calendar-return{
 @media(max-width:767px){
   body.page-calendar .calendar-brand-title{display:inline-block;max-width:100px;margin-left:8px;padding-left:8px;border-left:1px solid rgba(255,255,255,.25);color:#fff;font-size:12px;font-weight:700;line-height:1.25;white-space:normal}
 }
+
+/* Escritorio ancho: usar el viewport y separar las próximas fechas en una fila propia */
+@media(min-width:768px){
+  body.page-calendar>div{
+    width:100%!important;
+    max-width:none!important;
+    margin-left:0!important;
+    margin-right:0!important;
+    box-shadow:none!important;
+  }
+  body.page-calendar .calendar-header>div{
+    width:100%;
+    max-width:none!important;
+    padding-left:clamp(28px,4vw,72px)!important;
+    padding-right:clamp(28px,4vw,72px)!important;
+  }
+  body.page-calendar>div>main{
+    width:100%!important;
+    max-width:none!important;
+    margin:0!important;
+    padding:28px clamp(28px,4vw,72px) 72px!important;
+    display:grid!important;
+    grid-template-columns:minmax(340px,.78fr) minmax(0,1.22fr)!important;
+    grid-template-rows:auto auto auto!important;
+    column-gap:clamp(24px,2.5vw,44px)!important;
+    row-gap:28px!important;
+    align-items:stretch!important;
+  }
+  body.page-calendar .calendar-return-row{
+    grid-column:1/-1!important;
+    grid-row:1!important;
+  }
+  body.page-calendar>div>main>section[aria-label="Selector y cuadrícula mensual"]{
+    grid-column:1!important;
+    grid-row:2!important;
+    width:100%;
+    min-width:0;
+    align-self:start;
+    padding:clamp(24px,2.4vw,40px)!important;
+  }
+  body.page-calendar>div>main>section[aria-labelledby="seleccion-titulo"]{
+    grid-column:2!important;
+    grid-row:2!important;
+    width:100%;
+    min-width:0;
+    align-self:stretch;
+  }
+  body.page-calendar>div>main>section[aria-labelledby="proximas-titulo"]{
+    grid-column:1/-1!important;
+    grid-row:3!important;
+    width:100%!important;
+    min-width:0;
+    margin-top:0!important;
+    padding:clamp(24px,2.4vw,40px)!important;
+    background:#F5F7F3!important;
+    border:1px solid rgba(198,198,199,.5);
+    border-radius:28px;
+  }
+  body.page-calendar #fechas-mes-lista,
+  body.page-calendar #otras-fechas-lista{
+    grid-template-columns:repeat(3,minmax(0,1fr))!important;
+    gap:18px!important;
+  }
+}
+@media(min-width:1500px){
+  body.page-calendar>div>main{
+    grid-template-columns:minmax(420px,.72fr) minmax(0,1.28fr)!important;
+    padding-left:clamp(72px,5vw,110px)!important;
+    padding-right:clamp(72px,5vw,110px)!important;
+    column-gap:48px!important;
+  }
+  body.page-calendar #fechas-mes-lista,
+  body.page-calendar #otras-fechas-lista{
+    grid-template-columns:repeat(4,minmax(0,1fr))!important;
+  }
+}

@@ -11,7 +11,7 @@
   }
   async function redirectIfAuthenticated() {
     if (!api.getToken()) return;
-    try { await api.me(); window.location.href = '../credia_admin/code.html'; }
+    try { await api.me(); window.location.href = 'administracion.html'; }
     catch { api.clearToken(); }
   }
   form.addEventListener('submit', async (event) => {
@@ -22,7 +22,7 @@
     try {
       await api.login(correo, password);
       showMessage('Acceso correcto. Abriendo el panel...', 'success');
-      window.location.href = '../credia_admin/code.html';
+      window.location.href = 'administracion.html';
     } catch (error) { showMessage(error.message, 'error'); }
     finally { submit.disabled = false; submit.textContent = 'Ingresar al panel'; }
   });

@@ -6,6 +6,8 @@
   const loading = document.getElementById('event-loading');
   const errorBox = document.getElementById('event-error');
   const content = document.getElementById('event-content');
+  const headerDate = document.getElementById('header-fecha-corta');
+  if (headerDate) headerDate.textContent = new Date().toLocaleDateString('es-HN', { day: '2-digit', month: 'short', year: 'numeric' }).toUpperCase();
 
   const make = (tag, className, text) => {
     const el = document.createElement(tag);

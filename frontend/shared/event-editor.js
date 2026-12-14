@@ -61,7 +61,7 @@
       if (card.tipo === 'ACCION') { const buttonInput = input(card.texto_boton, 'text', 'Texto del botón'); buttonInput.maxLength = 100; buttonInput.addEventListener('input', () => { card.texto_boton = buttonInput.value; renderPreview(); }); const wrapper = field('Texto del botón o llamada a la acción', buttonInput); wrapper.classList.add('mt-3'); panel.appendChild(wrapper); }
       if (card.tipo === 'IMAGEN') {
         const imageRow = make('div', 'mt-3 flex flex-col gap-3 sm:flex-row sm:items-center');
-        const file = document.createElement('input'); file.type = 'file'; file.accept = 'image/jpeg,image/png,image/webp,image/avif'; file.className = 'block min-w-0 flex-1 text-xs file:mr-2 file:rounded-full file:border-0 file:bg-white file:px-3 file:py-2 file:text-xs file:font-semibold';
+        const file = document.createElement('input'); file.type = 'file'; file.accept = 'image/jpeg,image/png,image/webp,image/avif'; file.setAttribute('aria-label', 'Seleccionar imagen para la tarjeta (máximo 15 MB)'); file.className = 'block min-w-0 flex-1 text-xs file:mr-2 file:rounded-full file:border-0 file:bg-white file:px-3 file:py-2 file:text-xs file:font-semibold';
         const status = make('p', 'text-xs text-light-on-surface-variant', card.media_id ? 'Imagen cargada.' : 'Selecciona una imagen para esta tarjeta.');
         file.addEventListener('change', async () => { const selected = file.files?.[0]; if (!selected) return; try { await upload(selected, media => { card.media_id = media.media_id; card.media_url = media.url; }, status); } catch { } });
         imageRow.append(file, status); panel.appendChild(field('Fotografía', imageRow));

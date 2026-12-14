@@ -112,6 +112,10 @@
       const style = 'fullbleed';
       const theme = ['ink', 'azul', 'celeste', 'verde', 'verde-oliva', 'gris', 'blanco', 'azul-acciones'].includes(event.tema_portada) ? event.tema_portada : 'ink';
       cover.classList.add('cover-style-' + style, 'cover-theme-' + theme);
+      const palette = { ink:'#151C25', azul:'#2B88D9', celeste:'#80D2F2', verde:'#A2BF39', 'verde-oliva':'#A2A63C', gris:'#F2F2F2', blanco:'#FFFFFF', 'azul-acciones':'#0061A4' };
+      cover.style.backgroundColor = palette[theme] || palette.ink;
+      cover.querySelector('.editorial-photo-stage').style.backgroundColor = palette[theme] || palette.ink;
+      cover.querySelector('.detail-hero').style.background = 'linear-gradient(180deg,rgba(10,18,16,.18),rgba(10,18,16,.04) 48%,rgba(10,18,16,.68)),linear-gradient(135deg,' + (palette[theme] || palette.ink) + '99,' + (palette[theme] || palette.ink) + '22)';
       if (event.portada_url) {
         const image = document.getElementById('event-image');
         image.src = event.portada_url;

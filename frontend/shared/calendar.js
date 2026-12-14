@@ -68,7 +68,7 @@
                     image.addEventListener('error', () => { image.remove(); }, { once: true });
                     link.appendChild(image);
                 } else {
-                    const placeholder = make('div', 'flex h-48 w-full items-center justify-center bg-celeste-soft text-5xl font-extrabold text-light-primary', event.fecha_calendario.slice(8,10));
+                    const placeholder = make('div', 'event-date-placeholder flex h-48 w-full items-center justify-center bg-celeste-soft text-5xl font-extrabold text-light-primary', event.fecha_calendario.slice(8,10));
                     placeholder.setAttribute('aria-hidden', 'true');
                     link.appendChild(placeholder);
                 }

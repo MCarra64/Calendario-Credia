@@ -51,19 +51,28 @@
     </div>
   </header>
         <header class="relative overflow-hidden bg-ink text-white">
-            <div id="event-cover" class="relative min-h-[360px] md:min-h-[500px]">
-                <img id="event-image" class="absolute inset-0 h-full w-full object-cover" alt="" hidden>
-                <div class="detail-hero absolute inset-0"></div>
-                <div class="relative z-10 flex min-h-[360px] flex-col justify-between p-6 md:min-h-[500px] md:p-12">
+            <div id="event-cover" class="relative">
+                <div class="editorial-photo-stage">
+                    <img id="event-image" class="absolute inset-0 h-full w-full object-cover" alt="" hidden>
+                    <div class="detail-hero absolute inset-0"></div>
+                    <div class="editorial-photo-brand">✣ <span>CREDIA</span></div>
+                    <div class="editorial-photo-day" id="event-cover-day">13</div>
+                    <div class="editorial-photo-month"><span id="event-cover-year">2026</span><strong id="event-cover-month">DICIEMBRE</strong></div>
+                </div>
+                <div class="relative z-10 event-cover-copy">
                     <a id="back-to-calendar" data-return-previous href="calendario.html"
                         class="inline-flex w-fit items-center gap-2 rounded-full bg-white/95 px-4 py-2 text-sm font-semibold text-ink">←
                         <span>Regresar</span></a>
-                    <div class="event-cover-copy max-w-3xl">
-                        <p id="event-date" class="event-cover-date mb-3 text-sm font-semibold">Fecha</p>
-                        <p id="event-category" class="event-cover-category mb-3 text-xs font-bold uppercase">Actividad</p>
+                    <div class="event-date-strip">
+                        <span class="event-date-icon" aria-hidden="true">▢</span>
+                        <span id="event-date" class="event-cover-date">Fecha</span>
+                        <span id="event-weekday" class="event-date-weekday"></span>
+                    </div>
+                    <div class="event-cover-copy-inner">
+                        <p id="event-category" class="event-cover-category mb-2 text-xs font-bold uppercase">Actividad</p>
                         <h1 id="event-title" class="text-4xl font-extrabold leading-tight md:text-6xl">Cargando actividad...</h1>
-                        <p id="event-description" class="event-cover-description mt-5 max-w-3xl text-base leading-8" hidden></p>
-                        <p id="event-location" class="event-cover-location mt-4 text-sm font-semibold" hidden></p>
+                        <p id="event-description" class="event-cover-description mt-3 max-w-3xl text-base leading-8" hidden></p>
+                        <p id="event-location" class="event-cover-location mt-3 text-sm font-semibold" hidden></p>
                     </div>
                 </div>
             </div>

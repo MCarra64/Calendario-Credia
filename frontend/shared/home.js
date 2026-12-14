@@ -1,22 +1,96 @@
 (function () {
-    const api = window.CrediaAPI; const list = document.getElementById('home-upcoming-list'); if (!api || !list) return;
-    const make = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text !== undefined) e.textContent = text; return e; };
-    const pad = n => String(n).padStart(2, '0');
-    const fmt = s => { const p = s.split('-').map(Number); return new Date(p[0], p[1] - 1, p[2]).toLocaleDateString('es-HN', { day: '2-digit', month: 'short', year: 'numeric' }).toUpperCase(); };
-    async function load() {
-        try {
-            const now = new Date(); const month = now.getFullYear() + '-' + pad(now.getMonth() + 1);
-            const result = await api.get('/api/public/calendar?month=' + month, { auth: false });
-            let events = (result.data || []).filter(e => e.fecha_calendario >= now.getFullYear() + '-' + pad(now.getMonth() + 1) + '-' + pad(now.getDate())).slice(0, 3);
-            if (!events.length) { const next = new Date(now.getFullYear(), now.getMonth() + 1, 1); const m = next.getFullYear() + '-' + pad(next.getMonth() + 1); const r = await api.get('/api/public/calendar?month=' + m, { auth: false }); events = r.data || []; }
-            list.replaceChildren();
-            if (!events.length) { list.appendChild(make('p', 'text-sm text-light-on-surface-variant', 'No hay próximas actividades publicadas.')); return; }
-            for (const e of events) {
-                const a = make('a', 'rounded-xl bg-verde-soft overflow-hidden flex flex-col hover:scale-[1.01] transition-transform'); a.href = 'detalle-actividad.html?' + new URLSearchParams({ slug: e.slug, date: e.fecha_calendario, from: e.fecha_calendario.slice(0, 7) });
-                if (e.portada_url) { const img = make('img', 'w-full aspect-[16/10] object-cover'); img.src = e.portada_url; img.alt = e.titulo; img.loading = 'lazy'; a.appendChild(img); }
-                const body = make('div', 'p-gutter-md flex flex-col gap-1'); body.appendChild(make('span', 'font-mono text-mono-sm text-light-secondary', fmt(e.fecha_calendario))); body.appendChild(make('h3', 'font-title text-title-md text-light-on-surface', e.titulo)); body.appendChild(make('p', 'font-body text-body-sm text-light-on-surface-variant', e.categoria || 'Actividad')); a.appendChild(body); list.appendChild(a);
-            }
-        } catch (error) { list.replaceChildren(make('p', 'text-sm text-red-700', 'No se pudieron cargar las próximas fechas: ' + error.message)); }
+  const api = window.CrediaAPI;
+  if (!api) return;
+
+  const $ = (id) => document.getElementById(id);
+  const pad = (n) => String(n).padStart(2, '0');
+  const localDate = (date) => new Date(date.getFullYear(), date.getMonth(), date.getDate());
+  const dateKey = (date) => date.getFullYear() + '-' + pad(date.getMonth() + 1) + '-' + pad(date.getDate());
+  const parseDate = (value) => {
+    const [year, month, day] = String(value).slice(0, 10).split('-').map(Number);
+    return new Date(year, month - 1, day);
+  };
+  const formatDate = (date, options) => date.toLocaleDateString('es-HN', options);
+
+  function setText(id, value) {
+    const element = $(id);
+    if (element && value !== undefined && value !== null) element.textContent = value;
+  }
+
+  function setFeaturedEvent(event) {
+    const date = parseDate(event.fecha_calendario);
+    const isToday = dateKey(date) === dateKey(localDate(new Date()));
+    setText('header-fecha-corta', formatDate(date, { day: '2-digit', month: 'short', year: 'numeric' }).toUpperCase());
+    setText('hero-dia-gigante', String(date.getDate()));
+    setText('hero-anio', String(date.getFullYear()));
+    setText('hero-mes', formatDate(date, { month: 'long' }));
+    setText('hero-fecha-completa', formatDate(date, { day: '2-digit', month: '2-digit', year: 'numeric' }));
+    setText('hero-dia-semana', formatDate(date, { weekday: 'long' }));
+    setText('hero-etiqueta-tema', isToday ? 'Actividad de hoy' : 'Próxima fecha del calendario');
+    setText('hero-titulo', event.titulo);
+    setText('hero-introduccion', event.descripcion || event.etiqueta || 'Conoce esta fecha y descubre las actividades que CREDIA ha preparado.');
+    
+    const image = $('hero-imagen');
+    if (image && event.portada_url) {
+      image.src = event.portada_url;
+      image.alt = event.portada_alt || event.titulo;
     }
-    load();
+
+    const cta = $('hero-cta');
+    if (cta) {
+      cta.href = 'detalle-actividad.html?' + new URLSearchParams({
+        slug: event.slug,
+        date: event.fecha_calendario,
+        from: event.fecha_calendario.slice(0, 7)
+      });
+      cta.setAttribute('aria-label', 'Descubrir más sobre ' + event.titulo);
+      cta.classList.remove('opacity-50', 'pointer-events-none');
+      cta.removeAttribute('aria-disabled');
+    }
+  }
+
+  function setEmptyState() {
+    const today = localDate(new Date());
+    setText('header-fecha-corta', formatDate(today, { day: '2-digit', month: 'short', year: 'numeric' }).toUpperCase());
+    setText('hero-dia-gigante', String(today.getDate()));
+    setText('hero-anio', String(today.getFullYear()));
+    setText('hero-mes', formatDate(today, { month: 'long' }));
+    setText('hero-fecha-completa', formatDate(today, { day: '2-digit', month: '2-digit', year: 'numeric' }));
+    setText('hero-dia-semana', formatDate(today, { weekday: 'long' }));
+    setText('hero-etiqueta-tema', 'Calendario ambiental');
+    setText('hero-titulo', 'Próximamente en CREDIA');
+    setText('hero-introduccion', 'Estamos preparando nuevas fechas y actividades. Explora el calendario para conocer las próximas publicaciones.');
+    const cta = $('hero-cta');
+    if (cta) {
+      cta.href = 'calendario.html';
+      cta.setAttribute('aria-label', 'Explorar el calendario de CREDIA');
+    }
+  }
+
+  async function loadFeaturedEvent() {
+    const today = localDate(new Date());
+    const todayKey = dateKey(today);
+    const events = [];
+
+    try {
+      // Consulta el mes actual y continúa mes a mes hasta encontrar fechas futuras.
+      for (let offset = 0; offset < 12; offset += 1) {
+        const monthDate = new Date(today.getFullYear(), today.getMonth() + offset, 1);
+        const month = monthDate.getFullYear() + '-' + pad(monthDate.getMonth() + 1);
+        const result = await api.get('/api/public/calendar?month=' + month, { auth: false });
+        const monthEvents = Array.isArray(result.data) ? result.data : [];
+        events.push(...monthEvents.filter((event) => event.fecha_calendario >= todayKey));
+        if (events.length) break;
+      }
+
+      events.sort((a, b) => a.fecha_calendario.localeCompare(b.fecha_calendario));
+      if (events.length) setFeaturedEvent(events[0]);
+      else setEmptyState();
+    } catch (error) {
+      console.error('No se pudo cargar la fecha destacada de CREDIA:', error);
+      setEmptyState();
+    }
+  }
+
+  loadFeaturedEvent();
 })();

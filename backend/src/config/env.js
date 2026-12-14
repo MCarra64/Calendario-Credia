@@ -50,5 +50,5 @@ export const env = Object.freeze({
     audience: 'credia-calendario-clients'
   }),
   uploadDir: path.resolve(backendRoot, process.env.UPLOAD_DIR || 'uploads'),
-  maxUploadBytes: integer('MAX_UPLOAD_MB', 5, 1, 25) * 1024 * 1024
+  maxUploadBytes: integer('MAX_UPLOAD_MB', 15, 1, 25) * 1024 * 1024
 });

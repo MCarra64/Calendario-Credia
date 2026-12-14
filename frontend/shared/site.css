@@ -436,3 +436,48 @@ body.page-calendar .calendar-return{
     grid-template-columns:repeat(4,minmax(0,1fr))!important;
   }
 }
+
+
+/* Portada: evitar desbordamiento horizontal y conservar el ancho completo del viewport */
+@media(min-width:768px){
+  html,body{width:100%;max-width:100%;overflow-x:clip}
+  body.bg-light-surface{min-width:0}
+  body.bg-light-surface>header,
+  body.bg-light-surface>main,
+  body.bg-light-surface>footer{
+    width:100%;
+    max-width:100%;
+    min-width:0;
+  }
+  body.bg-light-surface>header>div,
+  body.bg-light-surface>footer>div{
+    width:100%;
+    min-width:0;
+    box-sizing:border-box;
+  }
+  body.bg-light-surface>main>section{
+    width:100%;
+    max-width:100%;
+    min-width:0;
+    box-sizing:border-box;
+  }
+  body.bg-light-surface>#portada>div{
+    width:100%;
+    max-width:1280px;
+    min-width:0;
+    margin-left:auto;
+    margin-right:auto;
+    box-sizing:border-box;
+    grid-template-columns:repeat(12,minmax(0,1fr));
+  }
+  body.bg-light-surface>#portada>div>*,
+  body.bg-light-surface>footer>div>*{
+    min-width:0;
+  }
+  body.bg-light-surface>#actividad-relacionada,
+  body.bg-light-surface>#proximas-fechas{
+    width:100%;
+    max-width:1280px;
+    box-sizing:border-box;
+  }
+}

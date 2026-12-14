@@ -35,8 +35,28 @@
     return new Date(p[0], p[1] - 1, p[2]).toLocaleDateString('es-HN', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
   }
 
+  function wireReturnLinks() {
+    const fallback = dateParam
+      ? 'calendario.html?' + new URLSearchParams({ month: dateParam.slice(0, 7), date: dateParam }).toString()
+      : 'calendario.html';
+    document.querySelectorAll('[data-return-previous]').forEach((link) => {
+      link.href = fallback;
+      link.addEventListener('click', (event) => {
+        let sameSitePrevious = false;
+        try {
+          const previous = new URL(document.referrer);
+          sameSitePrevious = previous.origin === window.location.origin && previous.href !== window.location.href;
+        } catch (_) {}
+        if (sameSitePrevious && window.history.length > 1) {
+          event.preventDefault();
+          window.history.back();
+        }
+      });
+    });
+  }
+
   function renderCard(card) {
-    const article = make('article', 'card-color-' + safeColor(card.color) + ' card-shape-' + safeShape(card.forma) + ' ' + safeSize(card.tamano) + ' overflow-hidden p-5 md:p-6');
+    const article = make('article', 'card-color-' + safeColor(card.color) + ' card-shape-' + safeShape(card.forma) + ' event-info-card ' + safeSize(card.tamano) + ' overflow-hidden p-5 md:p-6');
     if (card.tipo === 'IMAGEN' && card.media_url) {
       const img = make('img', 'mb-4 max-h-72 w-full rounded-xl object-cover');
       img.src = card.media_url;
@@ -44,9 +64,7 @@
       img.loading = 'lazy';
       article.appendChild(img);
     }
-    if (card.tipo === 'CIFRA' && card.valor_destacado) {
-      article.appendChild(make('p', 'mb-2 text-4xl font-extrabold leading-none md:text-5xl', card.valor_destacado));
-    }
+    if (card.tipo === 'CIFRA' && card.valor_destacado) article.appendChild(make('p', 'mb-2 text-4xl font-extrabold leading-none md:text-5xl', card.valor_destacado));
     article.appendChild(make('h3', 'text-lg font-bold leading-snug', card.titulo || ''));
     if (card.contenido) article.appendChild(make('p', 'mt-2 whitespace-pre-line text-sm leading-6 opacity-90', card.contenido));
     if (card.tipo === 'LISTA' && Array.isArray(card.items) && card.items.length) {
@@ -59,9 +77,7 @@
       }
       article.appendChild(list);
     }
-    if (card.tipo === 'ACCION' && card.texto_boton) {
-      article.appendChild(make('span', 'mt-4 inline-flex rounded-full bg-white/85 px-4 py-2 text-xs font-bold text-ink', card.texto_boton));
-    }
+    if (card.tipo === 'ACCION' && card.texto_boton) article.appendChild(make('span', 'mt-4 inline-flex rounded-full bg-white/85 px-4 py-2 text-xs font-bold text-ink', card.texto_boton));
     return article;
   }
 
@@ -72,32 +88,37 @@
       errorBox.textContent = 'No se indicó qué actividad mostrar.';
       return;
     }
-    const back = document.getElementById('back-to-calendar');
-    if (dateParam) back.href = 'calendario.html?' + new URLSearchParams({ month: dateParam.slice(0, 7), date: dateParam }).toString();
+    wireReturnLinks();
     try {
       const result = await api.get('/api/public/events/' + encodeURIComponent(slug), { auth: false });
       const event = result.data;
       document.title = 'CREDIA — ' + event.titulo;
       document.getElementById('event-title').textContent = event.titulo;
       document.getElementById('event-date').textContent = displayDate(event);
-      document.getElementById('event-category').textContent = event.categoria || 'Actividad';
+      document.getElementById('event-category').textContent = event.categoria || event.etiqueta || 'Actividad';
+
+      const cover = document.getElementById('event-cover');
+      const style = ['fullbleed', 'oval', 'framed'].includes(event.estilo_portada) ? event.estilo_portada : 'fullbleed';
+      const theme = ['ink', 'azul', 'celeste', 'verde', 'verde-oliva', 'gris'].includes(event.tema_portada) ? event.tema_portada : 'ink';
+      cover.classList.add('cover-style-' + style, 'cover-theme-' + theme);
       if (event.portada_url) {
         const image = document.getElementById('event-image');
         image.src = event.portada_url;
         image.alt = event.portada_alt || event.titulo;
         image.hidden = false;
-      } else {
-        document.getElementById('event-cover').classList.add('min-h-72');
-      }
+      } else cover.classList.add('cover-without-image');
+
+      const description = document.getElementById('event-description');
       if (event.descripcion) {
-        document.getElementById('event-description').textContent = event.descripcion;
-        document.getElementById('event-description-wrap').hidden = false;
+        description.textContent = event.descripcion;
+        description.hidden = false;
       }
+      const location = document.getElementById('event-location');
       if (event.ubicacion) {
-        const location = document.getElementById('event-location');
         location.textContent = 'Lugar: ' + event.ubicacion;
         location.hidden = false;
       }
+
       const cards = document.getElementById('event-cards');
       cards.replaceChildren();
       (event.tarjetas || []).filter((card) => card.activo).sort((a, b) => a.orden - b.orden).forEach((card) => cards.appendChild(renderCard(card)));

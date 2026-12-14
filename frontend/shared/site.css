@@ -76,13 +76,13 @@ button,a{touch-action:manipulation}
   }
   body.bg-light-surface>footer>div>*{width:100%;min-width:0}
   /* Calendario público */
-  body.bg-gris-claro>header{padding:16px;flex-wrap:wrap}
-  body.bg-gris-claro>main{width:100%;padding:16px 12px 104px;gap:20px}
-  body.bg-gris-claro>main>section{min-width:0;padding:14px}
-  body.bg-gris-claro>main h1{font-size:1.65rem;line-height:1.2}
-  body.bg-gris-claro>main h2{font-size:1.25rem;line-height:1.25}
-  body.bg-gris-claro nav[aria-label="Navegación principal"]{padding:8px 12px calc(8px + env(safe-area-inset-bottom))}
-  body.bg-gris-claro nav[aria-label="Navegación principal"] a{min-height:48px}
+  body.page-calendar>header{padding:16px;flex-wrap:wrap}
+  body.page-calendar>main{width:100%;padding:16px 12px 104px;gap:20px}
+  body.page-calendar>main>section{min-width:0;padding:14px}
+  body.page-calendar>main h1{font-size:1.65rem;line-height:1.2}
+  body.page-calendar>main h2{font-size:1.25rem;line-height:1.25}
+  body.page-calendar nav[aria-label="Navegación principal"]{padding:8px 12px calc(8px + env(safe-area-inset-bottom))}
+  body.page-calendar nav[aria-label="Navegación principal"] a{min-height:48px}
   /* Administración y editor */
   header .max-w-7xl{flex-wrap:wrap}
   main.mx-auto{width:100%;min-width:0}

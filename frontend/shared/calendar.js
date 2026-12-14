@@ -60,6 +60,15 @@
                 const date = make('div', 'flex w-16 shrink-0 flex-col items-center justify-center rounded-xl bg-verde-soft px-2 py-3 text-center');
                 date.appendChild(make('span', 'text-xl font-bold leading-none text-light-on-surface', event.fecha_calendario.slice(8,10)));
                 date.appendChild(make('span', 'mt-1 text-xs font-semibold uppercase text-light-on-surface-variant', new Date(event.fecha_calendario + 'T12:00:00').toLocaleDateString('es-HN',{month:'short'}).replace('.','')));
+                if (event.portada_url) {
+                    const image = make('img', 'event-date-thumb');
+                    image.src = event.portada_url;
+                    image.alt = 'Imagen de ' + event.titulo;
+                    image.loading = 'lazy';
+                    image.decoding = 'async';
+                    image.addEventListener('error', () => { image.remove(); }, { once: true });
+                    link.appendChild(image);
+                }
                 const info = make('div', 'min-w-0 flex-1');
                 info.appendChild(make('h4', 'font-semibold text-light-on-surface', event.titulo));
                 info.appendChild(make('p', 'mt-1 text-sm text-light-on-surface-variant', event.categoria || 'Actividad'));

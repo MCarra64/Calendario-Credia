@@ -209,7 +209,7 @@ button,a{touch-action:manipulation}
 
 /* Encabezados simplificados y listas de fechas */
 @media(max-width:767px){
-  .calendar-header>div{padding:12px 16px!important;gap:12px!important}
+  .calendar-header>div{display:flex!important;align-items:center;justify-content:space-between;flex-wrap:nowrap;padding:12px 16px!important;gap:12px!important}
   .calendar-header .calendar-back{min-height:42px;padding:9px 12px;font-size:13px}
   .calendar-header img{height:44px!important;max-width:92px;object-fit:contain}
   .calendar-header>div>div:last-child{padding:7px 9px!important;font-size:10px!important}

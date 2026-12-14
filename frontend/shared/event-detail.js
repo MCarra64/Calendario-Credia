@@ -109,7 +109,7 @@
       }
 
       const cover = document.getElementById('event-cover');
-      const style = ['fullbleed', 'oval', 'framed'].includes(event.estilo_portada) ? event.estilo_portada : 'fullbleed';
+      const style = 'fullbleed';
       const theme = ['ink', 'azul', 'celeste', 'verde', 'verde-oliva', 'gris'].includes(event.tema_portada) ? event.tema_portada : 'ink';
       cover.classList.add('cover-style-' + style, 'cover-theme-' + theme);
       if (event.portada_url) {

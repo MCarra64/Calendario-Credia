@@ -9,7 +9,7 @@
     function monthKey() { return month.getFullYear() + '-' + pad(month.getMonth() + 1); }
     function fmt(s, opt) { const p = s.split('-').map(Number); return new Date(p[0], p[1] - 1, p[2]).toLocaleDateString('es-HN', opt || { day: 'numeric', month: 'long', year: 'numeric' }); }
     function make(tag, cls, txt) { const e = document.createElement(tag); if (cls) e.className = cls; if (txt !== undefined) e.textContent = txt; return e; }
-    function eventUrl(e, date) { return '../credia_d_a_mundial_de_la_biodiversidad/code.html?' + new URLSearchParams({ slug: e.slug, date, from: monthKey() }); }
+    function eventUrl(e, date) { return 'detalle-actividad.html?' + new URLSearchParams({ slug: e.slug, date, from: monthKey() }); }
     function renderGrid() {
         $('mes-titulo').textContent = month.toLocaleDateString('es-HN', { month: 'long', year: 'numeric' });
         const summary = $('mes-titulo').nextElementSibling; if (summary) summary.textContent = events.length + ' actividades publicadas este mes';

@@ -100,7 +100,6 @@
         if (detailCard) detailCard.hidden = !first;
         if (emptyState) emptyState.hidden = !!first;
         if (!first) {
-            if (upcomingLoadedFor !== monthKey()) loadUpcomingDates();
             return;
         }
         $('card-fecha').textContent = usingNextEvent
@@ -116,7 +115,7 @@
         if (view) { view.href = eventUrl(first, first.fecha_calendario); view.hidden = false; }
         const add = $('btn-agregar-evento'); if (add) add.hidden = true;
     }
-    async function load() { $('mes-titulo').textContent = 'Cargando calendario...'; try { const result = await api.get('/api/public/calendar?month=' + monthKey(), { auth: false }); events = result.data || []; if (selected.slice(0, 7) !== monthKey()) selected = iso(month); renderGrid(); renderSelected(); } catch (error) { $('mes-titulo').textContent = 'No se pudo cargar el calendario'; const status = make('p', 'mt-3 text-sm text-red-700', error.message); grid.parentElement.appendChild(status); } }
+    async function load() { $('mes-titulo').textContent = 'Cargando calendario...'; try { const result = await api.get('/api/public/calendar?month=' + monthKey(), { auth: false }); events = result.data || []; if (selected.slice(0, 7) !== monthKey()) selected = iso(month); renderGrid(); renderSelected(); loadUpcomingDates(); } catch (error) { $('mes-titulo').textContent = 'No se pudo cargar el calendario'; const status = make('p', 'mt-3 text-sm text-red-700', error.message); grid.parentElement.appendChild(status); } }
     $('btn-prev-mes').addEventListener('click', () => { month = new Date(month.getFullYear(), month.getMonth() - 1, 1); selected = iso(month); history.replaceState(null, '', '?month=' + monthKey() + '&date=' + selected); load(); });
     $('btn-next-mes').addEventListener('click', () => { month = new Date(month.getFullYear(), month.getMonth() + 1, 1); selected = iso(month); history.replaceState(null, '', '?month=' + monthKey() + '&date=' + selected); load(); });
     load();

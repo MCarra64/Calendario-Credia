@@ -872,3 +872,146 @@ body.page-calendar #proximas-fechas-lista p{line-height:1.6}
   body.page-detail .detail-main{padding:24px 16px 36px}
   body.page-detail #event-cover>div.relative.z-10{padding:24px 20px}
 }
+
+
+/* Encabezado CREDIA compartido: mismas proporciones en portada, calendario y detalle */
+.credia-shared-header{
+  width:100%!important;
+  min-height:64px;
+  background:#fff!important;
+  border-bottom:1px solid rgba(198,198,199,.6)!important;
+  color:#1A1C1C!important;
+  box-sizing:border-box;
+}
+.credia-shared-header>div{
+  width:100%!important;
+  max-width:none!important;
+  min-height:64px;
+  margin:0!important;
+  padding:8px clamp(24px,3.2vw,64px)!important;
+  display:flex!important;
+  align-items:center!important;
+  justify-content:space-between!important;
+  gap:24px!important;
+  box-sizing:border-box;
+}
+.credia-shared-header>div>a{
+  display:inline-flex!important;
+  align-items:center!important;
+  gap:8px!important;
+  min-width:0;
+  padding:0 8px 0 0!important;
+}
+.credia-shared-header>div>a img{
+  display:block;
+  width:auto!important;
+  height:48px!important;
+  max-width:145px!important;
+  max-height:48px!important;
+  object-fit:contain!important;
+  border-radius:8px!important;
+}
+.credia-shared-header>div>a span{
+  display:inline-flex!important;
+  align-items:center!important;
+  min-height:20px;
+  margin:0!important;
+  padding:0 0 0 10px!important;
+  border-left:1px solid #C6C6C7!important;
+  color:#454747!important;
+  font-family:inherit;
+  font-size:12px!important;
+  font-weight:500!important;
+  line-height:16px!important;
+  white-space:nowrap;
+}
+.credia-shared-header>div>div{
+  display:inline-flex!important;
+  align-items:center!important;
+  justify-content:center!important;
+  gap:8px!important;
+  margin:0!important;
+  padding:8px 16px!important;
+  border:0!important;
+  border-radius:9999px!important;
+  background:#F2F2F2!important;
+  color:#1A1C1C!important;
+  font-size:12px!important;
+  white-space:nowrap;
+  flex:0 0 auto;
+}
+.credia-shared-header>div>div svg{width:16px!important;height:16px!important;flex:0 0 16px}
+.credia-shared-header #header-fecha-corta{color:#1A1C1C!important;font-size:12px!important;line-height:16px}
+@media(max-width:767px){
+  .credia-shared-header{
+    min-height:0!important;
+    background:#151C25!important;
+    border:0!important;
+    color:#fff!important;
+  }
+  .credia-shared-header>div{
+    display:grid!important;
+    grid-template-columns:minmax(0,1fr) auto!important;
+    grid-template-areas:"brand date"!important;
+    align-items:center!important;
+    gap:12px 10px!important;
+    min-height:0!important;
+    padding:12px 16px 14px!important;
+  }
+  .credia-shared-header>div>a{
+    grid-area:brand;
+    gap:8px!important;
+    min-width:0;
+    padding:0!important;
+  }
+  .credia-shared-header>div>a img{
+    width:auto!important;
+    height:42px!important;
+    max-width:78px!important;
+    max-height:42px!important;
+    object-fit:contain!important;
+    object-position:left center;
+  }
+  .credia-shared-header>div>a span{
+    max-width:110px;
+    padding-left:8px!important;
+    border-left:1px solid rgba(255,255,255,.25)!important;
+    color:#DCEAF0!important;
+    font-size:10px!important;
+    line-height:1.2!important;
+    white-space:normal;
+  }
+  .credia-shared-header>div>div{
+    grid-area:date;
+    gap:6px!important;
+    padding:7px 10px!important;
+    border:1px solid rgba(255,255,255,.2)!important;
+    background:rgba(255,255,255,.1)!important;
+    color:#fff!important;
+    font-size:11px!important;
+  }
+  .credia-shared-header>div>div svg{width:16px!important;height:16px!important;flex:0 0 16px}
+  .credia-shared-header #header-fecha-corta{color:#fff!important;font-size:10px!important;line-height:1.2}
+}
+@media(max-width:380px){
+  .credia-shared-header>div{padding-inline:12px!important}
+  .credia-shared-header>div>a span{max-width:92px;font-size:9px!important}
+  .credia-shared-header>div>div{padding:6px 7px!important}
+}
+
+/* Cabeceras de administración: ancho fluido y márgenes proporcionales en escritorio */
+.credia-wide-header{width:100%!important;box-sizing:border-box}
+.credia-wide-header>div{
+  width:100%!important;
+  max-width:none!important;
+  margin:0!important;
+  padding-left:clamp(24px,3.2vw,64px)!important;
+  padding-right:clamp(24px,3.2vw,64px)!important;
+  box-sizing:border-box;
+}
+@media(max-width:767px){
+  .credia-wide-header>div{padding-left:16px!important;padding-right:16px!important;gap:12px!important}
+}
+@media(max-width:380px){
+  .credia-wide-header>div{padding-left:12px!important;padding-right:12px!important}
+}

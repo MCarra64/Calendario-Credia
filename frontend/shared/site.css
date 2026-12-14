@@ -481,3 +481,194 @@ body.page-calendar .calendar-return{
     box-sizing:border-box;
   }
 }
+
+
+/* Calendario: mismo encabezado que la portada en escritorio y móvil */
+@media(min-width:768px){
+  body.page-calendar .calendar-header{
+    background:#fff!important;
+    color:#1A1C1C!important;
+    border-bottom:1px solid rgba(198,198,199,.6)!important;
+  }
+  body.page-calendar .calendar-header>div{
+    width:100%;
+    max-width:1280px!important;
+    min-height:0!important;
+    margin:0 auto!important;
+    padding:8px 32px!important;
+    display:flex!important;
+    flex-direction:row!important;
+    align-items:center!important;
+    justify-content:space-between!important;
+    gap:24px!important;
+    box-sizing:border-box;
+  }
+  body.page-calendar .calendar-header>div>div:first-child{
+    display:flex!important;
+    align-items:center!important;
+    gap:8px!important;
+    min-width:0;
+    margin:0!important;
+  }
+  body.page-calendar .calendar-header>div>div:first-child>a{
+    display:inline-flex!important;
+    align-items:center!important;
+    gap:8px!important;
+    padding:0!important;
+  }
+  body.page-calendar .calendar-header img{
+    height:48px!important;
+    width:auto!important;
+    max-width:145px!important;
+    object-fit:contain;
+    border-radius:8px;
+  }
+  body.page-calendar .calendar-brand-title{
+    display:inline-flex!important;
+    align-items:center;
+    margin:0!important;
+    padding:0 0 0 8px!important;
+    min-height:0!important;
+    border-left:1px solid #C6C6C7!important;
+    color:#454747!important;
+    font-size:12px!important;
+    font-weight:500!important;
+    line-height:16px!important;
+    white-space:nowrap;
+  }
+  body.page-calendar .calendar-header>div>div:last-child{
+    display:inline-flex!important;
+    align-items:center!important;
+    gap:8px!important;
+    margin:0!important;
+    padding:8px 16px!important;
+    border:0!important;
+    border-radius:9999px!important;
+    background:#F2F2F2!important;
+    color:#1A1C1C!important;
+    font-size:12px!important;
+    white-space:nowrap;
+  }
+  body.page-calendar .calendar-header #header-fecha-corta{color:#1A1C1C!important;font-size:12px!important}
+}
+@media(max-width:767px){
+  body.page-calendar .calendar-header{
+    background:#151C25!important;
+    color:#fff!important;
+    border:0!important;
+  }
+  body.page-calendar .calendar-header>div{
+    display:grid!important;
+    grid-template-columns:minmax(0,1fr) auto!important;
+    grid-template-areas:"brand date"!important;
+    align-items:center!important;
+    gap:10px!important;
+    padding:12px 16px 14px!important;
+    min-height:0!important;
+  }
+  body.page-calendar .calendar-header>div>div:first-child{
+    display:flex!important;
+    align-items:center!important;
+    gap:8px!important;
+    min-width:0;
+    margin:0!important;
+  }
+  body.page-calendar .calendar-header>div>div:first-child>a{
+    display:inline-flex!important;
+    align-items:center!important;
+    gap:8px!important;
+    min-width:0;
+    padding:0!important;
+  }
+  body.page-calendar .calendar-header img{
+    height:42px!important;
+    width:auto!important;
+    max-width:78px!important;
+    max-height:42px!important;
+    object-fit:contain!important;
+    border-radius:8px!important;
+  }
+  body.page-calendar .calendar-brand-title{
+    display:inline-block!important;
+    max-width:100px;
+    margin:0!important;
+    padding:0 0 0 8px!important;
+    border-left:1px solid rgba(255,255,255,.25)!important;
+    color:#DCEAF0!important;
+    font-size:10px!important;
+    font-weight:500!important;
+    line-height:1.2!important;
+    white-space:normal!important;
+  }
+  body.page-calendar .calendar-header>div>div:last-child{
+    display:inline-flex!important;
+    grid-area:date;
+    align-items:center!important;
+    justify-content:center!important;
+    gap:6px!important;
+    margin:0!important;
+    padding:7px 10px!important;
+    border:1px solid rgba(255,255,255,.2)!important;
+    border-radius:999px!important;
+    background:rgba(255,255,255,.1)!important;
+    color:#fff!important;
+    font-size:11px!important;
+    white-space:nowrap;
+  }
+  body.page-calendar .calendar-header #header-fecha-corta{color:#fff!important;font-size:10px!important}
+}
+@media(max-width:380px){
+  body.page-calendar .calendar-header>div{padding-inline:12px!important}
+  body.page-calendar .calendar-header img{height:42px!important;max-width:70px!important}
+  body.page-calendar .calendar-brand-title{font-size:9px!important;max-width:88px}
+  body.page-calendar .calendar-header>div>div:last-child{padding:6px 7px!important}
+}
+
+/* Tarjetas del calendario con imagen superior, igual que las próximas fechas de portada */
+body.page-calendar #fechas-mes-lista,
+body.page-calendar #otras-fechas-lista{
+  align-items:stretch;
+}
+body.page-calendar #fechas-mes-lista>a,
+body.page-calendar #otras-fechas-lista>a{
+  display:flex!important;
+  flex-direction:column!important;
+  align-items:stretch!important;
+  gap:0!important;
+  min-width:0;
+  height:100%;
+  padding:0!important;
+  overflow:hidden;
+  border:1px solid rgba(198,198,199,.6)!important;
+  border-radius:18px!important;
+  background:#fff!important;
+  text-align:left;
+}
+body.page-calendar .event-date-thumb{
+  display:block;
+  width:100%!important;
+  height:192px!important;
+  flex:0 0 192px!important;
+  object-fit:cover!important;
+  border-radius:0!important;
+}
+body.page-calendar #fechas-mes-lista>a>div,
+body.page-calendar #otras-fechas-lista>a>div{
+  width:100%;
+  padding:18px;
+}
+body.page-calendar #fechas-mes-lista>a h4,
+body.page-calendar #otras-fechas-lista>a h4{
+  margin-top:8px;
+  font-size:18px;
+  line-height:1.35;
+}
+body.page-calendar #fechas-mes-lista>a p,
+body.page-calendar #otras-fechas-lista>a p{
+  line-height:1.6;
+}
+@media(max-width:767px){
+  body.page-calendar #fechas-mes-lista,
+  body.page-calendar #otras-fechas-lista{grid-template-columns:minmax(0,1fr)!important}
+  body.page-calendar .event-date-thumb{height:200px!important;flex-basis:200px!important}
+}

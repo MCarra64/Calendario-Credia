@@ -19,7 +19,7 @@
   const sizeOptions = [{ value: 'full', label: 'Completa' }, { value: '7', label: '7/12' }, { value: '6', label: 'Mitad' }, { value: '5', label: '5/12' }];
 
   function showMessage(text, error = false) { message.textContent = text; message.className = 'notice mb-6 ' + (error ? 'notice-error' : 'notice-success'); message.hidden = false; message.scrollIntoView({ behavior: 'smooth', block: 'nearest' }); }
-  async function guard() { if (!api.getToken()) { window.location.href = '../credia_login/code.html'; return false; } try { await api.me(); return true; } catch { api.clearToken(); window.location.href = '../credia_login/code.html'; return false; } }
+  async function guard() { if (!api.getToken()) { window.location.href = 'login.html'; return false; } try { await api.me(); return true; } catch { api.clearToken(); window.location.href = 'login.html'; return false; } }
   async function upload(file, onSuccess, statusNode) { if (!file) return; statusNode.textContent = 'Subiendo imagen...'; try { const result = await api.uploadMedia(file); onSuccess(result.data); statusNode.textContent = 'Imagen cargada correctamente.'; renderPreview(); } catch (error) { statusNode.textContent = error.message; throw error; } }
   function getDateMode() { return document.querySelector('input[name="date-mode"]:checked')?.value || 'UNICA'; }
   function toggleDateMode() { const annual = getDateMode() === 'ANUAL'; $('single-date-fields').hidden = annual; $('annual-date-fields').hidden = !annual; }

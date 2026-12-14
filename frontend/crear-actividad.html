@@ -118,15 +118,35 @@
       <aside id="editor-preview-panel" class="editor-preview-panel">
         <section class="editor-preview-card">
           <div class="editor-section-heading"><div><span class="editor-step">VISTA EN VIVO</span><h2>Así se verá la fecha</h2></div><span class="editor-live-dot">En vivo</span></div>
-          <div id="preview-event" class="editor-public-preview">
-            <div id="preview-cover" class="editor-public-cover">
-              <div class="editor-public-brand">CREDIA</div><span id="preview-date" class="editor-public-day">--</span>
-              <div class="editor-public-copy"><span id="preview-label" class="editor-public-label">Actividad CREDIA</span><h3 id="preview-title" class="editor-public-title">Título del evento</h3></div>
-            </div>
-            <div class="editor-public-description"><p id="preview-description">La descripción del evento aparecerá aquí.</p></div>
+          <div id="preview-event" class="detail-preview-shell">
+            <header id="preview-event-cover" class="detail-preview-cover cover-style-fullbleed">
+              <div class="editorial-photo-stage">
+                <img id="preview-event-image" alt="" hidden>
+                <div class="detail-hero"></div>
+                <div class="editorial-photo-brand">✣ <span>CREDIA</span></div>
+                <div class="editorial-photo-day" id="preview-event-day">--</div>
+                <div class="editorial-photo-month"><span id="preview-event-year"></span><strong id="preview-event-month">POR CONFIRMAR</strong></div>
+              </div>
+              <div class="event-cover-copy">
+                <div class="event-date-strip">
+                  <span class="event-date-icon" aria-hidden="true">▢</span>
+                  <span id="preview-event-date" class="event-cover-date">Fecha por confirmar</span>
+                  <span id="preview-event-weekday" class="event-date-weekday"></span>
+                </div>
+                <div class="event-cover-copy-inner">
+                  <p id="preview-event-category" class="event-cover-category">Actividad</p>
+                  <h1 id="preview-event-title" class="text-4xl font-extrabold leading-tight">Título del evento</h1>
+                  <p id="preview-event-description" class="event-cover-description" hidden></p>
+                  <p id="preview-event-location" class="event-cover-location" hidden></p>
+                </div>
+              </div>
+            </header>
+            <main class="detail-preview-main">
+              <section id="preview-cards" class="grid grid-cols-1 gap-5" aria-label="Información adicional"></section>
+              <div id="preview-no-cards" class="rounded-2xl bg-gris-claro p-6 text-sm text-light-on-surface-variant" hidden>Esta actividad todavía no tiene tarjetas adicionales.</div>
+            </main>
           </div>
-          <div id="preview-cards" class="mt-4 flex flex-col gap-3"></div>
-          <button id="preview-refresh" type="button" class="btn-secondary mt-4 w-full">Actualizar vista previa</button>
+
         </section>
       </aside>
     </div>

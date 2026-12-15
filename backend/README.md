@@ -52,19 +52,19 @@ Acceso administrativo: selecciona **Administración** en el calendario o abre \`
 
 ## Pasar de localhost a un hosting
 
-No cambies la lógica del backend. Configura las variables de entorno del servidor con los datos facilitados por el hosting:
+Configura las variables de entorno del servidor con los datos facilitados por el hosting:
 
-\`\`\`env
+```env
 NODE_ENV=production
 HOST=0.0.0.0
-PORT=3000
-API_PUBLIC_URL=https://api.tu-dominio.com
-CORS_ORIGINS=https://tu-dominio.com,https://www.tu-dominio.com
-DB_HOST=HOST_MYSQL_DEL_PROVEEDOR
+PORT=10000
+API_PUBLIC_URL=https://TU-API.onrender.com
+CORS_ORIGINS=https://TU-FRONTEND.onrender.com
+DB_HOST=gateway01.us-east-1.prod.aws.tidbcloud.com
 DB_PORT=4000
-DB_NAME=BASE_DE_DATOS_DEL_PROVEEDOR
-DB_USER=USUARIO_MYSQL_DEL_PROVEEDOR
-DB_PASSWORD=CONTRASENA_MYSQL_DEL_PROVEEDOR
+DB_NAME=credia_calendario
+DB_USER=2YtuMmdWbyeErV3.root
+DB_PASSWORD=TU_PASSWORD_DE_TIDB
 DB_SSL=true
 DB_SSL_REJECT_UNAUTHORIZED=true
 JWT_SECRET=SECRETO_ALEATORIO_LARGO_Y_UNICO
@@ -73,10 +73,11 @@ CLOUDINARY_API_KEY=TU_API_KEY
 CLOUDINARY_API_SECRET=TU_API_SECRET
 MAX_UPLOAD_MB=15
 TRUST_PROXY=1
-TRUST_PROXY=1
-\`\`\`
+```
 
-En \`frontend/config.js\`, cambia \`API_BASE_URL\` por la URL pública del backend. Utiliza los valores exactos del proveedor; nunca uses \`root\` en producción. Si el proveedor entrega un certificado CA, configura \`DB_SSL_CA\`. No subas \`.env\`, contraseñas ni secretos a GitHub.
+En producción, configura las tres variables `CLOUDINARY_*` con los valores de tu panel de Cloudinary. Las imágenes se suben a Cloudinary y TiDB conserva sus URL y metadatos; el disco local solo se utiliza durante el desarrollo cuando Cloudinary no está configurado. No subas secretos a GitHub.
+
+En `frontend/config.js`, cambia `API_BASE_URL` por la URL pública del backend. Render asigna el puerto automáticamente, por lo que no es necesario definir `PORT` manualmente en sus variables de entorno. Utiliza los valores exactos del proveedor; nunca uses `root` en producción. Si TiDB entrega un certificado CA, configura `DB_SSL_CA`. No subas `.env`, contraseñas ni secretos a GitHub.
 
 ## Endpoints
 

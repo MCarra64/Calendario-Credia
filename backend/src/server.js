@@ -5,6 +5,7 @@ import rateLimit from 'express-rate-limit';
 import bcrypt from 'bcryptjs';
 import jwt from 'jsonwebtoken';
 import multer from 'multer';
+import { v2 as cloudinary } from 'cloudinary';
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import crypto from 'node:crypto';
@@ -12,6 +13,16 @@ import { env } from './config/env.js';
 import { pool, checkDatabaseConnection } from './config/database.js';
 import { authenticate, requireRoles } from './middleware/auth.js';
 import { saveEvent, getEventById, listAdminEvents, listPublicCalendar, getCatalogs, updatePublication, mediaUrl } from './services/events.js';
+
+const cloudinaryEnabled = env.cloudinary.enabled;
+if (cloudinaryEnabled) {
+  cloudinary.config({
+    cloud_name: env.cloudinary.cloudName,
+    api_key: env.cloudinary.apiKey,
+    api_secret: env.cloudinary.apiSecret,
+    secure: true
+  });
+}
 
 const app = express();
 app.disable('x-powered-by');
@@ -103,7 +114,7 @@ app.delete('/api/admin/events/:id', asyncRoute(async (req, res) => {
 }));
 
 const extensions = new Map([['image/jpeg', '.jpg'], ['image/png', '.png'], ['image/webp', '.webp'], ['image/avif', '.avif']]);
-const storage = multer.diskStorage({
+const storage = cloudinaryEnabled ? multer.memoryStorage() : multer.diskStorage({
   destination: (_req, _file, callback) => callback(null, env.uploadDir),
   filename: (_req, file, callback) => callback(null, crypto.randomUUID() + (extensions.get(file.mimetype) || '.img'))
 });
@@ -116,12 +127,50 @@ const upload = multer({
 });
 app.post('/api/admin/media', upload.single('archivo'), asyncRoute(async (req, res) => {
   if (!req.file) return res.status(400).json({ error: 'Selecciona una imagen.' });
+  let uploadedAsset = null;
+  let localPath = null;
   try {
     const name = path.basename(req.file.originalname).slice(0, 255);
-    const [result] = await pool.execute('INSERT INTO medios (nombre_original,ruta_archivo,tipo_mime,tamanio_bytes,subido_por) VALUES (?,?,?,?,?)', [name, 'uploads/' + req.file.filename, req.file.mimetype, req.file.size, req.user.usuario_id]);
-    res.status(201).json({ data: { media_id: result.insertId, nombre_original: name, url: mediaUrl('uploads/' + req.file.filename), tipo_mime: req.file.mimetype, tamanio_bytes: req.file.size } });
+    let route;
+    let width = null;
+    let height = null;
+
+    if (cloudinaryEnabled) {
+      uploadedAsset = await new Promise((resolve, reject) => {
+        const stream = cloudinary.uploader.upload_stream(
+          { folder: 'credia-calendario', resource_type: 'image' },
+          (error, result) => error ? reject(error) : resolve(result)
+        );
+        stream.end(req.file.buffer);
+      });
+      route = uploadedAsset.secure_url;
+      width = uploadedAsset.width || null;
+      height = uploadedAsset.height || null;
+    } else {
+      route = 'uploads/' + req.file.filename;
+      localPath = req.file.path;
+    }
+
+    const [result] = await pool.execute(
+      'INSERT INTO medios (nombre_original,ruta_archivo,tipo_mime,tamanio_bytes,ancho_px,alto_px,subido_por) VALUES (?,?,?,?,?,?,?)',
+      [name, route, req.file.mimetype, req.file.size, width, height, req.user.usuario_id]
+    );
+    res.status(201).json({
+      data: {
+        media_id: result.insertId,
+        nombre_original: name,
+        url: mediaUrl(route),
+        tipo_mime: req.file.mimetype,
+        tamanio_bytes: req.file.size,
+        ancho_px: width,
+        alto_px: height
+      }
+    });
   } catch (error) {
-    await fs.unlink(req.file.path).catch(() => { });
+    if (uploadedAsset?.public_id) {
+      await cloudinary.uploader.destroy(uploadedAsset.public_id).catch(() => { });
+    }
+    if (localPath) await fs.unlink(localPath).catch(() => { });
     throw error;
   }
 }));
@@ -138,6 +187,7 @@ app.use((error, _req, res, _next) => {
 
 let server;
 async function start() {
+  if (env.isProduction && !cloudinaryEnabled) throw new Error('Configura CLOUDINARY_CLOUD_NAME, CLOUDINARY_API_KEY y CLOUDINARY_API_SECRET en el hosting.');
   await checkDatabaseConnection();
   server = app.listen(env.port, env.host, () => {
     console.log('[CREDIA API] Escuchando en ' + env.host + ':' + env.port);

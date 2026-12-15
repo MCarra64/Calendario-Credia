@@ -4,7 +4,8 @@ API REST para administrar únicamente fechas, celebraciones, actividades y tarje
 
 ## Requisitos
 - Node.js 22 o superior.
-- MySQL 8.0.16 o superior.
+- MySQL 8.0.16 o superior o TiDB Cloud.
+- Cuenta de Cloudinary para almacenar imágenes en producción.
 - La base \`credia_calendario\` creada con \`database/credia_calendario_3fn.sql\`.
 
 ## Preparación local (Windows / PowerShell)
@@ -60,14 +61,18 @@ PORT=3000
 API_PUBLIC_URL=https://api.tu-dominio.com
 CORS_ORIGINS=https://tu-dominio.com,https://www.tu-dominio.com
 DB_HOST=HOST_MYSQL_DEL_PROVEEDOR
-DB_PORT=3306
+DB_PORT=4000
 DB_NAME=BASE_DE_DATOS_DEL_PROVEEDOR
 DB_USER=USUARIO_MYSQL_DEL_PROVEEDOR
 DB_PASSWORD=CONTRASENA_MYSQL_DEL_PROVEEDOR
 DB_SSL=true
 DB_SSL_REJECT_UNAUTHORIZED=true
 JWT_SECRET=SECRETO_ALEATORIO_LARGO_Y_UNICO
-UPLOAD_DIR=uploads
+CLOUDINARY_CLOUD_NAME=TU_CLOUD_NAME
+CLOUDINARY_API_KEY=TU_API_KEY
+CLOUDINARY_API_SECRET=TU_API_SECRET
+MAX_UPLOAD_MB=15
+TRUST_PROXY=1
 TRUST_PROXY=1
 \`\`\`
 

@@ -10,7 +10,9 @@ const fail = (message, status = 400) => Object.assign(new Error(message), { stat
 
 export function mediaUrl(route) {
   if (!route) return null;
-  return env.apiPublicUrl + '/uploads/' + encodeURIComponent(String(route).split('/').pop());
+  const value = String(route);
+  if (/^https?:\/\//i.test(value)) return value;
+  return env.apiPublicUrl + '/uploads/' + encodeURIComponent(value.split('/').pop());
 }
 
 async function catalogId(connection, table, code, column, message) {

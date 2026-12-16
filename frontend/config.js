@@ -1,8 +1,8 @@
 /*
  * Configuración del frontend CREDIA.
- * Desarrollo: API local en http://localhost:3000.
- * Hosting: cambia únicamente API_BASE_URL por la URL pública de tu API.
+ * Desarrollo: cambia esta dirección a http://localhost:3000 si trabajas localmente.
+ * Producción: API pública alojada en Render.
  */
 window.CREDIA_CONFIG = Object.freeze({
-  API_BASE_URL: 'http://localhost:3000'
+  API_BASE_URL: 'https://credia-calendario-api.onrender.com'
 });

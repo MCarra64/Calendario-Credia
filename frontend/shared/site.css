@@ -2799,3 +2799,156 @@ body.page-detail .credia-footer{margin:0!important}
   body.page-detail #event-cards>.event-info-card,
   body.page-detail #back-to-previous-bottom{transition:none}
 }
+
+
+/* Tema claro/oscuro completo para detalles de actividad, incluido móvil.
+   La portada editorial conserva su tratamiento fotográfico oscuro en ambos temas. */
+:root:not(.theme-dark) body.page-detail{
+  color-scheme:light;
+  background:#f4f6f4!important;
+  color:#17232b!important;
+}
+:root:not(.theme-dark) body.page-detail .detail-page-shell{
+  background:#f4f6f4!important;
+  color:#17232b!important;
+}
+:root:not(.theme-dark) body.page-detail .credia-shared-header{
+  background:rgba(248,250,248,.94)!important;
+  color:#17232b!important;
+  border-bottom:1px solid rgba(21,28,37,.10)!important;
+  box-shadow:0 7px 24px rgba(21,28,37,.07)!important;
+}
+:root:not(.theme-dark) body.page-detail .credia-shared-header .credia-header-title{
+  color:#17232b!important;
+}
+:root:not(.theme-dark) body.page-detail .credia-shared-header .credia-theme-toggle.credia-theme-toggle-icon{
+  color:#176ba9!important;
+  border-color:#2b88d9!important;
+  background:rgba(43,136,217,.07)!important;
+}
+:root:not(.theme-dark) body.page-detail .credia-shared-header .credia-theme-toggle.credia-theme-toggle-icon svg{
+  stroke:#176ba9!important;
+}
+:root:not(.theme-dark) body.page-detail .detail-main{
+  background:#f4f6f4!important;
+  color:#17232b!important;
+}
+:root:not(.theme-dark) body.page-detail .detail-section-heading h2{color:#17232b!important}
+:root:not(.theme-dark) body.page-detail .detail-section-heading p{color:#59676e!important}
+:root:not(.theme-dark) body.page-detail .detail-section-kicker{color:#0061a4!important}
+:root:not(.theme-dark) body.page-detail .detail-section-heading{border-color:rgba(21,28,37,.13)!important}
+:root:not(.theme-dark) body.page-detail #event-loading{
+  background:#e8f5fa!important;
+  color:#17465d!important;
+  border:1px solid rgba(43,136,217,.15);
+}
+:root:not(.theme-dark) body.page-detail #event-error{
+  background:#fff0ef!important;
+  color:#963b36!important;
+}
+:root:not(.theme-dark) body.page-detail #no-event-cards{
+  background:#eaf5f8!important;
+  border:1px dashed rgba(0,97,164,.25)!important;
+  color:#53636b!important;
+}
+:root:not(.theme-dark) body.page-detail #event-cards>.event-info-card.card-color-gris{
+  background:#fff!important;
+  color:#17232b!important;
+  border-color:rgba(21,28,37,.09)!important;
+  box-shadow:0 10px 30px rgba(21,28,37,.06)!important;
+}
+:root:not(.theme-dark) body.page-detail #event-cards>.event-info-card.card-color-celeste-soft,
+:root:not(.theme-dark) body.page-detail #event-cards>.event-info-card.card-color-verde-soft{
+  border-color:rgba(21,28,37,.06)!important;
+}
+:root:not(.theme-dark) body.page-detail #event-cards .event-info-card h3{color:inherit}
+:root:not(.theme-dark) body.page-detail #event-cards .event-info-card p{color:inherit}
+:root:not(.theme-dark) body.page-detail #back-to-previous-bottom{
+  background:#0061a4!important;
+  color:#fff!important;
+}
+:root:not(.theme-dark) body.page-detail #back-to-previous-bottom:hover{background:#151c25!important}
+
+:root.theme-dark body.page-detail{
+  color-scheme:dark;
+  background:#101820!important;
+  color:#edf3f4!important;
+}
+:root.theme-dark body.page-detail .detail-page-shell{
+  background:#101820!important;
+  color:#edf3f4!important;
+}
+:root.theme-dark body.page-detail .credia-shared-header{
+  background:rgba(12,20,27,.94)!important;
+  color:#f5f8f7!important;
+  border-bottom:1px solid rgba(255,255,255,.12)!important;
+  box-shadow:0 9px 28px rgba(0,0,0,.25)!important;
+}
+:root.theme-dark body.page-detail .credia-shared-header .credia-header-title{color:#f5f8f7!important}
+:root.theme-dark body.page-detail .credia-shared-header .credia-theme-toggle.credia-theme-toggle-icon{
+  color:#80d2f2!important;
+  border-color:#80d2f2!important;
+  background:rgba(128,210,242,.07)!important;
+}
+:root.theme-dark body.page-detail .credia-shared-header .credia-theme-toggle.credia-theme-toggle-icon svg{stroke:#80d2f2!important}
+:root.theme-dark body.page-detail .detail-main{
+  background:#101820!important;
+  color:#edf3f4!important;
+}
+:root.theme-dark body.page-detail .detail-section-heading{border-color:rgba(255,255,255,.13)!important}
+:root.theme-dark body.page-detail .detail-section-heading h2{color:#f2f7f7!important}
+:root.theme-dark body.page-detail .detail-section-heading p{color:#b3c0c5!important}
+:root.theme-dark body.page-detail .detail-section-kicker{color:#80d2f2!important}
+:root.theme-dark body.page-detail #event-loading{
+  background:#1d3440!important;
+  color:#d9f2fa!important;
+  border:1px solid rgba(128,210,242,.18);
+}
+:root.theme-dark body.page-detail #event-error{
+  background:#3a2428!important;
+  color:#ffd8d8!important;
+}
+:root.theme-dark body.page-detail #no-event-cards{
+  background:#1b2b34!important;
+  border:1px dashed rgba(128,210,242,.25)!important;
+  color:#c1d0d4!important;
+}
+:root.theme-dark body.page-detail #event-cards>.event-info-card.card-color-gris{
+  background:#202d37!important;
+  color:#edf3f4!important;
+  border-color:rgba(255,255,255,.10)!important;
+  box-shadow:0 12px 32px rgba(0,0,0,.2)!important;
+}
+:root.theme-dark body.page-detail #event-cards>.event-info-card.card-color-celeste-soft{
+  background:#263f4b!important;
+  color:#edf7fa!important;
+  border-color:rgba(128,210,242,.13)!important;
+}
+:root.theme-dark body.page-detail #event-cards>.event-info-card.card-color-verde-soft{
+  background:#303b25!important;
+  color:#f0f6df!important;
+  border-color:rgba(162,191,57,.18)!important;
+}
+:root.theme-dark body.page-detail #event-cards .event-info-card h3,
+:root.theme-dark body.page-detail #event-cards .event-info-card p{color:inherit}
+:root.theme-dark body.page-detail #event-cards .event-info-card li>span:first-child{
+  background:rgba(255,255,255,.15)!important;
+  color:#f5f8f7!important;
+}
+:root.theme-dark body.page-detail #back-to-previous-bottom{
+  background:#176ba9!important;
+  color:#fff!important;
+  box-shadow:0 8px 22px rgba(0,0,0,.25)!important;
+}
+:root.theme-dark body.page-detail #back-to-previous-bottom:hover{background:#2b88d9!important}
+:root.theme-dark body.page-detail .credia-footer{
+  background:#0b1218!important;
+  color:#f5f8f7!important;
+}
+@media(max-width:767px){
+  :root:not(.theme-dark) body.page-detail .detail-main{background:#f4f6f4!important}
+  :root.theme-dark body.page-detail .detail-main{background:#101820!important}
+  :root:not(.theme-dark) body.page-detail .detail-section-heading h2{color:#17232b!important}
+  :root.theme-dark body.page-detail .detail-section-heading h2{color:#f2f7f7!important}
+  body.page-detail #event-cards>.event-info-card{transition:background-color .25s ease,color .25s ease,border-color .25s ease,box-shadow .25s ease}
+}

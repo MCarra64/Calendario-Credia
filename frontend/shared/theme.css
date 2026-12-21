@@ -221,3 +221,15 @@ html{scroll-behavior:smooth}
   background:transparent!important;
   opacity:.72;
 }
+
+
+/* Identidad consistente y contraste permanente para los controles de tema */
+.credia-header-title{display:inline-flex;align-items:center;background:transparent!important;border:0!important;padding:0!important;border-radius:0!important;font-weight:600;letter-spacing:.01em;white-space:nowrap}
+:root:not(.theme-dark) .credia-shared-header .credia-header-title{color:#26343b!important}
+:root.theme-dark .credia-shared-header .credia-header-title{color:#f5f8f7!important}
+.credia-theme-toggle.credia-theme-toggle-icon{width:42px;height:42px;min-width:42px;min-height:42px;padding:0!important;display:inline-flex;align-items:center;justify-content:center;border:1px solid #0061a4!important;border-radius:50%;background:#0061a4!important;color:#fff!important;box-shadow:0 3px 10px rgba(0,97,164,.22);opacity:1!important;transition:transform .2s ease,box-shadow .2s ease}
+.credia-theme-toggle.credia-theme-toggle-icon:hover{background:#004f87!important;border-color:#004f87!important;color:#fff!important;opacity:1!important;transform:translateY(-1px);box-shadow:0 5px 14px rgba(0,97,164,.3)}
+.credia-theme-toggle.credia-theme-toggle-icon svg{stroke:#fff!important;color:#fff!important}
+.credia-footer .credia-theme-toggle.credia-theme-toggle-icon{background:#0061a4!important;border-color:#80d2f2!important;color:#fff!important}
+@media(max-width:767px){.credia-header-title{font-size:.84rem}.credia-theme-toggle.credia-theme-toggle-icon{width:40px;height:40px;min-width:40px;min-height:40px}}
+@media(max-width:390px){.credia-header-title{font-size:.76rem}}

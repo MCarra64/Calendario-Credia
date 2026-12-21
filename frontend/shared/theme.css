@@ -433,3 +433,40 @@ html{scroll-behavior:smooth}
 .credia-footer .credia-theme-toggle.credia-theme-toggle-icon .credia-theme-icon-stack{
   color:inherit!important;
 }
+
+/* Controles de tema unificados: icono limpio, animado y sin fondo */
+.credia-theme-toggle.credia-theme-toggle-icon{
+  width:48px!important;height:48px!important;min-width:48px!important;min-height:48px!important;
+  padding:0!important;border:0!important;border-radius:50%!important;
+  background:transparent!important;box-shadow:none!important;
+  display:inline-flex!important;align-items:center!important;justify-content:center!important;
+  color:inherit!important;opacity:1!important;
+  transition:color .25s ease,transform .25s ease!important;
+}
+.credia-theme-toggle.credia-theme-toggle-icon:hover{
+  background:transparent!important;box-shadow:none!important;
+  transform:scale(1.06)!important;opacity:1!important;
+}
+.credia-theme-toggle.credia-theme-toggle-icon svg{
+  position:relative;width:28px!important;height:28px!important;
+  fill:none!important;stroke:currentColor!important;stroke-width:1.8!important;
+  stroke-linecap:round;stroke-linejoin:round;
+  opacity:1;transform:scale(1) rotate(0);
+  transition:opacity .2s ease,transform .28s cubic-bezier(.2,.75,.25,1),color .25s ease;
+}
+.credia-shared-header .credia-theme-toggle.credia-theme-toggle-icon{color:#176ba9!important}
+:root.theme-dark .credia-shared-header .credia-theme-toggle.credia-theme-toggle-icon{color:#80d2f2!important}
+.credia-footer .credia-theme-toggle.credia-theme-toggle-icon{color:#80d2f2!important}
+.credia-footer .credia-theme-toggle.credia-theme-toggle-icon:hover{color:#a2bf39!important}
+.credia-footer .credia-theme-toggle.credia-theme-toggle-icon svg{stroke:currentColor!important;width:28px!important;height:28px!important}
+.credia-theme-icon-stack{width:28px!important;height:28px!important;flex-basis:28px!important}
+.credia-theme-icon-stack svg{
+  width:28px!important;height:28px!important;
+  stroke:currentColor!important;stroke-width:1.8!important;
+  transform:scale(.72) rotate(-35deg);opacity:0;
+}
+.credia-theme-icon-stack svg.is-active{transform:scale(1) rotate(0);opacity:1}
+@media(max-width:767px){
+  .credia-theme-toggle.credia-theme-toggle-icon{width:42px!important;height:42px!important;min-width:42px!important;min-height:42px!important}
+  .credia-theme-toggle.credia-theme-toggle-icon svg,.credia-theme-icon-stack,.credia-theme-icon-stack svg{width:26px!important;height:26px!important}
+}

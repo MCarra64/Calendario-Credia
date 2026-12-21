@@ -10,7 +10,7 @@
   const monthKey = date => date.getFullYear() + '-' + pad(date.getMonth()+1);
   const eventUrl = event => 'detalle-actividad.html?' + new URLSearchParams({slug:event.slug,date:event.fecha_calendario,from:event.fecha_calendario.slice(0,7)});
   const make = (tag, cls, text) => { const el=document.createElement(tag); if(cls)el.className=cls; if(text!==undefined)el.textContent=text; return el; };
-  let yearEvents = [], activeIndex = 0, pointerStart = null;
+  let yearEvents = [], activeIndex = 0, pointerStart = null, userNavigatedTimeline = false;
 
   function setFeaturedEvent(event) {
     const date=parseDate(event.fecha_calendario);
@@ -122,7 +122,11 @@
         else item.removeAttribute('aria-current');
       });
       const activeItem=timeline.querySelector('.activities-timeline-item.is-active');
-      if(activeItem)activeItem.scrollIntoView({block:'nearest',inline:'nearest',behavior:'smooth'});
+      // Solo desplazar la línea de tiempo horizontalmente cuando el usuario navega;
+      // la selección inicial no debe mover la página completa.
+      if(activeItem && window.matchMedia('(max-width:700px)').matches && userNavigatedTimeline){
+        activeItem.scrollIntoView({block:'nearest',inline:'center',behavior:'smooth'});
+      }
     }
     const prev=$('activities-prev'),next=$('activities-next');
     const prevMobile=$('activities-prev-mobile'),nextMobile=$('activities-next-mobile');
@@ -135,6 +139,7 @@
 
   function goTo(index){
     const total=yearEvents.length;if(!total)return;
+    userNavigatedTimeline = true;
     activeIndex=(index+total)%total;
     positionCards();
   }

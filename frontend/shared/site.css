@@ -2347,3 +2347,23 @@ body.page-editor .detail-preview-main .event-info-card{width:100%;max-width:none
     background:#151C25!important;
   }
 }
+
+
+/* Reservar el espacio de la línea de tiempo antes de recibir las fechas de la API.
+   Evita que el documento comience con poca altura y luego crezca de golpe. */
+@media(max-width:767px){
+  #actividades .activities-timeline{
+    min-height:76px;
+    box-sizing:border-box;
+  }
+  #actividades .activities-carousel{
+    min-height:340px;
+  }
+  #actividades{
+    min-height:620px;
+    contain:layout style;
+  }
+}
+@media(max-width:390px){
+  #actividades .activities-carousel{min-height:326px}
+}

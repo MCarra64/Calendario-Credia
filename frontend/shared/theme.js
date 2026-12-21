@@ -36,6 +36,6 @@
       apply(next);
     });
   }
-  function init(){buildFooter();apply(saved)}
+  function init(){if(!document.body.hasAttribute('data-no-footer'))buildFooter();apply(saved)}
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init,{once:true});else init();
 })();

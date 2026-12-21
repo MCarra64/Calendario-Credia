@@ -2952,3 +2952,47 @@ body.page-detail .credia-footer{margin:0!important}
   :root.theme-dark body.page-detail .detail-section-heading h2{color:#f2f7f7!important}
   body.page-detail #event-cards>.event-info-card{transition:background-color .25s ease,color .25s ease,border-color .25s ease,box-shadow .25s ease}
 }
+
+
+/* Portada principal: alternancia clara/oscura coherente también en móvil.
+   La fecha destacada mantiene su tratamiento editorial fotográfico en ambos temas. */
+:root:not(.theme-dark) body.bg-light-surface.flex{color-scheme:light;background:#f4f6f4!important;color:#17232b!important}
+:root:not(.theme-dark) body.bg-light-surface.flex>main{background:#f4f6f4!important;color:#17232b!important}
+:root:not(.theme-dark) body.bg-light-surface.flex>main>#actividades.credia-activities-section{background:#f4f6f4!important;color:#17232b!important}
+:root:not(.theme-dark) body.bg-light-surface.flex .activities-heading h2{color:#17232b!important}
+:root:not(.theme-dark) body.bg-light-surface.flex .activities-heading p,:root:not(.theme-dark) body.bg-light-surface.flex .activities-hint{color:#59676e!important}
+:root:not(.theme-dark) body.bg-light-surface.flex .activities-eyebrow{color:#176b8b!important}
+:root:not(.theme-dark) body.bg-light-surface.flex .activities-controls button{background:#fff!important;color:#0061a4!important;border-color:rgba(0,97,164,.22)!important;box-shadow:0 5px 16px rgba(21,28,37,.06)}
+:root:not(.theme-dark) body.bg-light-surface.flex .activities-controls span{color:#59676e!important}
+:root:not(.theme-dark) body.bg-light-surface.flex .activities-timeline:before{background:rgba(0,97,164,.2)!important}
+:root:not(.theme-dark) body.bg-light-surface.flex .activities-timeline-item{color:#65747b!important}
+:root:not(.theme-dark) body.bg-light-surface.flex .activities-timeline-dot{background:#fff!important;border-color:#80d2f2!important;box-shadow:0 0 0 4px #f4f6f4!important}
+:root:not(.theme-dark) body.bg-light-surface.flex .activities-timeline-item.is-active{color:#315000!important;background:rgba(162,191,57,.16)!important}
+:root:not(.theme-dark) body.bg-light-surface.flex .activities-timeline-item.is-active .activities-timeline-dot{background:#a2bf39!important;border-color:#a2bf39!important}
+:root:not(.theme-dark) body.bg-light-surface.flex .activities-loading,:root:not(.theme-dark) body.bg-light-surface.flex .activities-empty{color:#59676e!important}
+:root:not(.theme-dark) body.bg-light-surface.flex>footer.credia-footer{background:#151c25!important;color:#fff!important}
+
+:root.theme-dark body.bg-light-surface.flex{color-scheme:dark;background:#101820!important;color:#edf3f4!important}
+:root.theme-dark body.bg-light-surface.flex>main{background:#101820!important;color:#edf3f4!important}
+:root.theme-dark body.bg-light-surface.flex>main>#actividades.credia-activities-section{background:#101820!important;color:#edf3f4!important}
+:root.theme-dark body.bg-light-surface.flex .activities-heading h2{color:#f2f7f7!important}
+:root.theme-dark body.bg-light-surface.flex .activities-heading p,:root.theme-dark body.bg-light-surface.flex .activities-hint{color:#b3c0c5!important}
+:root.theme-dark body.bg-light-surface.flex .activities-eyebrow{color:#80d2f2!important}
+:root.theme-dark body.bg-light-surface.flex .activities-controls button{background:#202d37!important;color:#80d2f2!important;border-color:rgba(128,210,242,.28)!important;box-shadow:0 5px 18px rgba(0,0,0,.18)}
+:root.theme-dark body.bg-light-surface.flex .activities-controls span{color:#b3c0c5!important}
+:root.theme-dark body.bg-light-surface.flex .activities-timeline:before{background:rgba(128,210,242,.25)!important}
+:root.theme-dark body.bg-light-surface.flex .activities-timeline-item{color:#b3c0c5!important}
+:root.theme-dark body.bg-light-surface.flex .activities-timeline-dot{background:#202d37!important;border-color:#80d2f2!important;box-shadow:0 0 0 4px #101820!important}
+:root.theme-dark body.bg-light-surface.flex .activities-timeline-item.is-active{color:#d7f3a1!important;background:rgba(162,191,57,.16)!important}
+:root.theme-dark body.bg-light-surface.flex .activities-timeline-item.is-active .activities-timeline-dot{background:#a2bf39!important;border-color:#a2bf39!important}
+:root.theme-dark body.bg-light-surface.flex .activities-loading,:root.theme-dark body.bg-light-surface.flex .activities-empty{color:#b3c0c5!important}
+:root.theme-dark body.bg-light-surface.flex>footer.credia-footer{background:#0b1218!important;color:#f5f8f7!important}
+
+body.bg-light-surface.flex>main,body.bg-light-surface.flex>main>#actividades,body.bg-light-surface.flex .activities-heading h2,body.bg-light-surface.flex .activities-heading p,body.bg-light-surface.flex .activities-controls button,body.bg-light-surface.flex .activities-timeline-item,body.bg-light-surface.flex .activities-timeline-dot{transition:background-color .28s ease,color .28s ease,border-color .28s ease,box-shadow .28s ease}
+@media(max-width:767px){
+ :root:not(.theme-dark) body.bg-light-surface.flex>main>#actividades.credia-activities-section{background:#f4f6f4!important}
+ :root.theme-dark body.bg-light-surface.flex>main>#actividades.credia-activities-section{background:#101820!important}
+ :root:not(.theme-dark) body.bg-light-surface.flex .activities-timeline-dot{box-shadow:0 0 0 4px #f4f6f4!important}
+ :root.theme-dark body.bg-light-surface.flex .activities-timeline-dot{box-shadow:0 0 0 4px #101820!important}
+}
+@media(prefers-reduced-motion:reduce){body.bg-light-surface.flex>main,body.bg-light-surface.flex>main>#actividades,body.bg-light-surface.flex .activities-heading h2,body.bg-light-surface.flex .activities-heading p,body.bg-light-surface.flex .activities-controls button,body.bg-light-surface.flex .activities-timeline-item,body.bg-light-surface.flex .activities-timeline-dot{transition:none!important}}

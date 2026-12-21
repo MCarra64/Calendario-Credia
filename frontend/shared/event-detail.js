@@ -95,7 +95,6 @@
       document.title = 'CREDIA — ' + event.titulo;
       document.getElementById('event-title').textContent = event.titulo;
       const eventDate = getEventDate(event);
-      document.getElementById('event-date').textContent = displayDate(event);
       document.getElementById('event-category').textContent = event.categoria || event.etiqueta || 'Actividad';
       if (eventDate) {
         document.getElementById('event-cover-day').textContent = String(eventDate.getDate());

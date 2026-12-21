@@ -195,7 +195,32 @@
     carousel.addEventListener('pointercancel',()=>{pointerStart=null;});
   }
 
+  function initScrollReveal(){
+    const targets=document.querySelectorAll(
+      '#actividades .activities-heading, #actividades .activities-timeline, #actividades .activities-carousel, #actividades .activities-hint, body > footer'
+    );
+    if(!targets.length)return;
+    const reduceMotion=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if(reduceMotion || !('IntersectionObserver' in window)){
+      targets.forEach(el=>el.classList.add('scroll-reveal-visible'));
+      return;
+    }
+    const observer=new IntersectionObserver((entries,instance)=>{
+      entries.forEach(entry=>{
+        if(!entry.isIntersecting)return;
+        entry.target.classList.add('scroll-reveal-visible');
+        instance.unobserve(entry.target);
+      });
+    },{root:null,rootMargin:'0px 0px -8% 0px',threshold:0.12});
+    targets.forEach((el,index)=>{
+      el.classList.add('scroll-reveal');
+      el.style.setProperty('--reveal-order',String(index));
+      observer.observe(el);
+    });
+  }
+
   function init(){
+    initScrollReveal();
     initCarousel();
     loadFeaturedEvent();
     loadYear().catch(error=>{

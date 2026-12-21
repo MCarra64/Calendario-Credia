@@ -105,8 +105,11 @@
       card.inert=!visible;
       const image=card.querySelector('img');
       if(image){
-        image.loading=Math.abs(offset)===0?'eager':'lazy';
-        if(!visible)image.removeAttribute('src');
+        // En móvil precargar también las tarjetas vecinas para que el swipe
+        // no espere una descarga justo después de cambiar de fecha.
+        const preloadAdjacent=mobile&&Math.abs(offset)<=1;
+        image.loading=(Math.abs(offset)===0||preloadAdjacent)?'eager':'lazy';
+        if(!visible&&!(mobile&&preloadAdjacent))image.removeAttribute('src');
         else if(!image.getAttribute('src')){
           const event=yearEvents[index];
           if(event&&event.portada_url)image.src=event.portada_url;
@@ -183,16 +186,20 @@
       if(event.key==='ArrowRight'){event.preventDefault();goTo(activeIndex+1);}
     });
     carousel.addEventListener('pointerdown',event=>{
-      if(event.target.closest('a,button'))return;
-      pointerStart={x:event.clientX,y:event.clientY};
+      if(!event.isPrimary||event.target.closest('a,button'))return;
+      pointerStart={x:event.clientX,y:event.clientY,pointerId:event.pointerId};
+      if(carousel.setPointerCapture){
+        try{carousel.setPointerCapture(event.pointerId);}catch(_){}
+      }
     });
     carousel.addEventListener('pointerup',event=>{
-      if(!pointerStart)return;
+      if(!pointerStart||pointerStart.pointerId!==event.pointerId)return;
       const dx=event.clientX-pointerStart.x,dy=event.clientY-pointerStart.y;
-      if(Math.abs(dx)>45&&Math.abs(dx)>Math.abs(dy))goTo(activeIndex+(dx<0?1:-1));
+      if(Math.abs(dx)>38&&Math.abs(dx)>Math.abs(dy)*1.15)goTo(activeIndex+(dx<0?1:-1));
       pointerStart=null;
     });
     carousel.addEventListener('pointercancel',()=>{pointerStart=null;});
+    carousel.addEventListener('lostpointercapture',()=>{pointerStart=null;});
   }
 
   function initScrollReveal(){

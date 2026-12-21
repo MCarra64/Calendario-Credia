@@ -161,12 +161,15 @@
   }
 
   async function loadYear(){
-    const start=today(),all=[];
-    for(let i=0;i<12;i++){
-      const d=new Date(start.getFullYear(),start.getMonth()+i,1);
-      const result=await api.get('/api/public/calendar?month='+monthKey(d),{auth:false});
-      (Array.isArray(result.data)?result.data:[]).forEach(event=>all.push(event));
-    }
+    const start=today();
+    const months=Array.from({length:12},(_,i)=>monthKey(new Date(start.getFullYear(),start.getMonth()+i,1)));
+    // Consultar los meses en paralelo evita que el contenido tarde varios
+    // segundos en aparecer y que la altura de la página cambie de golpe.
+    const results=await Promise.all(months.map(month=>
+      api.get('/api/public/calendar?month='+month,{auth:false})
+        .catch(error=>{console.warn('No se pudo cargar el mes '+month,error);return {data:[]};})
+    ));
+    const all=results.flatMap(result=>Array.isArray(result.data)?result.data:[]);
     const seen=new Set();
     yearEvents=all.filter(event=>{
       const key=event.slug+'|'+event.fecha_calendario;

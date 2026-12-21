@@ -3048,3 +3048,30 @@ body.bg-light-surface.flex>main,body.bg-light-surface.flex>main>#actividades,bod
 @media(max-width:380px){
   html body.bg-light-surface.flex>main>#portada.hero-feature{padding-left:17px!important;padding-right:17px!important}
 }
+
+
+/* Override final del fondo del header público: site.css contiene reglas móviles
+   posteriores que fijan el azul oscuro incluso cuando theme.js activa el tema claro. */
+@media(max-width:767px){
+  html:not(.theme-dark) body.bg-light-surface>header.credia-shared-header,
+  html:not(.theme-dark) body.bg-light-surface>header.credia-shared-header.credia-reveal,
+  html:not(.theme-dark) body.bg-light-surface.flex>header.credia-shared-header{
+    background:#f8faf8!important;
+    background-color:#f8faf8!important;
+    background-image:none!important;
+    color:#17232b!important;
+    border:0!important;
+    border-bottom:1px solid rgba(21,28,37,.08)!important;
+    box-shadow:0 5px 18px rgba(21,28,37,.045)!important;
+    -webkit-backdrop-filter:blur(18px) saturate(155%)!important;
+    backdrop-filter:blur(18px) saturate(155%)!important;
+  }
+  html:not(.theme-dark) body.bg-light-surface>header.credia-shared-header .credia-header-title{color:#17232b!important}
+  html:not(.theme-dark) body.bg-light-surface>header.credia-shared-header .credia-theme-toggle{color:#176ba9!important}
+  html.theme-dark body.bg-light-surface>header.credia-shared-header{
+    background:#0c141b!important;
+    background-color:#0c141b!important;
+    background-image:none!important;
+    color:#f5f8f7!important;
+  }
+}

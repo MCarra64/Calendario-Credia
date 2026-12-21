@@ -2282,3 +2282,27 @@ body.page-editor .detail-preview-main .event-info-card{width:100%;max-width:none
     user-select:none;
   }
 }
+
+
+/* La portada debe ser una continuación del header, no una tarjeta dentro del main */
+@media(max-width:767px){
+  body.bg-light-surface.flex>main{
+    width:100%;
+    max-width:none;
+    margin:0;
+    padding:0;
+    gap:0!important;
+    border-radius:0!important;
+    box-shadow:none!important;
+    overflow:visible;
+  }
+  body.bg-light-surface.flex>main>#portada.hero-feature{
+    display:flex;
+    width:100%;
+    max-width:none;
+    margin:0!important;
+    border:0!important;
+    border-radius:0!important;
+    box-shadow:none!important;
+  }
+}

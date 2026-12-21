@@ -168,7 +168,7 @@
           <p id="hero-introduccion" class="hero-feature-description hero-stagger hero-stagger-6">
             En las montañas de Atlántida, la neblina atrapada por los árboles alimenta los ríos que dan vida a La Ceiba y al Corredor Biológico del Caribe Hondureño.
           </p>
-          <a href="calendario.html" id="hero-cta" class="hero-feature-cta hero-stagger hero-stagger-7">
+          <a href="#calendario" id="hero-cta" class="hero-feature-cta hero-stagger hero-stagger-7">
             <span>Descubrir más</span>
             <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path>
@@ -178,31 +178,38 @@
       </div>
     </section>
 
-    <!-- 3. CONTENIDO DINÁMICO DE LA FECHA DESTACADA -->
-    <section id="actividad-relacionada" class="mx-auto w-full max-w-7xl px-gutter-xl" aria-labelledby="actividad-relacionada-titulo" hidden>
-      <div class="mb-gutter-lg flex flex-col gap-2">
-        <span class="font-mono text-mono-sm uppercase tracking-wider text-light-primary">Conoce más</span>
-        <h2 id="actividad-relacionada-titulo" class="font-headline text-headline-lg text-light-on-surface">Sobre esta actividad</h2>
-        <p id="actividad-relacionada-intro" class="max-w-3xl text-body-md leading-7 text-light-on-surface-variant"></p>
-      </div>
-      <div id="actividad-relacionada-tarjetas" class="grid grid-cols-1 gap-gutter-lg md:grid-cols-2 lg:grid-cols-3"></div>
-    </section>
-
-    <!-- 4. PRÓXIMAS FECHAS AMBIENTALES -->
-    <section id="proximas-fechas" class="mx-auto w-full max-w-7xl px-gutter-xl pb-gutter-xl" aria-labelledby="proximas-fechas-titulo">
-      <div class="mb-gutter-lg flex flex-wrap items-end justify-between gap-3">
+    <!-- Calendario integrado y carrusel anual -->
+    <section id="calendario" class="credia-calendar-section mx-auto w-full max-w-7xl px-gutter-xl pb-section" aria-labelledby="calendar-section-title">
+      <div class="calendar-section-heading">
         <div>
-          <span class="font-mono text-mono-sm uppercase tracking-wider text-light-primary">Reserva la fecha</span>
-          <h2 id="proximas-fechas-titulo" class="mt-1 font-headline text-headline-lg text-light-on-surface">Próximas fechas ambientales</h2>
-          <p class="mt-2 text-body-sm text-light-on-surface-variant">Descubre las siguientes actividades del calendario de CREDIA.</p>
+          <span class="calendar-eyebrow">Explora el año</span>
+          <h2 id="calendar-section-title">Calendario ambiental</h2>
+          <p>Consulta las fechas ambientales y descubre las actividades de CREDIA.</p>
         </div>
-        <a href="calendario.html" class="inline-flex items-center gap-2 rounded-full border border-light-outline-variant px-5 py-2.5 text-sm font-semibold text-light-primary transition-colors hover:bg-celeste-soft">Ver más fechas en el calendario <span aria-hidden="true">→</span></a>
       </div>
-      <div id="proximas-fechas-lista" class="grid grid-cols-1 gap-gutter-lg sm:grid-cols-2 lg:grid-cols-3" aria-live="polite">
-        <p class="col-span-full rounded-xl bg-gris-claro p-6 text-sm text-light-on-surface-variant">Cargando próximas fechas...</p>
+      <div class="calendar-layout">
+        <section class="calendar-month-panel" aria-label="Calendario mensual">
+          <div class="calendar-month-heading">
+            <button id="btn-prev-mes" class="calendar-month-arrow" type="button" aria-label="Mes anterior"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg></button>
+            <div class="calendar-month-label"><h3 id="mes-titulo">Cargando calendario...</h3><span id="mes-resumen">Fechas ambientales del mes</span></div>
+            <button id="btn-next-mes" class="calendar-month-arrow" type="button" aria-label="Mes siguiente"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></button>
+          </div>
+          <div class="calendar-weekdays" aria-hidden="true"><span>L</span><span>M</span><span>X</span><span>J</span><span>V</span><span>S</span><span>D</span></div>
+          <div id="calendario-grid" class="calendar-grid" aria-label="Días del mes"></div>
+          <div class="calendar-legend"><span><i class="legend-selected"></i> Día seleccionado</span><span><i class="legend-event"></i> Fecha con actividad</span></div>
+        </section>
+        <aside id="calendar-selected" class="calendar-selected-panel" aria-live="polite">
+          <div class="calendar-selected-empty"><span class="calendar-selected-mark">✳</span><p>Selecciona una fecha marcada en el calendario para consultar su actividad.</p></div>
+        </aside>
       </div>
+      <section class="calendar-carousel-section" aria-labelledby="calendar-carousel-title">
+        <div class="calendar-carousel-heading">
+          <div><span class="calendar-eyebrow">Un año de naturaleza</span><h3 id="calendar-carousel-title">Fechas del año</h3><p id="calendar-carousel-month">Actividades publicadas durante el año.</p></div>
+          <div class="calendar-carousel-controls"><button type="button" id="calendar-carousel-prev" aria-label="Mes anterior del carrusel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg></button><button type="button" id="calendar-carousel-next" aria-label="Mes siguiente del carrusel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></button></div>
+        </div>
+        <div id="calendar-month-carousel" class="calendar-month-carousel" aria-label="Carrusel de fechas por mes" tabindex="0"></div>
+      </section>
     </section>
-
   </main>
 
   <!-- 4. FOOTER INSTITUCIONAL CON LOGO OFICIAL (Sin Recursos) -->
@@ -224,9 +231,9 @@
       <div class="col-span-5 flex items-center justify-end gap-gutter-lg">
         <a href="#portada" data-design-text-token="body-sm"
           class="font-body text-body-sm text-gris-claro hover:text-celeste">Hoy</a>
-        <a href="calendario.html" data-design-text-token="body-sm"
+        <a href="#calendario" data-design-text-token="body-sm"
           class="font-body text-body-sm text-gris-claro hover:text-celeste">Calendario</a>
-        <a href="calendario.html" data-design-text-token="body-sm"
+        <a href="#calendario" data-design-text-token="body-sm"
           class="font-body text-body-sm text-gris-claro hover:text-celeste">Explorar</a>
       </div>
     </div>

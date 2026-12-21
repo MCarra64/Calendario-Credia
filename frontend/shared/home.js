@@ -35,6 +35,16 @@
     setText('header-fecha-corta', formatDate(now, { day: '2-digit', month: 'short', year: 'numeric' }).toUpperCase());
   }
 
+
+  function animateFeaturedContent(){
+    const hero=$('portada');
+    if(!hero)return;
+    hero.classList.remove('hero-content-ready');
+    if(window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches){
+      hero.classList.add('hero-content-ready');return;
+    }
+    requestAnimationFrame(()=>hero.classList.add('hero-content-ready'));
+  }
   function setFeaturedEvent(event) {
     const date = parseDate(event.fecha_calendario);
     const isToday = dateKey(date) === dateKey(today());
@@ -66,6 +76,7 @@
       cta.classList.remove('opacity-50', 'pointer-events-none');
       cta.removeAttribute('aria-disabled');
     }
+    animateFeaturedContent();
   }
 
   function renderRelatedCards(event) {
@@ -185,6 +196,7 @@
         setText('hero-introduccion', 'Estamos preparando nuevas fechas y actividades. Explora el calendario para conocer las próximas publicaciones.');
         const cta = $('hero-cta');
         if (cta) cta.href = 'calendario.html';
+        animateFeaturedContent();
       }
     } catch (error) {
       console.error('No se pudo cargar la fecha destacada de CREDIA:', error);

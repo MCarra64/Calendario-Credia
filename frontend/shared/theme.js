@@ -1,4 +1,3 @@
-
 (function(){
   const KEY='credia-calendar-theme';
   const root=document.documentElement;
@@ -36,6 +35,84 @@
       apply(next);
     });
   }
-  function init(){if(!document.body.hasAttribute('data-no-footer'))buildFooter();apply(saved)}
+
+  function initAnimations(){
+    const reduceMotion=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if(reduceMotion)return;
+
+    const selectors=[
+      'header.credia-shared-header',
+      'header.credia-wide-header',
+      'header.editor-context-header',
+      'header.calendar-header',
+      '#portada',
+      '#actividad-relacionada',
+      '#proximas-fechas',
+      'body.page-calendar main > section',
+      'body.page-calendar main > div',
+      '#calendario-grid',
+      '#event-cover',
+      '#event-content > section',
+      '#event-content > div',
+      '#event-cards > *',
+      '#actividad-relacionada-tarjetas > *',
+      '#proximas-fechas-lista > *',
+      '#fechas-mes-lista > *',
+      '#otras-fechas-lista > *',
+      '#events-list > *',
+      '.editor-intro',
+      '.editor-section',
+      '.editor-preview-card',
+      '.editor-action-dock',
+      'body[data-no-footer] main > section',
+      '.credia-footer'
+    ];
+    const selector=selectors.join(',');
+    if(!('IntersectionObserver' in window)){
+      document.querySelectorAll(selector).forEach(el=>el.classList.add('is-visible'));
+      return;
+    }
+    const observer=new IntersectionObserver(entries=>{
+      entries.forEach(entry=>{
+        if(entry.isIntersecting){
+          entry.target.classList.add('is-visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    },{threshold:.12,rootMargin:'0px 0px -42px 0px'});
+
+    function prepare(el){
+      if(!(el instanceof HTMLElement)||el.classList.contains('credia-reveal'))return;
+      const isHeader=el.matches('header');
+      const isImage=el.matches('#portada,#event-cover')||!!el.querySelector(':scope > img, .editorial-photo-stage img');
+      el.classList.add('credia-reveal');
+      if(isHeader)el.classList.add('credia-reveal-header');
+      if(isImage)el.classList.add('credia-reveal-image');
+      if(el.matches('#actividad-relacionada-tarjetas > *,#proximas-fechas-lista > *,#fechas-mes-lista > *,#otras-fechas-lista > *,#events-list > *,#event-cards > *,.editor-section')){
+        const siblings=Array.from(el.parentElement.children);
+        const index=siblings.indexOf(el);
+        el.style.setProperty('--credia-reveal-delay',Math.min(index,6)*75+'ms');
+        if(el.matches('article,a,.editor-section'))el.classList.add('credia-reveal-card');
+      }
+      observer.observe(el);
+    }
+    function scan(scope){
+      if(scope instanceof HTMLElement&&scope.matches(selector))prepare(scope);
+      if(scope&&scope.querySelectorAll)scope.querySelectorAll(selector).forEach(prepare);
+    }
+    scan(document);
+    const mutationObserver=new MutationObserver(records=>{
+      records.forEach(record=>record.addedNodes.forEach(node=>{
+        if(node.nodeType===1)scan(node);
+      }));
+    });
+    mutationObserver.observe(document.body,{childList:true,subtree:true});
+  }
+
+  function init(){
+    if(!document.body.hasAttribute('data-no-footer'))buildFooter();
+    apply(saved);
+    initAnimations();
+  }
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init,{once:true});else init();
 })();

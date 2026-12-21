@@ -360,3 +360,29 @@ html{scroll-behavior:smooth}
   .credia-shared-header{min-height:72px!important;height:72px!important}
   .credia-shared-header>.credia-header-inner{min-height:72px!important;height:72px!important}
 }
+
+
+/* Botón de tema del footer: acento CREDIA y cambio de color sin desplazamiento */
+.credia-footer .credia-theme-toggle.credia-theme-toggle-icon{
+  border:1.5px solid #a2bf39!important;
+  color:#80d2f2!important;
+  background:transparent!important;
+  box-shadow:none!important;
+  transform:none!important;
+  transition:color .22s ease,border-color .22s ease,background-color .22s ease!important;
+}
+.credia-footer .credia-theme-toggle.credia-theme-toggle-icon svg{
+  color:#80d2f2!important;
+  stroke:#80d2f2!important;
+  transition:color .22s ease,stroke .22s ease!important;
+}
+.credia-footer .credia-theme-toggle.credia-theme-toggle-icon:hover{
+  color:#004f87!important;
+  border-color:#004f87!important;
+  background:rgba(0,79,135,.12)!important;
+  transform:none!important;
+}
+.credia-footer .credia-theme-toggle.credia-theme-toggle-icon:hover svg{
+  color:#004f87!important;
+  stroke:#004f87!important;
+}

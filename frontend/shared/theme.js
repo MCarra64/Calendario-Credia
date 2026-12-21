@@ -16,8 +16,14 @@
     root.dataset.theme=theme;
     document.querySelectorAll('[data-theme-toggle]').forEach(button=>{
       button.querySelectorAll('[data-theme-icon]').forEach(icon=>{
-        const active=icon.dataset.themeIcon===preference;
-        icon.classList.toggle('is-active',active);
+        // El icono del header usa un único SVG sin valor; actualizamos su dibujo.
+        if(!icon.dataset.themeIcon){
+          icon.innerHTML=icons[preference];
+          icon.classList.add('is-active');
+        }else{
+          const active=icon.dataset.themeIcon===preference;
+          icon.classList.toggle('is-active',active);
+        }
         icon.setAttribute('aria-hidden','true');
       });
       const labels={system:'Tema del sistema',light:'Tema claro',dark:'Tema oscuro'};

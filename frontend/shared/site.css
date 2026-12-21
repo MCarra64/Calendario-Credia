@@ -2367,3 +2367,93 @@ body.page-editor .detail-preview-main .event-info-card{width:100%;max-width:none
 @media(max-width:390px){
   #actividades .activities-carousel{min-height:326px}
 }
+
+
+/* Móvil: estructura continua en una sola columna y altura estable desde el primer render */
+@media(max-width:767px){
+  html,body{
+    width:100%;
+    min-height:100%;
+    height:auto;
+    overflow-x:hidden;
+    overflow-y:auto!important;
+  }
+  body.bg-light-surface.flex{
+    display:flex!important;
+    flex-direction:column!important;
+    align-items:stretch!important;
+    min-height:100svh;
+    height:auto!important;
+    overflow:visible!important;
+  }
+  body.bg-light-surface.flex>header.credia-shared-header{
+    flex:0 0 72px;
+    margin:0!important;
+    padding:0!important;
+  }
+  body.bg-light-surface.flex>main{
+    display:block!important;
+    flex:0 0 auto!important;
+    width:100%!important;
+    max-width:none!important;
+    min-height:0!important;
+    height:auto!important;
+    margin:0!important;
+    padding:0!important;
+    gap:0!important;
+    border:0!important;
+    border-radius:0!important;
+    box-shadow:none!important;
+    overflow:visible!important;
+    contain:none!important;
+  }
+  body.bg-light-surface.flex>main>#portada.hero-feature{
+    display:flex!important;
+    position:relative;
+    width:100%!important;
+    max-width:none!important;
+    min-height:clamp(620px,calc(100svh - 72px),820px)!important;
+    height:auto!important;
+    margin:0!important;
+    padding:20px 22px 34px!important;
+    border:0!important;
+    border-radius:0!important;
+    box-shadow:none!important;
+    background:#151c25!important;
+    justify-content:center;
+  }
+  body.bg-light-surface.flex>main>#portada .hero-feature-image{
+    position:absolute;
+    inset:0;
+    width:100%;
+    height:100%;
+    object-fit:cover;
+  }
+  body.bg-light-surface.flex>main>#actividades.credia-activities-section{
+    display:block!important;
+    width:100%!important;
+    max-width:none!important;
+    min-height:760px!important;
+    height:auto!important;
+    margin:0!important;
+    padding:42px 14px 55px!important;
+    overflow:visible!important;
+    contain:none!important;
+  }
+  #actividades .activities-timeline{min-height:76px}
+  #actividades .activities-carousel{min-height:350px}
+  body.bg-light-surface.flex>footer{
+    flex:0 0 auto;
+    width:100%;
+    margin:0!important;
+  }
+}
+@media(max-width:390px){
+  body.bg-light-surface.flex>main>#portada.hero-feature{
+    min-height:620px!important;
+    padding-top:16px!important;
+  }
+  body.bg-light-surface.flex>main>#actividades.credia-activities-section{
+    min-height:740px!important;
+  }
+}

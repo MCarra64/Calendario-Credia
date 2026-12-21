@@ -286,3 +286,53 @@ html{scroll-behavior:smooth}
   .credia-shared-header .credia-header-title{font-size:.76rem!important}
   .credia-wide-header>div{padding-inline:12px!important}
 }
+
+/* Controles cuadrados de tema y proporciones actualizadas del encabezado */
+.credia-shared-header .credia-logo{height:56px!important;max-height:56px!important}
+.credia-shared-header .credia-theme-toggle.credia-theme-toggle-icon{
+  width:48px!important;height:48px!important;min-width:48px!important;min-height:48px!important;
+  border-radius:13px!important;background:transparent!important;
+  border:1.5px solid #80d2f2!important;color:#80d2f2!important;
+  box-shadow:0 0 0 1px rgba(128,210,242,.10),0 3px 12px rgba(0,0,0,.10)!important;
+}
+.credia-shared-header .credia-theme-toggle.credia-theme-toggle-icon svg{width:21px!important;height:21px!important;stroke:currentColor!important}
+:root:not(.theme-dark) .credia-shared-header .credia-theme-toggle.credia-theme-toggle-icon{
+  color:#176ba9!important;border-color:#2b88d9!important;
+  box-shadow:0 0 0 1px rgba(43,136,217,.12),0 3px 12px rgba(21,28,37,.08)!important;
+}
+:root.theme-dark .credia-shared-header .credia-theme-toggle.credia-theme-toggle-icon{color:#80d2f2!important;border-color:#80d2f2!important}
+.credia-shared-header .credia-theme-toggle.credia-theme-toggle-icon:hover{background:rgba(43,136,217,.10)!important;transform:translateY(-1px)}
+.credia-footer .credia-theme-toggle.credia-theme-toggle-icon{
+  width:48px!important;height:48px!important;min-width:48px!important;min-height:48px!important;
+  border-radius:13px!important;background:transparent!important;
+  border:1.5px solid rgba(128,210,242,.72)!important;color:#80d2f2!important;box-shadow:none!important;
+}
+.credia-footer .credia-theme-toggle.credia-theme-toggle-icon svg{width:21px!important;height:21px!important;stroke:currentColor!important}
+.credia-footer .credia-theme-toggle.credia-theme-toggle-icon:hover{background:rgba(128,210,242,.10)!important}
+.credia-footer-map{
+  display:inline-flex!important;align-items:center;gap:10px;margin-top:20px;padding:11px 15px;
+  border:1px solid rgba(128,210,242,.58);border-radius:12px;color:#a6e4fa!important;
+  background:rgba(128,210,242,.07);font-size:13px!important;font-weight:600;
+  transition:background .2s ease,border-color .2s ease,transform .2s ease;
+}
+.credia-footer-map:hover{background:rgba(128,210,242,.15);border-color:#80d2f2;transform:translateY(-2px)}
+.credia-footer-map svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;flex:0 0 auto}
+.credia-footer-social .credia-social-links{display:flex;align-items:center;gap:12px}
+.credia-footer-social .credia-social-links a{
+  display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;
+  border:1px solid rgba(128,210,242,.45);border-radius:12px;color:#a6e4fa;
+  background:rgba(128,210,242,.06);transition:background .2s ease,border-color .2s ease,transform .2s ease;
+}
+.credia-footer-social .credia-social-links a:hover{background:rgba(128,210,242,.15);border-color:#80d2f2;transform:translateY(-2px)}
+.credia-social-links svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.credia-social-links a:first-child svg{fill:currentColor;stroke:none}
+.credia-social-links .credia-social-fill,.credia-social-links .credia-social-play{fill:currentColor;stroke:none}
+@media(max-width:767px){
+ .credia-shared-header .credia-logo{height:46px!important;max-height:46px!important}
+ .credia-shared-header .credia-theme-toggle.credia-theme-toggle-icon,.credia-footer .credia-theme-toggle.credia-theme-toggle-icon{
+  width:42px!important;height:42px!important;min-width:42px!important;min-height:42px!important;border-radius:11px!important}
+}
+@media(max-width:390px){
+ .credia-shared-header .credia-logo{height:43px!important;max-height:43px!important}
+ .credia-shared-header .credia-theme-toggle.credia-theme-toggle-icon{width:40px!important;height:40px!important;min-width:40px!important;min-height:40px!important}
+}

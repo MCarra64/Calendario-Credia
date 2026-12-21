@@ -95,8 +95,11 @@
       }
     });
     const prev=$('activities-prev'),next=$('activities-next');
+    const prevMobile=$('activities-prev-mobile'),nextMobile=$('activities-next-mobile');
     if(prev)prev.disabled=total<2;
     if(next)next.disabled=total<2;
+    if(prevMobile)prevMobile.disabled=total<2;
+    if(nextMobile)nextMobile.disabled=total<2;
     $('activities-counter').textContent=total?String(activeIndex+1).padStart(2,'0')+' / '+String(total).padStart(2,'0'):'0 / 0';
   }
 
@@ -136,6 +139,8 @@
   function initCarousel(){
     $('activities-prev').addEventListener('click',()=>goTo(activeIndex-1));
     $('activities-next').addEventListener('click',()=>goTo(activeIndex+1));
+    $('activities-prev-mobile').addEventListener('click',()=>goTo(activeIndex-1));
+    $('activities-next-mobile').addEventListener('click',()=>goTo(activeIndex+1));
     const carousel=$('activities-carousel');
     carousel.addEventListener('keydown',event=>{
       if(event.key==='ArrowLeft'){event.preventDefault();goTo(activeIndex-1);}

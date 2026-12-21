@@ -78,7 +78,8 @@
       let offset=index-activeIndex;
       if(offset>total/2)offset-=total;
       if(offset< -total/2)offset+=total;
-      const visible=Math.abs(offset)<=2;
+      const mobile=window.matchMedia('(max-width:700px)').matches;
+      const visible=mobile?offset===0:Math.abs(offset)<=2;
       card.dataset.position=String(offset);
       card.style.display=visible?'flex':'none';
       card.setAttribute('aria-hidden',String(!visible));

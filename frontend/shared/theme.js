@@ -38,11 +38,9 @@
     footer.className='credia-footer';
     footer.innerHTML=
       '<div class="credia-footer-grid">'+
-        '<div class="credia-footer-brand"><strong>CREDIA</strong><p>Centro Regional de Documentación e Interpretación Ambiental. Inspirando la conservación a través del conocimiento y la participación en el Caribe hondureño.</p></div>'+
-        '<div><h2>Explora</h2><ul><li><a href="index.html">Inicio</a></li><li><a href="calendario.html">Calendario ambiental</a></li><li><a href="https://credia.hn/es">Sitio institucional</a></li></ul></div>'+
-        '<div><h2>Conoce CREDIA</h2><ul><li><a href="https://credia.hn/es">Quiénes somos</a></li><li><a href="https://credia.hn/es">Proyectos e iniciativas</a></li><li><a href="https://credia.hn/es">Noticias y actualidad</a></li></ul></div>'+
-        '<div><h2>Información</h2><ul><li><span>La Ceiba, Atlántida</span></li><li><span>Honduras</span></li><li><a href="https://credia.hn/es">Contacto institucional</a></li></ul><div style="margin-top:18px"><button type="button" class="credia-theme-toggle credia-theme-toggle-icon" data-theme-toggle aria-label="Cambiar tema" title="Tema del sistema"><svg data-theme-icon viewBox="0 0 24 24" aria-hidden="true"></svg></button></div></div>'+
-      '</div><div class="credia-footer-bottom"><span>© '+new Date().getFullYear()+' CREDIA · Calendario Ambiental</span><a href="https://credia.hn/es">Visitar credia.hn</a></div>';
+        '<div class="credia-footer-brand"><strong>CREDIA</strong><p>Centro Regional de Documentación e Interpretación Ambiental · La Ceiba, Atlántida, Honduras.</p></div>'+
+        '<div><h2>Explora</h2><ul><li><a href="index.html">Inicio</a></li><li><a href="calendario.html">Calendario ambiental</a></li><li><a href="https://credia.hn/es" target="_blank" rel="noopener noreferrer">Sitio institucional</a></li></ul></div>'+
+      '</div><div class="credia-footer-bottom"><span>© '+new Date().getFullYear()+' CREDIA · Calendario Ambiental</span><button type="button" class="credia-theme-toggle credia-theme-toggle-icon" data-theme-toggle aria-label="Cambiar tema" title="Tema del sistema"><svg data-theme-icon viewBox="0 0 24 24" aria-hidden="true"></svg></button></div>';
   }
   function initAnimations(){
     const reduceMotion=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;

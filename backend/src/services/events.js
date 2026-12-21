@@ -127,7 +127,11 @@ export async function getEventById(eventId, includeDrafts = false) {
 }
 
 export async function listAdminEvents({ page = 1, limit = 20, search = '', estado = '' }) {
-  const offset = (page - 1) * limit;
+  // TiDB puede rechazar LIMIT/OFFSET como parámetros preparados; se interpolan
+  // únicamente enteros normalizados y acotados para evitar inyección SQL.
+  const safePage = Math.max(1, Math.trunc(Number(page) || 1));
+  const safeLimit = Math.min(100, Math.max(1, Math.trunc(Number(limit) || 20)));
+  const offset = (safePage - 1) * safeLimit;
   const conditions = ['1=1'];
   const params = [];
   if (search) { conditions.push('(e.titulo LIKE ? OR e.etiqueta LIKE ?)'); params.push('%' + search + '%', '%' + search + '%'); }
@@ -137,7 +141,7 @@ export async function listAdminEvents({ page = 1, limit = 20, search = '', estad
   const [rows] = await pool.execute(
     'SELECT e.evento_id,e.titulo,e.etiqueta,e.slug,e.ubicacion,e.creado_en,e.actualizado_en,e.publicado_en,c.nombre AS categoria,ep.codigo AS estado_codigo,ep.nombre AS estado,m.ruta_archivo AS portada_ruta ' +
     'FROM eventos e JOIN categorias_evento c ON c.categoria_id=e.categoria_id JOIN estados_publicacion ep ON ep.estado_id=e.estado_id LEFT JOIN medios m ON m.media_id=e.portada_media_id ' +
-    'WHERE ' + where + ' ORDER BY e.actualizado_en DESC LIMIT ? OFFSET ?', [...params, limit, offset]
+    'WHERE ' + where + ' ORDER BY e.actualizado_en DESC LIMIT ' + safeLimit + ' OFFSET ' + offset, params
   );
   const ids = rows.map((r) => r.evento_id);
   const map = new Map(ids.map((id) => [String(id), []]));
@@ -148,7 +152,7 @@ export async function listAdminEvents({ page = 1, limit = 20, search = '', estad
   }
   return {
     data: rows.map((r) => ({ ...r, portada_url: mediaUrl(r.portada_ruta), portada_ruta: undefined, fechas: map.get(String(r.evento_id)) || [] })),
-    pagination: { page, limit, total: count[0].total, pages: Math.ceil(count[0].total / limit) }
+    pagination: { page: safePage, limit: safeLimit, total: count[0].total, pages: Math.ceil(count[0].total / safeLimit) }
   };
 }
 

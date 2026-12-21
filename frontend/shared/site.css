@@ -3075,3 +3075,43 @@ body.bg-light-surface.flex>main,body.bg-light-surface.flex>main>#actividades,bod
     color:#f5f8f7!important;
   }
 }
+
+
+/* Detalle editorial: fecha con jerarquía visual equivalente a la portada principal. */
+body.page-detail #event-cover.cover-style-fullbleed .editorial-photo-brand{display:none!important}
+body.page-detail #event-cover.cover-style-fullbleed .editorial-photo-day{
+  top:auto!important;right:auto!important;bottom:26px!important;left:clamp(22px,6vw,92px)!important;
+  min-width:0!important;padding:0!important;border-radius:0!important;background:transparent!important;
+  color:#fff!important;font-size:clamp(100px,17vw,190px)!important;font-weight:800!important;
+  line-height:.78!important;letter-spacing:-.085em!important;text-align:left!important;
+  text-shadow:0 5px 28px rgba(0,0,0,.24);
+}
+body.page-detail #event-cover.cover-style-fullbleed .editorial-photo-month{
+  right:auto!important;left:clamp(22px,6vw,92px)!important;bottom:clamp(34px,5vw,62px)!important;
+  transform:translateX(clamp(118px,18vw,205px));align-items:flex-start!important;
+  gap:4px!important;text-align:left!important;
+}
+body.page-detail #event-cover.cover-style-fullbleed .editorial-photo-month span:first-child{
+  color:#a9e4f7!important;font-size:clamp(13px,1.5vw,17px)!important;font-weight:600!important;
+}
+body.page-detail #event-cover.cover-style-fullbleed .editorial-photo-month strong{
+  color:#fff!important;font-size:clamp(30px,5vw,54px)!important;line-height:1!important;
+  letter-spacing:-.04em!important;
+}
+body.page-detail #event-cover.cover-style-fullbleed .editorial-photo-month .editorial-photo-weekday{
+  margin-top:5px;color:rgba(255,255,255,.88)!important;font-size:clamp(12px,1.2vw,15px)!important;
+  font-weight:500!important;
+}
+body.page-detail #event-cover.cover-style-fullbleed .event-cover-copy-inner{padding-top:0!important}
+@media(max-width:767px){
+  body.page-detail #event-cover.cover-style-fullbleed .editorial-photo-day{
+    left:20px!important;bottom:25px!important;font-size:clamp(104px,30vw,142px)!important;
+  }
+  body.page-detail #event-cover.cover-style-fullbleed .editorial-photo-month{
+    left:20px!important;bottom:34px!important;transform:translateX(clamp(118px,35vw,155px));
+  }
+  body.page-detail #event-cover.cover-style-fullbleed .editorial-photo-month strong{font-size:clamp(25px,7vw,34px)!important}
+}
+@media(max-width:380px){
+  body.page-detail #event-cover.cover-style-fullbleed .editorial-photo-month{transform:translateX(112px)}
+}

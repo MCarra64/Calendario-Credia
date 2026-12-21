@@ -2246,3 +2246,11 @@ body.page-editor .detail-preview-main .event-info-card{width:100%;max-width:none
     will-change:auto;
   }
 }
+
+
+/* En escritorio, las tarjetas laterales funcionan como vistas previas visuales */
+@media(min-width:701px){
+  .activity-slide[data-position]:not([data-position="0"]) .activity-slide-content{
+    display:none!important;
+  }
+}

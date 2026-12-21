@@ -2457,3 +2457,57 @@ body.page-editor .detail-preview-main .event-info-card{width:100%;max-width:none
     min-height:740px!important;
   }
 }
+
+
+/* Unión exacta header-portada: elimina cualquier separación residual en móvil */
+@media(max-width:767px){
+  body.bg-light-surface.flex>header.credia-shared-header{
+    display:block!important;
+    position:relative!important;
+    z-index:5!important;
+    flex:0 0 72px!important;
+    width:100%!important;
+    height:72px!important;
+    min-height:72px!important;
+    margin:0!important;
+    padding:0!important;
+    border:0!important;
+    border-bottom:0!important;
+    box-shadow:none!important;
+    background:#151c25!important;
+  }
+  body.bg-light-surface.flex>header.credia-shared-header>.credia-header-inner{
+    width:100%!important;
+    height:72px!important;
+    min-height:72px!important;
+    margin:0!important;
+    padding-top:8px!important;
+    padding-bottom:8px!important;
+    border:0!important;
+    box-shadow:none!important;
+    background:#151c25!important;
+  }
+  body.bg-light-surface.flex>header.credia-shared-header+main{
+    margin-block-start:0!important;
+    padding-block-start:0!important;
+    border-block-start:0!important;
+    gap:0!important;
+    background:#151c25!important;
+  }
+  body.bg-light-surface.flex>header.credia-shared-header+main>#portada.hero-feature{
+    display:flex!important;
+    position:relative!important;
+    inset-block-start:0!important;
+    margin-block-start:0!important;
+    padding-block-start:0!important;
+    border-block-start:0!important;
+    border-radius:0!important;
+    background:#151c25!important;
+    overflow:hidden!important;
+  }
+  body.bg-light-surface.flex>header.credia-shared-header+main>#portada.hero-feature>.hero-feature-image{
+    inset:0!important;
+    top:0!important;
+    margin:0!important;
+  }
+}

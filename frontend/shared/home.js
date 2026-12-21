@@ -29,22 +29,11 @@
     if(hero){hero.classList.remove('hero-content-ready');requestAnimationFrame(()=>hero.classList.add('hero-content-ready'));}
   }
 
-  async function loadFeaturedEvent(){
-    try{
-      const start=today(),found=[];
-      for(let i=0;i<12&&!found.length;i++){
-        const d=new Date(start.getFullYear(),start.getMonth()+i,1);
-        const result=await api.get('/api/public/calendar?month='+monthKey(d),{auth:false});
-        found.push(...(Array.isArray(result.data)?result.data:[]).filter(e=>e.fecha_calendario>=dateKey(start)));
-      }
-      found.sort((a,b)=>a.fecha_calendario.localeCompare(b.fecha_calendario));
-      if(found.length)setFeaturedEvent(found[0]);
-      else{
-        $('hero-titulo').textContent='Próximamente en CREDIA';
-        $('hero-introduccion').textContent='Estamos preparando nuevas fechas y actividades. Explora las próximas publicaciones.';
-        $('hero-cta').href='#actividades';
-      }
-    }catch(error){console.error('No se pudo cargar la fecha destacada:',error);}
+  function setFeaturedFallback(){
+    $('hero-titulo').textContent='Próximamente en CREDIA';
+    $('hero-introduccion').textContent='Estamos preparando nuevas fechas y actividades. Explora las próximas publicaciones.';
+    $('hero-cta').href='#actividades';
+    $('portada')?.classList.add('hero-content-ready');
   }
 
   function createCard(event,index){
@@ -160,22 +149,36 @@
     positionCards();
   }
 
+  function prepareEvents(results,start){
+    const all=results.flatMap(result=>Array.isArray(result?.data)?result.data:[]);
+    const seen=new Set();
+    return all.filter(event=>{
+      const key=event.slug+'|'+event.fecha_calendario;
+      if(seen.has(key))return false;
+      seen.add(key);
+      return event.fecha_calendario>=dateKey(start);
+    }).sort((a,b)=>a.fecha_calendario.localeCompare(b.fecha_calendario)||a.titulo.localeCompare(b.titulo));
+  }
+
   async function loadYear(){
     const start=today();
     const months=Array.from({length:12},(_,i)=>monthKey(new Date(start.getFullYear(),start.getMonth()+i,1)));
-    // Consultar los meses en paralelo evita que el contenido tarde varios
-    // segundos en aparecer y que la altura de la página cambie de golpe.
-    const results=await Promise.all(months.map(month=>
-      api.get('/api/public/calendar?month='+month,{auth:false})
-        .catch(error=>{console.warn('No se pudo cargar el mes '+month,error);return {data:[]};})
-    ));
-    const all=results.flatMap(result=>Array.isArray(result.data)?result.data:[]);
-    const seen=new Set();
-    yearEvents=all.filter(event=>{
-      const key=event.slug+'|'+event.fecha_calendario;
-      if(seen.has(key))return false;seen.add(key);return event.fecha_calendario>=dateKey(start);
-    }).sort((a,b)=>a.fecha_calendario.localeCompare(b.fecha_calendario)||a.titulo.localeCompare(b.titulo));
+    const requestMonth=month=>api.get('/api/public/calendar?month='+month,{auth:false})
+      .catch(error=>{console.warn('No se pudo cargar el mes '+month,error);return {data:[]};});
+
+    // Mostrar el primer mes tan pronto responde; los otros meses continúan
+    // cargándose en paralelo sin bloquear la primera representación.
+    const firstResult=await requestMonth(months[0]);
+    yearEvents=prepareEvents([firstResult],start);
     renderCarousel();
+    if(yearEvents.length)setFeaturedEvent(yearEvents[0]);
+    else setFeaturedFallback();
+
+    const remaining=await Promise.all(months.slice(1).map(requestMonth));
+    yearEvents=prepareEvents([firstResult,...remaining],start);
+    renderCarousel();
+    if(yearEvents.length)setFeaturedEvent(yearEvents[0]);
+    else setFeaturedFallback();
   }
 
   function initCarousel(){
@@ -228,7 +231,7 @@
   function init(){
     initScrollReveal();
     initCarousel();
-    loadFeaturedEvent();
+    $('portada')?.classList.add('hero-content-ready');
     loadYear().catch(error=>{
       console.error('No se pudo cargar el carrusel de actividades:',error);
       const stage=$('activities-stage');stage.replaceChildren(make('p','activities-empty','No fue posible cargar las actividades. Inténtalo de nuevo más tarde.'));

@@ -70,6 +70,25 @@
     return card;
   }
 
+  function renderTimeline(){
+    const timeline=$('activities-timeline');
+    if(!timeline)return;
+    timeline.replaceChildren();
+    yearEvents.forEach((event,index)=>{
+      const date=parseDate(event.fecha_calendario);
+      const item=make('button','activities-timeline-item');
+      item.type='button';
+      item.dataset.index=String(index);
+      item.setAttribute('aria-label','Ver '+formatDate(date,{day:'numeric',month:'long',year:'numeric'})+': '+event.titulo);
+      const dot=make('span','activities-timeline-dot');
+      dot.setAttribute('aria-hidden','true');
+      const label=make('span','activities-timeline-label',formatDate(date,{day:'numeric',month:'short'}).replace('.',''));
+      item.append(dot,label);
+      item.addEventListener('click',()=>goTo(index));
+      timeline.appendChild(item);
+    });
+  }
+
   function positionCards(){
     const stage=$('activities-stage');
     const cards=[...stage.querySelectorAll('.activity-slide')];
@@ -116,6 +135,7 @@
       $('activities-counter').textContent='0 / 0';return;
     }
     yearEvents.forEach((event,index)=>stage.appendChild(createCard(event,index)));
+    renderTimeline();
     const upcoming=yearEvents.findIndex(event=>event.fecha_calendario>=dateKey(today()));
     activeIndex=upcoming>=0?upcoming:0;
     positionCards();

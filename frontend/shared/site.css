@@ -1922,3 +1922,20 @@ body.page-editor .detail-preview-main .event-info-card{width:100%;max-width:none
   .activities-carousel{padding:0 20px}
   .activities-mobile-arrow{width:32px;height:32px;margin-top:-16px}
 }
+
+
+/* Línea de tiempo de fechas ambientales */
+.activities-timeline{position:relative;display:flex;align-items:flex-start;gap:0;width:100%;max-width:1080px;margin:24px auto 8px;padding:0 12px 8px;overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:thin;scrollbar-color:#a2bf39 transparent}
+.activities-timeline:before{content:"";position:absolute;top:10px;left:20px;right:20px;height:2px;background:rgba(0,97,164,.18)}
+.activities-timeline-item{position:relative;z-index:1;display:flex;flex:0 0 72px;flex-direction:column;align-items:center;gap:8px;padding:0 3px;border:0;background:transparent;color:var(--credia-muted,#64737a);cursor:pointer}
+.activities-timeline-dot{width:11px;height:11px;border:2px solid #80d2f2;border-radius:50%;background:var(--credia-surface,#fff);box-shadow:0 0 0 4px var(--credia-bg,#fff);transition:transform .2s,background .2s,border-color .2s}
+.activities-timeline-label{font-size:.66rem;font-weight:600;line-height:1.2;text-align:center;white-space:nowrap}
+.activities-timeline-item.is-active{color:#0061a4}
+.activities-timeline-item.is-active .activities-timeline-dot{width:15px;height:15px;margin-top:-2px;border-color:#a2bf39;background:#a2bf39;transform:scale(1.08)}
+.activities-timeline-item:focus-visible{outline:2px solid #0061a4;outline-offset:4px;border-radius:8px}
+.theme-dark .activities-timeline:before{background:rgba(128,210,242,.25)}
+.theme-dark .activities-timeline-dot{background:#202d32;box-shadow:0 0 0 4px #151c25}
+.theme-dark .activities-timeline-item.is-active{color:#9bdcf2}
+@media(max-width:700px){.activities-timeline{margin:20px auto 4px;padding:0 5px 9px}.activities-timeline-item{flex-basis:62px}.activities-timeline-label{font-size:.62rem}.activities-timeline:before{left:13px;right:13px}}
+/* En móvil se conserva siempre el acceso a los detalles de cada actividad */
+@media(max-width:700px){.activity-slide-link{display:inline-flex!important;align-items:center;justify-content:center;min-height:38px;margin-top:12px;padding:0 16px}.activity-slide-description{display:none!important}}

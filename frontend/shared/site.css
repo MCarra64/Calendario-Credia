@@ -2306,3 +2306,44 @@ body.page-editor .detail-preview-main .event-info-card{width:100%;max-width:none
     box-shadow:none!important;
   }
 }
+
+
+/* Móvil: desplazamiento vertical nativo, sin captura de puntero */
+@media(max-width:767px){
+  html,body{
+    overflow-y:auto!important;
+    overscroll-behavior-y:auto;
+    -webkit-overflow-scrolling:touch;
+    touch-action:pan-y pinch-zoom;
+  }
+  body.bg-light-surface.flex,
+  body.bg-light-surface.flex>main,
+  body.bg-light-surface.flex>main>#portada{
+    touch-action:pan-y pinch-zoom;
+  }
+  body.bg-light-surface.flex>main{
+    overflow-x:clip;
+    overflow-y:visible!important;
+  }
+}
+
+/* Unión visual continua entre header y fecha destacada */
+@media(max-width:767px){
+  body.bg-light-surface>header.credia-shared-header{
+    border:0!important;
+    border-bottom:0!important;
+    box-shadow:none!important;
+    background:#151C25!important;
+    margin:0!important;
+  }
+  body.bg-light-surface>header.credia-shared-header:after{
+    display:none!important;
+    content:none!important;
+  }
+  body.bg-light-surface.flex>main>#portada.hero-feature{
+    top:0;
+    border-top:0!important;
+    margin-top:0!important;
+    background:#151C25!important;
+  }
+}

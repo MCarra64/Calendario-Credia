@@ -2996,3 +2996,27 @@ body.bg-light-surface.flex>main,body.bg-light-surface.flex>main>#actividades,bod
  :root.theme-dark body.bg-light-surface.flex .activities-timeline-dot{box-shadow:0 0 0 4px #101820!important}
 }
 @media(prefers-reduced-motion:reduce){body.bg-light-surface.flex>main,body.bg-light-surface.flex>main>#actividades,body.bg-light-surface.flex .activities-heading h2,body.bg-light-surface.flex .activities-heading p,body.bg-light-surface.flex .activities-controls button,body.bg-light-surface.flex .activities-timeline-item,body.bg-light-surface.flex .activities-timeline-dot{transition:none!important}}
+
+
+/* Portada móvil a ancho completo real: elimina las franjas laterales del hero */
+@media(max-width:767px){
+  body.bg-light-surface.flex>main>#portada.hero-feature{
+    width:100vw!important;
+    max-width:100vw!important;
+    min-width:100vw!important;
+    margin-left:calc(50% - 50vw)!important;
+    margin-right:calc(50% - 50vw)!important;
+    padding-left:22px!important;
+    padding-right:22px!important;
+    border-left:0!important;
+    border-right:0!important;
+    border-radius:0!important;
+    box-sizing:border-box!important;
+  }
+  body.bg-light-surface.flex>main>#portada.hero-feature>.hero-feature-image{
+    width:100%!important;
+    max-width:none!important;
+    left:0!important;
+    right:0!important;
+  }
+}

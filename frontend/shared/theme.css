@@ -500,3 +500,24 @@ html{scroll-behavior:smooth}
     border-bottom:1px solid rgba(255,255,255,.1)!important;
   }
 }
+
+
+/* Corrección definitiva del header móvil según el tema efectivo aplicado en <html>. */
+@media(max-width:767px){
+  html:not(.theme-dark) body.bg-light-surface.flex>header.credia-shared-header,
+  html:not(.theme-dark) body.bg-light-surface.flex>header.credia-shared-header.credia-reveal{
+    background-color:#f8faf8!important;
+    background-image:none!important;
+    color:#17232b!important;
+    border:0!important;
+    border-bottom:1px solid rgba(21,28,37,.08)!important;
+    box-shadow:0 5px 18px rgba(21,28,37,.045)!important;
+    -webkit-backdrop-filter:blur(18px) saturate(155%)!important;
+    backdrop-filter:blur(18px) saturate(155%)!important;
+  }
+  html:not(.theme-dark) body.bg-light-surface.flex>header.credia-shared-header .credia-header-title{color:#17232b!important}
+  html:not(.theme-dark) body.bg-light-surface.flex>header.credia-shared-header .credia-theme-toggle{color:#176ba9!important}
+  html.theme-dark body.bg-light-surface.flex>header.credia-shared-header{
+    background-color:#0c141b!important;color:#f5f8f7!important;
+  }
+}

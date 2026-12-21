@@ -470,3 +470,33 @@ html{scroll-behavior:smooth}
   .credia-theme-toggle.credia-theme-toggle-icon{width:42px!important;height:42px!important;min-width:42px!important;min-height:42px!important}
   .credia-theme-toggle.credia-theme-toggle-icon svg,.credia-theme-icon-stack,.credia-theme-icon-stack svg{width:26px!important;height:26px!important}
 }
+
+
+/* Header público en móvil: el tema claro también debe aclarar la barra completa */
+@media(max-width:767px){
+  :root:not(.theme-dark) body.bg-light-surface.flex>header.credia-shared-header{
+    background:rgba(248,250,248,.94)!important;
+    color:#17232b!important;
+    border:0!important;
+    border-bottom:1px solid rgba(21,28,37,.08)!important;
+    box-shadow:0 5px 18px rgba(21,28,37,.045)!important;
+    -webkit-backdrop-filter:blur(18px) saturate(155%)!important;
+    backdrop-filter:blur(18px) saturate(155%)!important;
+  }
+  :root:not(.theme-dark) body.bg-light-surface.flex>header.credia-shared-header .credia-header-title{
+    color:#17232b!important;
+  }
+  :root:not(.theme-dark) body.bg-light-surface.flex>header.credia-shared-header .credia-theme-toggle.credia-theme-toggle-icon{
+    color:#176ba9!important;
+    background:rgba(43,136,217,.07)!important;
+    border-color:rgba(23,107,169,.2)!important;
+  }
+  :root:not(.theme-dark) body.bg-light-surface.flex>header.credia-shared-header .credia-theme-toggle.credia-theme-toggle-icon svg{
+    color:#176ba9!important;stroke:#176ba9!important;
+  }
+  :root.theme-dark body.bg-light-surface.flex>header.credia-shared-header{
+    background:rgba(12,20,27,.94)!important;
+    color:#f5f8f7!important;
+    border-bottom:1px solid rgba(255,255,255,.1)!important;
+  }
+}

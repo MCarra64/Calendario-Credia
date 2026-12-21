@@ -203,3 +203,21 @@ html{scroll-behavior:smooth}
  .credia-admin-brand .credia-logo{height:40px;max-width:135px}
 }
 @media(max-width:390px){.credia-header-title{font-size:.75rem}.credia-header-right{gap:7px}.credia-logo{max-width:34vw}}
+
+/* El control de tema queda como icono independiente, sin fondo de tarjeta */
+.credia-theme-toggle-icon{
+  background:transparent!important;
+  border:0!important;
+  box-shadow:none!important;
+  outline-offset:4px;
+}
+:root:not(.theme-dark) .credia-theme-toggle-icon,
+:root.theme-dark .credia-theme-toggle-icon{
+  background:transparent!important;
+  border-color:transparent!important;
+}
+:root:not(.theme-dark) .credia-theme-toggle-icon:hover,
+:root.theme-dark .credia-theme-toggle-icon:hover{
+  background:transparent!important;
+  opacity:.72;
+}

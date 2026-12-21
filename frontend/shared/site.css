@@ -2254,3 +2254,31 @@ body.page-editor .detail-preview-main .event-info-card{width:100%;max-width:none
     display:none!important;
   }
 }
+
+
+/* Portada a sangre en móviles: integrada con el header y sin esquinas redondeadas */
+@media(max-width:767px){
+  #portada.hero-feature{
+    width:100%;
+    margin:0!important;
+    border-radius:0!important;
+    border-top-left-radius:0!important;
+    border-top-right-radius:0!important;
+    border-bottom-left-radius:0!important;
+    border-bottom-right-radius:0!important;
+  }
+}
+
+/* Gestos del carrusel: desplazamiento táctil natural y sin selección accidental */
+@media(max-width:700px){
+  #activities-carousel{
+    touch-action:pan-y pinch-zoom;
+    -webkit-user-select:none;
+    user-select:none;
+  }
+  #activities-carousel .activity-slide-image,
+  #activities-carousel .activity-slide-image img{
+    -webkit-user-drag:none;
+    user-select:none;
+  }
+}

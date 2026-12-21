@@ -113,6 +113,17 @@
         }
       }
     });
+    const timeline=$('activities-timeline');
+    if(timeline){
+      timeline.querySelectorAll('.activities-timeline-item').forEach((item,index)=>{
+        const active=index===activeIndex;
+        item.classList.toggle('is-active',active);
+        if(active)item.setAttribute('aria-current','step');
+        else item.removeAttribute('aria-current');
+      });
+      const activeItem=timeline.querySelector('.activities-timeline-item.is-active');
+      if(activeItem)activeItem.scrollIntoView({block:'nearest',inline:'nearest',behavior:'smooth'});
+    }
     const prev=$('activities-prev'),next=$('activities-next');
     const prevMobile=$('activities-prev-mobile'),nextMobile=$('activities-next-mobile');
     if(prev)prev.disabled=total<2;

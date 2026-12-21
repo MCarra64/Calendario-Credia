@@ -186,20 +186,16 @@
       if(event.key==='ArrowRight'){event.preventDefault();goTo(activeIndex+1);}
     });
     carousel.addEventListener('pointerdown',event=>{
-      if(!event.isPrimary||event.target.closest('a,button'))return;
+      if(!event.isPrimary||event.pointerType==='mouse'||event.target.closest('a,button'))return;
       pointerStart={x:event.clientX,y:event.clientY,pointerId:event.pointerId};
-      if(carousel.setPointerCapture){
-        try{carousel.setPointerCapture(event.pointerId);}catch(_){}
-      }
-    });
+    },{passive:true});
     carousel.addEventListener('pointerup',event=>{
       if(!pointerStart||pointerStart.pointerId!==event.pointerId)return;
       const dx=event.clientX-pointerStart.x,dy=event.clientY-pointerStart.y;
-      if(Math.abs(dx)>38&&Math.abs(dx)>Math.abs(dy)*1.15)goTo(activeIndex+(dx<0?1:-1));
+      if(Math.abs(dx)>42&&Math.abs(dx)>Math.abs(dy)*1.25)goTo(activeIndex+(dx<0?1:-1));
       pointerStart=null;
-    });
-    carousel.addEventListener('pointercancel',()=>{pointerStart=null;});
-    carousel.addEventListener('lostpointercapture',()=>{pointerStart=null;});
+    },{passive:true});
+    carousel.addEventListener('pointercancel',()=>{pointerStart=null;},{passive:true});
   }
 
   function initScrollReveal(){

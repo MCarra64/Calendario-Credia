@@ -1939,3 +1939,11 @@ body.page-editor .detail-preview-main .event-info-card{width:100%;max-width:none
 @media(max-width:700px){.activities-timeline{margin:20px auto 4px;padding:0 5px 9px}.activities-timeline-item{flex-basis:62px}.activities-timeline-label{font-size:.62rem}.activities-timeline:before{left:13px;right:13px}}
 /* En móvil se conserva siempre el acceso a los detalles de cada actividad */
 @media(max-width:700px){.activity-slide-link{display:inline-flex!important;align-items:center;justify-content:center;min-height:38px;margin-top:12px;padding:0 16px}.activity-slide-description{display:none!important}}
+
+/* Resaltar claramente el punto correspondiente a la tarjeta activa */
+.activities-timeline-item{min-height:58px;border-radius:12px;transition:background .2s ease,color .2s ease,transform .2s ease}
+.activities-timeline-item.is-active{background:rgba(162,191,57,.16);color:#315000;font-weight:800;transform:translateY(-2px)}
+.activities-timeline-item.is-active .activities-timeline-label{font-weight:800;color:inherit}
+.activities-timeline-item.is-active .activities-timeline-dot{width:17px;height:17px;margin-top:-3px;border:3px solid #fff;background:#a2bf39;box-shadow:0 0 0 3px #a2bf39,0 0 0 7px rgba(162,191,57,.18);transform:scale(1.08)}
+.theme-dark .activities-timeline-item.is-active{background:rgba(162,191,57,.2);color:#d5ef8a}
+.theme-dark .activities-timeline-item.is-active .activities-timeline-dot{border-color:#151c25;background:#a2bf39;box-shadow:0 0 0 3px #a2bf39,0 0 0 7px rgba(162,191,57,.2)}

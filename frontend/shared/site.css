@@ -1820,3 +1820,74 @@ body.page-editor .detail-preview-main .event-info-card{width:100%;max-width:none
 @media(prefers-reduced-motion:reduce){
   .activity-slide,.activity-slide-image img,.activities-controls button{transition:none!important}
 }
+
+
+/* Carrusel móvil ligero: una sola tarjeta visible, sin perspectiva ni filtros */
+@media(max-width:700px){
+  .activities-carousel{
+    height:340px;
+    perspective:none;
+    overflow:hidden;
+    touch-action:pan-y;
+  }
+  .activities-stage{transform:none;transform-style:flat}
+  .activity-slide{
+    width:min(100%,420px);
+    height:316px;
+    border:1px solid rgba(255,255,255,.12);
+    border-radius:18px;
+    box-shadow:0 8px 22px rgba(13,31,39,.12);
+    transform:translate(-50%,-50%);
+    transform-style:flat;
+    filter:none!important;
+    opacity:1;
+    will-change:auto;
+    transition:opacity .2s ease;
+  }
+  .activity-slide[data-position]:not([data-position="0"]){display:none!important}
+  .activity-slide[data-position="0"]{
+    transform:translate(-50%,-50%);
+    box-shadow:0 8px 22px rgba(13,31,39,.12);
+  }
+  .activity-slide-image{
+    inset:0 0 auto;
+    height:46%;
+  }
+  .activity-slide-image img{transition:none}
+  .activity-slide[data-position="0"]:hover .activity-slide-image img{transform:none}
+  .activity-slide-shade{display:none}
+  .activity-slide-content{
+    display:flex;
+    flex-direction:column;
+    align-items:flex-start;
+    justify-content:center;
+    min-height:54%;
+    margin-top:auto;
+    padding:18px 20px;
+    background:#172b34;
+    transform:none!important;
+  }
+  .activity-slide-date{margin-bottom:7px;font-size:.68rem}
+  .activity-slide-title{font-size:clamp(1.25rem,5.8vw,1.65rem);line-height:1.14}
+  .activity-slide-description{
+    display:-webkit-box;
+    margin-top:7px;
+    font-size:.76rem;
+    line-height:1.4;
+    -webkit-line-clamp:2;
+  }
+  .activity-slide-link{
+    min-height:38px;
+    margin-top:11px;
+    padding:0 16px;
+    backdrop-filter:none;
+    background:rgba(255,255,255,.08);
+  }
+  .activity-placeholder-day{font-size:5rem}
+  .activity-placeholder-month{margin-top:7px;font-size:.72rem}
+}
+@media(max-width:390px){
+  .activities-carousel{height:326px}
+  .activity-slide{height:302px}
+  .activity-slide-content{padding:15px 17px}
+}

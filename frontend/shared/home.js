@@ -52,7 +52,7 @@
     card.dataset.index=String(index);
     const image=make('div','activity-slide-image');
     if(event.portada_url){
-      const img=make('img','');img.src=event.portada_url;img.alt=event.portada_alt||event.titulo;img.loading=index<3?'eager':'lazy';img.decoding='async';image.appendChild(img);
+      const img=make('img','');img.loading='lazy';img.decoding='async';img.alt=event.portada_alt||event.titulo;img.src=event.portada_url;image.appendChild(img);
     }else{
       image.classList.add('activity-slide-placeholder');
       image.appendChild(make('span','activity-placeholder-day',String(parseDate(event.fecha_calendario).getDate())));
@@ -78,9 +78,20 @@
       let offset=index-activeIndex;
       if(offset>total/2)offset-=total;
       if(offset< -total/2)offset+=total;
+      const visible=Math.abs(offset)<=2;
       card.dataset.position=String(offset);
-      card.setAttribute('aria-hidden',String(Math.abs(offset)>2));
-      card.inert=Math.abs(offset)>2;
+      card.style.display=visible?'flex':'none';
+      card.setAttribute('aria-hidden',String(!visible));
+      card.inert=!visible;
+      const image=card.querySelector('img');
+      if(image){
+        image.loading=Math.abs(offset)===0?'eager':'lazy';
+        if(!visible)image.removeAttribute('src');
+        else if(!image.getAttribute('src')){
+          const event=yearEvents[index];
+          if(event&&event.portada_url)image.src=event.portada_url;
+        }
+      }
     });
     const prev=$('activities-prev'),next=$('activities-next');
     if(prev)prev.disabled=total<2;

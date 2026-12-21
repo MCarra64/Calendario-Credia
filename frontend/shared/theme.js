@@ -38,9 +38,14 @@
     footer.className='credia-footer';
     footer.innerHTML=
       '<div class="credia-footer-grid">'+
-        '<div class="credia-footer-brand"><strong>CREDIA</strong><p>Centro Regional de Documentación e Interpretación Ambiental · La Ceiba, Atlántida, Honduras.</p></div>'+
+        '<div class="credia-footer-brand"><strong>CREDIA</strong><p>Centro Regional de Documentación e Interpretación Ambiental · La Ceiba, Atlántida, Honduras.</p><a class="credia-footer-map" href="https://maps.app.goo.gl/B2XG6MuYPaXdRALHA" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"></path><circle cx="12" cy="10" r="2.5"></circle></svg><span>Ver ubicación en Google Maps</span></a></div>'+
         '<div><h2>Explora</h2><ul><li><a href="index.html">Inicio</a></li><li><a href="calendario.html">Calendario ambiental</a></li><li><a href="https://credia.hn/es" target="_blank" rel="noopener noreferrer">Sitio institucional</a></li></ul></div>'+
-      '</div><div class="credia-footer-bottom"><span>© '+new Date().getFullYear()+' CREDIA · Calendario Ambiental</span><button type="button" class="credia-theme-toggle credia-theme-toggle-icon" data-theme-toggle aria-label="Cambiar tema" title="Tema del sistema"><svg data-theme-icon viewBox="0 0 24 24" aria-hidden="true"></svg></button></div>';
+        '<div class="credia-footer-social"><h2>Síguenos</h2><div class="credia-social-links">'+
+          '<a href="https://www.facebook.com/crediahonduras" target="_blank" rel="noopener noreferrer" aria-label="Facebook CREDIA" title="Facebook"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 8h3V4h-3c-3 0-5 2-5 5v2H6v4h3v5h4v-5h3l1-4h-4V9c0-.7.3-1 1-1Z"></path></svg></a>'+
+          '<a href="https://www.instagram.com/crediahn_/" target="_blank" rel="noopener noreferrer" aria-label="Instagram CREDIA" title="Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"></rect><circle cx="12" cy="12" r="4"></circle><circle cx="18" cy="6" r="1" class="credia-social-fill"></circle></svg></a>'+
+          '<a href="https://www.youtube.com/@CrediaSocial" target="_blank" rel="noopener noreferrer" aria-label="YouTube CREDIA" title="YouTube"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 12s0-4-1-5-9-1-9-1-8 0-9 1-1 5-1 5 0 4 1 5 9 1 9 1 8 0 9-1 1-5 1-5Z"></path><path d="m10 9 5 3-5 3Z" class="credia-social-play"></path></svg></a>'+
+        '</div></div>'+
+      '</div><div class="credia-footer-bottom"><span>© '+new Date().getFullYear()+' CREDIA · Calendario Ambiental</span><button type="button" class="credia-theme-toggle credia-theme-toggle-icon" data-theme-toggle aria-label="Cambiar tema" title="Tema del sistema"><svg data-theme-icon viewBox="0 0 24 24" aria-hidden="true"></svg></button></div>'
   }
   function initAnimations(){
     const reduceMotion=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;

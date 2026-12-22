@@ -14,6 +14,8 @@ import { pool, checkDatabaseConnection } from './config/database.js';
 import { authenticate, requireRoles } from './middleware/auth.js';
 import { saveEvent, getEventById, listAdminEvents, listPublicCalendar, getCatalogs, updatePublication, mediaUrl, ensureCardPresentationSchema } from './services/events.js';
 
+import { listUsers, createUser, setUserActive } from './services/users.js';
+
 const cloudinaryEnabled = env.cloudinary.enabled;
 if (cloudinaryEnabled) {
   cloudinary.config({
@@ -81,7 +83,20 @@ app.get('/api/admin/events', asyncRoute(async (req, res) => {
   const limit = Math.min(100, Math.max(1, Number.parseInt(req.query.limit || '20', 10)));
   const search = String(req.query.search || '').slice(0, 100);
   const estado = ['BORRADOR', 'PUBLICADO', 'ARCHIVADO'].includes(req.query.estado) ? req.query.estado : '';
-  res.json(await listAdminEvents({ page, limit, search, estado }));
+  const categoria = /^\d{1,5}$/.test(String(req.query.categoria || '')) ? Number(req.query.categoria) : '';
+  const desde = String(req.query.desde || '');
+  const hasta = String(req.query.hasta || '');
+  const orden = String(req.query.orden || '');
+  res.json(await listAdminEvents({ page, limit, search, estado, categoria, desde, hasta, orden }));
+}));
+app.get('/api/admin/users', requireRoles('ADMINISTRADOR'), asyncRoute(async (_req,res) => {
+  res.json({ data: await listUsers() });
+}));
+app.post('/api/admin/users', requireRoles('ADMINISTRADOR'), asyncRoute(async (req,res) => {
+  res.status(201).json({ data: await createUser(req.body) });
+}));
+app.patch('/api/admin/users/:id', requireRoles('ADMINISTRADOR'), asyncRoute(async (req,res) => {
+  res.json({ data: await setUserActive(Number(req.params.id),req.body?.activo,req.user.usuario_id) });
 }));
 app.post('/api/admin/events', asyncRoute(async (req, res) => {
   const data = await saveEvent(req.body, req.user.usuario_id);

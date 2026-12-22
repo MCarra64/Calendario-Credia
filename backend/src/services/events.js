@@ -180,22 +180,51 @@ export async function getEventById(eventId, includeDrafts = false) {
   return event;
 }
 
-export async function listAdminEvents({ page = 1, limit = 20, search = '', estado = '' }) {
+// Una fecha aislada equivale a un rango de un día. Las recurrencias anuales
+// se comprueban por año para respetar sus límites y los años bisiestos.
+export function adminDateFilter(desde = '', hasta = '') {
+  if (!desde && !hasta) return { sql: '', params: [] };
+  desde ||= hasta;
+  hasta ||= desde;
+  const valid = (value) => /^\d{4}-\d{2}-\d{2}$/.test(value) &&
+    Number(value.slice(0,4)) >= 1000 &&
+    !Number.isNaN(Date.parse(value + 'T00:00:00Z')) &&
+    new Date(value + 'T00:00:00Z').toISOString().slice(0,10) === value;
+  if (!valid(desde) || !valid(hasta) || desde > hasta) throw fail('Selecciona un intervalo de fechas válido.');
+  const first = Number(desde.slice(0,4)), last = Number(hasta.slice(0,4));
+  if (last - first > 10) throw fail('El intervalo no puede abarcar más de 11 años calendario.');
+  const annual = [], params = [desde,hasta];
+  const md = (v) => Number(v.slice(5).replace('-', ''));
+  for (let year = first; year <= last; year++) {
+    const leap = year % 4 === 0 && (year % 100 !== 0 || year % 400 === 0);
+    annual.push('((f.anio_inicio IS NULL OR f.anio_inicio<=?) AND (f.anio_fin IS NULL OR f.anio_fin>=?) AND (f.mes*100+f.dia) BETWEEN ? AND ?' + (leap ? '' : ' AND NOT (f.mes=2 AND f.dia=29)') + ')');
+    params.push(year, year, year === first ? md(desde) : 101, year === last ? md(hasta) : 1231);
+  }
+  return { sql: "EXISTS (SELECT 1 FROM evento_fechas f WHERE f.evento_id=e.evento_id AND ((f.tipo_recurrencia='UNICA' AND f.fecha_unica BETWEEN ? AND ?) OR (f.tipo_recurrencia='ANUAL' AND (" + annual.join(' OR ') + '))))', params };
+}
+
+export async function listAdminEvents({ page = 1, limit = 20, search = '', estado = '', categoria = '', desde = '', hasta = '', orden = '' }) {
   // TiDB puede rechazar LIMIT/OFFSET como parámetros preparados; se interpolan
   // únicamente enteros normalizados y acotados para evitar inyección SQL.
-  const safePage = Math.max(1, Math.trunc(Number(page) || 1));
+  const safePage = Math.min(1000000, Math.max(1, Math.trunc(Number(page) || 1)));
   const safeLimit = Math.min(100, Math.max(1, Math.trunc(Number(limit) || 20)));
   const offset = (safePage - 1) * safeLimit;
   const conditions = ['1=1'];
   const params = [];
   if (search) { conditions.push('(e.titulo LIKE ? OR e.etiqueta LIKE ?)'); params.push('%' + search + '%', '%' + search + '%'); }
   if (estado) { conditions.push('ep.codigo=?'); params.push(estado); }
+  if (categoria) { conditions.push('e.categoria_id=?'); params.push(categoria); }
+  const date = adminDateFilter(desde, hasta);
+  if (date.sql) { conditions.push(date.sql); params.push(...date.params); }
+  const sort = { nombre_asc: 'e.titulo ASC', nombre_desc: 'e.titulo DESC', antiguos: 'e.actualizado_en ASC' };
+  const orderBy = Object.hasOwn(sort, orden) ? sort[orden] : 'e.actualizado_en DESC';
   const where = conditions.join(' AND ');
   const [count] = await pool.execute('SELECT COUNT(*) AS total FROM eventos e JOIN estados_publicacion ep ON ep.estado_id=e.estado_id WHERE ' + where, params);
+  const [summary] = await pool.query('SELECT ep.codigo, COUNT(e.evento_id) AS total FROM estados_publicacion ep LEFT JOIN eventos e ON e.estado_id=ep.estado_id GROUP BY ep.codigo');
   const [rows] = await pool.execute(
     'SELECT e.evento_id,e.titulo,e.etiqueta,e.slug,e.ubicacion,e.creado_en,e.actualizado_en,e.publicado_en,c.nombre AS categoria,ep.codigo AS estado_codigo,ep.nombre AS estado,m.ruta_archivo AS portada_ruta ' +
     'FROM eventos e JOIN categorias_evento c ON c.categoria_id=e.categoria_id JOIN estados_publicacion ep ON ep.estado_id=e.estado_id LEFT JOIN medios m ON m.media_id=e.portada_media_id ' +
-    'WHERE ' + where + ' ORDER BY e.actualizado_en DESC LIMIT ' + safeLimit + ' OFFSET ' + offset, params
+    'WHERE ' + where + ' ORDER BY ' + orderBy + ', e.evento_id DESC LIMIT ' + safeLimit + ' OFFSET ' + offset, params
   );
   const ids = rows.map((r) => r.evento_id);
   const map = new Map(ids.map((id) => [String(id), []]));
@@ -206,6 +235,7 @@ export async function listAdminEvents({ page = 1, limit = 20, search = '', estad
   }
   return {
     data: rows.map((r) => ({ ...r, portada_url: mediaUrl(r.portada_ruta), portada_ruta: undefined, fechas: map.get(String(r.evento_id)) || [] })),
+    resumen: Object.fromEntries(summary.map(r => [r.codigo, Number(r.total)])),
     pagination: { page: safePage, limit: safeLimit, total: count[0].total, pages: Math.ceil(count[0].total / safeLimit) }
   };
 }

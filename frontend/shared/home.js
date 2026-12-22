@@ -3,7 +3,12 @@
   if (!api) return;
   const $ = id => document.getElementById(id);
   const pad = n => String(n).padStart(2, '0');
-  const today = () => { const d = new Date(); return new Date(d.getFullYear(), d.getMonth(), d.getDate()); };
+  // El calendario sigue el día civil de Honduras, incluso para visitantes de otra zona horaria.
+  const localDate = new Intl.DateTimeFormat('en-CA',{timeZone:'America/Tegucigalpa',year:'numeric',month:'2-digit',day:'2-digit'});
+  const today = () => {
+    const parts=Object.fromEntries(localDate.formatToParts(new Date()).map(({type,value})=>[type,value]));
+    return new Date(Number(parts.year),Number(parts.month)-1,Number(parts.day));
+  };
   const dateKey = d => d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate());
   const parseDate = value => { const [y,m,d] = String(value).slice(0,10).split('-').map(Number); return new Date(y,m-1,d); };
   const formatDate = (date, options) => date.toLocaleDateString('es-HN', options);
@@ -12,7 +17,19 @@
   const make = (tag, cls, text) => { const el=document.createElement(tag); if(cls)el.className=cls; if(text!==undefined)el.textContent=text; return el; };
   let yearEvents = [], activeIndex = 0, pointerStart = null, userNavigatedTimeline = false;
 
-  function setFeaturedEvent(event) {
+  const todayPhraseIndex=Math.floor(Math.random()*3);
+  function setFeaturedKicker(event,start){
+    const kicker=document.querySelector('.hero-date-kicker span:last-child');
+    if(!kicker)return;
+    const isToday=event && event.fecha_calendario===dateKey(start);
+    const phrases=event?.categoria==='Actividad CREDIA'
+      ? ['Actividad de hoy','Hoy en CREDIA','Fecha de hoy']
+      : ['Celebración de hoy','Hoy en el calendario','Fecha de hoy'];
+    kicker.textContent=isToday?phrases[todayPhraseIndex]:'Siguiente fecha ambiental';
+  }
+
+  function setFeaturedEvent(event,start=today()) {
+    setFeaturedKicker(event,start);
     const date=parseDate(event.fecha_calendario);
     $('hero-dia-gigante').textContent=String(date.getDate());
     $('hero-anio').textContent=String(date.getFullYear());
@@ -30,6 +47,7 @@
   }
 
   function setFeaturedFallback(){
+    setFeaturedKicker(null,today());
     $('hero-titulo').textContent='Próximamente en CREDIA';
     $('hero-introduccion').textContent='Estamos preparando nuevas fechas y actividades. Explora las próximas publicaciones.';
     $('hero-cta').href='#actividades';
@@ -114,10 +132,12 @@
         else item.removeAttribute('aria-current');
       });
       const activeItem=timeline.querySelector('.activities-timeline-item.is-active');
-      // Solo desplazar la línea de tiempo horizontalmente cuando el usuario navega;
-      // la selección inicial no debe mover la página completa.
-      if(activeItem && window.matchMedia('(max-width:700px)').matches && userNavigatedTimeline){
-        activeItem.scrollIntoView({block:'nearest',inline:'center',behavior:'smooth'});
+      // Desplazar solo el contenedor horizontal, nunca toda la página.
+      if(activeItem && userNavigatedTimeline && timeline.scrollWidth>timeline.clientWidth){
+        const bounds=timeline.getBoundingClientRect(), itemBounds=activeItem.getBoundingClientRect();
+        const left=timeline.scrollLeft+itemBounds.left-bounds.left-(timeline.clientWidth-itemBounds.width)/2;
+        const reduceMotion=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        timeline.scrollTo({left,behavior:reduceMotion?'instant':'smooth'});
       }
     }
     const prev=$('activities-prev'),next=$('activities-next');
@@ -136,7 +156,7 @@
     positionCards();
   }
 
-  function renderCarousel(){
+  function renderCarousel(selectedKey=null){
     const stage=$('activities-stage');stage.replaceChildren();
     if(!yearEvents.length){
       stage.appendChild(make('p','activities-empty','Todavía no hay fechas ambientales publicadas. Vuelve pronto para descubrir nuevas actividades.'));
@@ -144,8 +164,9 @@
     }
     yearEvents.forEach((event,index)=>stage.appendChild(createCard(event,index)));
     renderTimeline();
+    const selected=selectedKey===null?-1:yearEvents.findIndex(event=>event.slug+'|'+event.fecha_calendario===selectedKey);
     const upcoming=yearEvents.findIndex(event=>event.fecha_calendario>=dateKey(today()));
-    activeIndex=upcoming>=0?upcoming:0;
+    activeIndex=selected>=0?selected:upcoming>=0?upcoming:0;
     positionCards();
   }
 
@@ -171,17 +192,60 @@
     const firstResult=await requestMonth(months[0]);
     yearEvents=prepareEvents([firstResult],start);
     renderCarousel();
-    if(yearEvents.length)setFeaturedEvent(yearEvents[0]);
+    if(yearEvents.length)setFeaturedEvent(yearEvents.find(event=>event.fecha_calendario===dateKey(start))||yearEvents[0],start);
     else setFeaturedFallback();
 
     const remaining=await Promise.all(months.slice(1).map(requestMonth));
+    const selected=userNavigatedTimeline?yearEvents[activeIndex]:null;
+    const selectedKey=selected?selected.slug+'|'+selected.fecha_calendario:null;
     yearEvents=prepareEvents([firstResult,...remaining],start);
-    renderCarousel();
-    if(yearEvents.length)setFeaturedEvent(yearEvents[0]);
+    renderCarousel(selectedKey);
+    if(yearEvents.length)setFeaturedEvent(yearEvents.find(event=>event.fecha_calendario===dateKey(start))||yearEvents[0],start);
     else setFeaturedFallback();
   }
 
+  function initTimelineDrag(){
+    const timeline=$('activities-timeline');
+    if(!timeline)return;
+    let drag=null, suppressClick=false;
+    timeline.addEventListener('pointerdown',event=>{
+      if(event.pointerType!=='mouse'||event.button!==0||!event.target.closest('.activities-timeline-item')||timeline.scrollWidth<=timeline.clientWidth)return;
+      suppressClick=false;
+      drag={id:event.pointerId,x:event.clientX,left:timeline.scrollLeft,moved:false};
+    });
+    timeline.addEventListener('pointermove',event=>{
+      if(!drag||drag.id!==event.pointerId)return;
+      if(!event.buttons){drag=null;return;}
+      const dx=event.clientX-drag.x;
+      if(!drag.moved&&Math.abs(dx)<6)return;
+      if(!drag.moved){
+        drag.moved=true;
+        timeline.setPointerCapture(event.pointerId);
+        timeline.classList.add('is-dragging');
+      }
+      timeline.scrollLeft=drag.left-dx;
+      event.preventDefault();
+    });
+    const stopDrag=event=>{
+      if(!drag||drag.id!==event.pointerId)return;
+      suppressClick=drag.moved;
+      drag=null;
+      timeline.classList.remove('is-dragging');
+      if(timeline.hasPointerCapture(event.pointerId))timeline.releasePointerCapture(event.pointerId);
+    };
+    timeline.addEventListener('pointerup',stopDrag);
+    timeline.addEventListener('pointercancel',stopDrag);
+    timeline.addEventListener('lostpointercapture',stopDrag);
+    timeline.addEventListener('click',event=>{
+      if(!suppressClick||event.detail===0)return;
+      suppressClick=false;
+      event.preventDefault();
+      event.stopPropagation();
+    },true);
+  }
+
   function initCarousel(){
+    initTimelineDrag();
     $('activities-prev').addEventListener('click',()=>goTo(activeIndex-1));
     $('activities-next').addEventListener('click',()=>goTo(activeIndex+1));
     $('activities-prev-mobile').addEventListener('click',()=>goTo(activeIndex-1));

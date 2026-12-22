@@ -138,7 +138,7 @@
           choices.appendChild(button);
         });
         group.appendChild(choices);
-        if(key==='tamano') group.appendChild(make('small','editor-muted','Combina 7/12 con 5/12 o dos mitades consecutivas. Una tarjeta sin pareja ocupa toda la fila.'));
+        if(key==='tamano') group.appendChild(make('small','editor-muted','Combina 7/12 con 5/12 o dos mitades consecutivas. Cada tarjeta conserva el ancho elegido.'));
         appearance.appendChild(group);
       });
       panel.appendChild(appearance); cardList.appendChild(panel);

@@ -282,8 +282,11 @@ CREATE TABLE IF NOT EXISTS tarjetas_evento (
   forma            ENUM('rounded', 'capsule', 'oval', 'editorial')
                    NOT NULL DEFAULT 'rounded',
   tamano           ENUM('full', '7', '6', '5') NOT NULL DEFAULT 'full',
-  color            ENUM('ink', 'azul', 'celeste-soft', 'celeste', 'verde', 'verde-soft', 'gris')
+  color            ENUM('ink', 'azul', 'celeste-soft', 'celeste', 'verde', 'verde-soft', 'gris', 'verde-oliva', 'azul-soft')
                    NOT NULL DEFAULT 'gris',
+  etiqueta         VARCHAR(80) NULL,
+  icono            VARCHAR(24) NOT NULL DEFAULT 'auto',
+  decoracion       VARCHAR(16) NOT NULL DEFAULT 'organica',
   activo           BOOLEAN NOT NULL DEFAULT TRUE,
   creado_en        DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
   actualizado_en   DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP

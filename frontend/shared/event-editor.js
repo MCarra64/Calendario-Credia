@@ -67,7 +67,7 @@
   const input = (value, type = 'text', placeholder = '') => { const node = document.createElement('input'); node.className = 'input-control'; node.type = type; node.value = value ?? ''; node.placeholder = placeholder; return node; };
   const textarea = (value, placeholder = '') => { const node = document.createElement('textarea'); node.className = 'input-control'; node.rows = 3; node.value = value ?? ''; node.placeholder = placeholder; return node; };
   const field = (labelText, control) => { const label = make('label', 'flex flex-col gap-2 text-xs font-semibold text-light-on-surface-variant', labelText); label.appendChild(control); return label; };
-  const {colors:colorOptions,shapes:shapeOptions,sizes:sizeOptions,heights:heightOptions,alignments:alignmentOptions,decorations:decorationOptions,icons:iconOptions,defaults:cardDefaults,createIcon} = window.CrediaEventCards;
+  const {colors:colorOptions,shapes:shapeOptions,sizes:sizeOptions,widgetSizes:widgetSizeOptions,widgetColors:widgetColorOptions,widgetStyles:widgetStyleOptions,motifs:motifOptions,createMotif,widgetMotif,heights:heightOptions,alignments:alignmentOptions,decorations:decorationOptions,icons:iconOptions,defaults:cardDefaults,createIcon} = window.CrediaEventCards;
 
   function showMessage(text, error = false) { message.textContent = text; message.className = 'notice mb-6 ' + (error ? 'notice-error' : 'notice-success'); message.hidden = false; }
   async function guard() { if (!api.getToken()) { window.location.href = 'login.html'; return false; } try { await api.me(); return true; } catch { api.clearToken(); window.location.href = 'login.html'; return false; } }
@@ -86,12 +86,12 @@
   }
   function cardPayload() {
     return cards.map((card, index) => {
-      const result = { tipo: card.tipo, titulo: card.titulo.trim(), contenido: card.contenido || null, valor_destacado: card.valor_destacado || null, media_id: card.media_id || null, texto_alternativo: card.texto_alternativo || null, texto_boton: card.texto_boton || null, orden: index + 1, forma: card.forma || 'rounded', tamano: card.tamano || 'full', alto: Number(card.alto || 1), alineacion: card.alineacion || 'auto', color: card.color || 'gris', etiqueta: card.etiqueta?.trim() || null, icono: card.icono || 'auto', decoracion: card.decoracion || 'organica', activo: card.activo !== false };
+      const result = { tipo: card.tipo, titulo: card.tipo==='DECORACION'?widgetMotif(card.motivo).label:card.titulo.trim(), contenido: card.tipo==='DECORACION'?null:card.contenido || null, valor_destacado: card.valor_destacado || null, media_id: card.media_id || null, texto_alternativo: card.texto_alternativo || null, texto_boton: card.texto_boton || null, orden: index + 1, forma: card.forma || 'rounded', tamano: card.tamano || 'full', alto: Number(card.alto || 1), alineacion: card.alineacion || 'auto', color: card.color || 'gris', etiqueta: card.etiqueta?.trim() || null, icono: card.icono || 'auto', decoracion: card.decoracion || 'organica', motivo: card.tipo==='DECORACION'?widgetMotif(card.motivo).value:null, giro: Number(card.giro ?? 0), escala: Number(card.escala ?? 100), estilo_widget: card.estilo_widget || 'duotono', activo: card.activo !== false };
       if (card.tipo === 'LISTA') result.items = (card.items || []).map((item, i) => ({ orden: i + 1, contenido: item.contenido }));
       return result;
     });
   }
-  function addCard(type, data = {}) { cards.push({ localId: cardSequence++, tipo: type, titulo: data.titulo || ({ TEXTO: 'Información de la actividad', IMAGEN: 'Imagen de la actividad', CIFRA: 'Dato destacado', LISTA: 'Agenda de actividades', DETALLE: 'Información complementaria', ACCION: 'Actividad' }[type] || 'Tarjeta'), contenido: data.contenido || '', valor_destacado: data.valor_destacado || '', media_id: data.media_id || null, media_url: data.media_url || '', texto_alternativo: data.texto_alternativo || '', texto_boton: data.texto_boton || 'Ver actividad', items: (data.items || []).map(item => ({ contenido: item.contenido })), forma: data.forma || 'rounded', tamano: data.tamano || cardDefaults[type]?.tamano || 'full', alto: String(data.alto || 1), alineacion: data.alineacion || 'auto', color: data.color || cardDefaults[type]?.color || 'gris', etiqueta: data.etiqueta || '', icono: data.icono || 'auto', decoracion: data.decoracion || 'organica', activo: data.activo !== false }); renderCards(); renderPreview(); }
+  function addCard(type, data = {}) { cards.push({ localId: cardSequence++, tipo: type, titulo: data.titulo || ({ TEXTO: 'Información de la actividad', IMAGEN: 'Imagen de la actividad', CIFRA: 'Dato destacado', LISTA: 'Agenda de actividades', DETALLE: 'Información complementaria', ACCION: 'Actividad', DECORACION: 'Sol' }[type] || 'Tarjeta'), contenido: data.contenido || '', valor_destacado: data.valor_destacado || '', media_id: data.media_id || null, media_url: data.media_url || '', texto_alternativo: data.texto_alternativo || '', texto_boton: data.texto_boton || 'Ver actividad', items: (data.items || []).map(item => ({ contenido: item.contenido })), forma: data.forma || 'rounded', tamano: data.tamano || cardDefaults[type]?.tamano || 'full', alto: String(data.alto || 1), alineacion: data.alineacion || 'auto', color: data.color || cardDefaults[type]?.color || 'gris', etiqueta: data.etiqueta || '', icono: data.icono || 'auto', decoracion: data.decoracion || 'organica', motivo: data.motivo || 'sun', giro: String(data.giro ?? 0), escala: String(data.escala ?? 100), estilo_widget: data.estilo_widget || 'duotono', activo: data.activo !== false }); renderCards(); renderPreview(); }
   function swapCards(from,to,swapAlignment=false) {
     if(!Number.isInteger(from)||!Number.isInteger(to)||from===to||!cards[from]||!cards[to])return;
     const key='card:'+cards[from].localId;
@@ -101,12 +101,12 @@
     renderCards(); renderPreview(); selectEditor(key,true);
   }
   function renderCards() {
-    cardList.replaceChildren(); $('card-count').textContent = cards.length + (cards.length === 1 ? ' tarjeta' : ' tarjetas');
-    if (!cards.length) { cardList.appendChild(make('div', 'rounded-2xl border border-dashed border-light-outline-variant p-6 text-center text-sm text-light-on-surface-variant', 'Todavía no hay tarjetas. Agrega las que necesites para esta fecha.')); return; }
+    cardList.replaceChildren(); $('card-count').textContent = cards.length + (cards.length === 1 ? ' elemento' : ' elementos');
+    if (!cards.length) { cardList.appendChild(make('div', 'rounded-2xl border border-dashed border-light-outline-variant p-6 text-center text-sm text-light-on-surface-variant', 'Todavía no hay elementos. Agrega tarjetas o widgets decorativos.')); return; }
     cards.forEach((card, index) => {
       const panel = make('article', 'editor-card-config');
       const header = make('div', 'mb-4 flex items-center justify-between gap-3');
-      const labels = { TEXTO: 'Texto', IMAGEN: 'Imagen', CIFRA: 'Cifra destacada', LISTA: 'Lista', DETALLE: 'Detalle', ACCION: 'Acción / actividad' };
+      const labels = { TEXTO: 'Texto', IMAGEN: 'Imagen', CIFRA: 'Cifra destacada', LISTA: 'Lista', DETALLE: 'Detalle', ACCION: 'Acción / actividad', DECORACION: 'Widget decorativo' };
       header.appendChild(make('span', 'rounded-full bg-white px-3 py-1 text-xs font-bold', (index+1) + ' · ' + (labels[card.tipo] || 'Tarjeta')));
       const controls = make('div', 'flex gap-2');
       const up = make('button', 'rounded-full bg-white px-3 py-2 text-xs font-semibold', '↑'); up.type = 'button'; up.disabled = index === 0; up.title = 'Mover antes'; up.setAttribute('aria-label','Mover tarjeta antes'); up.addEventListener('click', () => swapCards(index,index-1));
@@ -114,6 +114,8 @@
       const remove = make('button', 'rounded-full bg-white px-3 py-2 text-xs font-semibold text-[#8F2020]', 'Eliminar'); remove.type = 'button'; remove.addEventListener('click', () => { cards.splice(index, 1); renderCards(); renderPreview(); });
       controls.append(up, down, remove); header.appendChild(controls); panel.appendChild(header);
       panel.dataset.editKey = 'card:' + card.localId;
+      const isWidget=card.tipo==='DECORACION';
+      if(!isWidget){
       const labelInput = input(card.etiqueta, 'text', 'Ej. Cuencas vivas'); labelInput.maxLength = 80;
       labelInput.addEventListener('input', () => { card.etiqueta = labelInput.value; renderPreview(); });
       panel.appendChild(field('Etiqueta breve (opcional)', labelInput));
@@ -130,8 +132,16 @@
         imageRow.append(file, status); panel.appendChild(field('Fotografía', imageRow));
         const altInput = input(card.texto_alternativo, 'text', 'Descripción accesible de la imagen'); altInput.maxLength = 255; altInput.addEventListener('input', () => { card.texto_alternativo = altInput.value; renderPreview(); }); const altField = field('Texto alternativo', altInput); altField.classList.add('mt-3'); panel.appendChild(altField);
       }
+      }
       const appearance = make('div', 'editor-card-appearance');
-      const groups = [
+      const groups = isWidget ? [
+        ['Motivo','motivo',motifOptions],
+        ['Estilo de ilustración','estilo_widget',widgetStyleOptions],
+        ['Ancho','tamano',widgetSizeOptions],
+        ['Altura','alto',heightOptions],
+        ['Posición horizontal','alineacion',alignmentOptions],
+        ['Color','color',widgetColorOptions]
+      ] : [
         ['Forma', 'forma', shapeOptions],
         ['Ancho','tamano',sizeOptions],
         ['Altura','alto',heightOptions],
@@ -143,22 +153,48 @@
       groups.forEach(([label,key,options])=>{
         const group=make('div','editor-card-option-group');
         group.appendChild(make('span','editor-card-option-label',label));
-        const choices=make('div',key==='color'?'editor-card-swatches':'editor-card-pills');
+        const choices=make('div',key==='color'?'editor-card-swatches':key==='motivo'?'editor-card-pills editor-motif-options':'editor-card-pills');
+        choices.dataset.presentationKey=key;
         choices.setAttribute('role','group'); choices.setAttribute('aria-label',label);
         options.forEach(option=>{
           const button=make('button',key==='color'?'editor-card-swatch':'editor-card-pill',key==='color'?undefined:option.label);
           button.type='button'; button.setAttribute('aria-label',option.label); button.title=option.label;
+          button.dataset.optionValue=option.value;
           if(option.hex)button.style.setProperty('--card-swatch',option.hex);
+          if(key==='motivo'){button.classList.add('editor-motif-option','widget-style-contorno');button.prepend(createMotif(option.value));}
+          if(key==='forma'){const sample=make('span','editor-shape-sample card-shape-'+option.value);sample.setAttribute('aria-hidden','true');button.prepend(sample);}
           if(key==='icono'){const icon=createIcon(option.value);if(icon){icon.style.width='16px';icon.style.height='16px';icon.style.display='inline-block';icon.style.marginRight='5px';icon.style.verticalAlign='middle';button.prepend(icon);}}
           button.setAttribute('aria-pressed',String(card[key]===option.value));
-          button.addEventListener('click',()=>{card[key]=option.value; choices.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(b===button))); renderPreview();});
+          button.addEventListener('click',()=>{
+            if(key==='motivo'){
+              const before=widgetMotif(card.motivo);
+              if(card.color===before.color)card.color=option.color;
+              card.titulo=option.label;
+            }
+            card[key]=option.value;
+            appearance.querySelectorAll('[data-presentation-key]').forEach(group=>group.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(String(card[group.dataset.presentationKey])===b.dataset.optionValue))));
+            renderPreview();
+          });
           choices.appendChild(button);
         });
         group.appendChild(choices);
-        if(key==='tamano') group.appendChild(make('small','editor-muted','Combina 7/12 con 5/12 o dos mitades.'));
+        if(key==='tamano'&&!isWidget) group.appendChild(make('small','editor-muted','Combina 7/12 con 5/12 o dos mitades.'));
         if(key==='alto')group.appendChild(make('small','editor-muted','Doble o triple ocupa dos o tres filas; otras tarjetas pueden ir a su lado.'));
         appearance.appendChild(group);
       });
+      if(isWidget){
+        for(const [label,key,min,max,step,suffix] of [['Giro','giro',-180,180,15,'°'],['Escala','escala',50,100,5,'%']]){
+          const group=make('label','editor-card-option-group editor-widget-range');
+          const header=make('span','editor-card-option-label',label);
+          const value=make('span','editor-widget-range-value',String(card[key])+suffix);
+          header.appendChild(value);
+          const range=document.createElement('input');
+          range.type='range';range.min=String(min);range.max=String(max);range.step=String(step);range.value=String(card[key]);
+          range.setAttribute('aria-label',label);range.setAttribute('aria-valuetext',String(card[key])+suffix);
+          range.addEventListener('input',()=>{card[key]=range.value;value.textContent=range.value+suffix;range.setAttribute('aria-valuetext',range.value+suffix);renderPreview();});
+          group.append(header,range);appearance.appendChild(group);
+        }
+      }
       panel.appendChild(appearance); cardList.appendChild(panel);
     });
   }
@@ -204,7 +240,7 @@
     const date = (event.fechas || [])[0];
     if (date?.tipo_recurrencia === 'ANUAL') { document.querySelector('input[name="date-mode"][value="ANUAL"]').checked = true; $('input-month').value = String(date.mes); $('input-day').value = String(date.dia); $('input-year-start').value = date.anio_inicio || ''; $('input-year-end').value = date.anio_fin || ''; }
     else { document.querySelector('input[name="date-mode"][value="UNICA"]').checked = true; $('input-date').value = date?.fecha_unica || $('input-date').value; }
-    cards = (event.tarjetas || []).map(card => ({ localId: cardSequence++, tipo: card.tipo, titulo: card.titulo || '', contenido: card.contenido || '', valor_destacado: card.valor_destacado || '', media_id: card.media_id || null, media_url: card.media_url || '', texto_alternativo: card.texto_alternativo || '', texto_boton: card.texto_boton || 'Ver actividad', items: (card.items || []).map(item => ({ contenido: item.contenido })), forma: card.forma || 'rounded', tamano: card.tamano || 'full', alto: String(card.alto || 1), alineacion: card.alineacion || 'auto', color: card.color || 'gris', etiqueta: card.etiqueta || '', icono: card.icono || 'auto', decoracion: card.decoracion || 'organica', activo: card.activo !== false }));
+    cards = (event.tarjetas || []).map(card => ({ localId: cardSequence++, tipo: card.tipo, titulo: card.titulo || '', contenido: card.contenido || '', valor_destacado: card.valor_destacado || '', media_id: card.media_id || null, media_url: card.media_url || '', texto_alternativo: card.texto_alternativo || '', texto_boton: card.texto_boton || 'Ver actividad', items: (card.items || []).map(item => ({ contenido: item.contenido })), forma: card.forma || 'rounded', tamano: card.tamano || 'full', alto: String(card.alto || 1), alineacion: card.alineacion || 'auto', color: card.color || 'gris', etiqueta: card.etiqueta || '', icono: card.icono || 'auto', decoracion: card.decoracion || 'organica', motivo: card.motivo || 'sun', giro: String(card.giro ?? 0), escala: String(card.escala ?? 100), estilo_widget: card.estilo_widget || 'duotono', activo: card.activo !== false }));
     toggleDateMode(); renderCards(); renderPreview();
   }
   async function loadCatalogs() {

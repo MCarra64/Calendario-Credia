@@ -51,11 +51,17 @@
 .detail-preview-main .event-card-grid{grid-template-columns:repeat(12,minmax(0,1fr))}
 @container (max-width:767px){
   .detail-preview-main .event-card-grid{grid-template-columns:minmax(0,1fr);gap:15px}
-  .detail-preview-main .event-card-grid>.event-info-card{grid-column:1/-1;padding:20px}
+  .detail-preview-main .event-card-grid>.event-info-card,
+  .detail-preview-main .event-card-grid>.event-info-card.event-card-size-7,
+  .detail-preview-main .event-card-grid>.event-info-card.event-card-size-6,
+  .detail-preview-main .event-card-grid>.event-info-card.event-card-size-5{grid-column:1/-1;padding:20px}
 }
 @media(max-width:767px){
   .event-card-grid{grid-template-columns:minmax(0,1fr);gap:15px}
-  .event-card-grid>.event-info-card{grid-column:1/-1;padding:20px}
+  .event-card-grid>.event-info-card,
+  .event-card-grid>.event-info-card.event-card-size-7,
+  .event-card-grid>.event-info-card.event-card-size-6,
+  .event-card-grid>.event-info-card.event-card-size-5{grid-column:1/-1;padding:20px}
 }
 @media(prefers-reduced-motion:reduce){
   .event-card-grid>.event-info-card{transition:none}

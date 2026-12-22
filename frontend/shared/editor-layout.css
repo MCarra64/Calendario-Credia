@@ -92,3 +92,12 @@ body.page-editor.editor-desktop-preview #preview-event { min-width:1024px; }
   body.page-editor .editor-preview-panel { display:none; }
   body.page-editor.editor-preview-mode .editor-preview-panel { display:block; }
 }
+
+/* Full-width desktop preview; keep configuration margins unchanged. */
+body.page-editor.editor-desktop-preview > .editor-main {
+  max-width:none!important; width:100%; padding-inline:0!important;
+}
+body.page-editor.editor-desktop-preview .editor-layout,
+body.page-editor.editor-desktop-preview .editor-preview-panel {
+  width:100%; max-width:none; margin-inline:0;
+}

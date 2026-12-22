@@ -26,9 +26,9 @@
   display:flex;flex-direction:column;justify-content:flex-start;
   overflow-wrap:anywhere;
 }
-.event-card-grid>.event-info-card.event-card-size-7:not(.event-card-unpaired){grid-column:span 7}
-.event-card-grid>.event-info-card.event-card-size-6:not(.event-card-unpaired){grid-column:span 6}
-.event-card-grid>.event-info-card.event-card-size-5:not(.event-card-unpaired){grid-column:span 5}
+.event-card-grid>.event-info-card.event-card-size-7{grid-column:span 7}
+.event-card-grid>.event-info-card.event-card-size-6{grid-column:span 6}
+.event-card-grid>.event-info-card.event-card-size-5{grid-column:span 5}
 .event-info-card::before,.event-info-card::after{
   content:"";position:absolute;z-index:-1;pointer-events:none;
 }
@@ -69,12 +69,12 @@
 @media(max-width:767px){
   body.page-detail #event-cards,.event-card-grid{gap:12px}
   .event-card-grid>.event-info-card{padding:17px}
-  .event-card-grid>.event-info-card.event-card-size-5:not(.event-card-unpaired),.event-card-grid>.event-info-card.event-card-size-6:not(.event-card-unpaired),.event-card-grid>.event-info-card.event-card-size-7:not(.event-card-unpaired){padding:12px}
+  .event-card-grid>.event-info-card.event-card-size-5,.event-card-grid>.event-info-card.event-card-size-6,.event-card-grid>.event-info-card.event-card-size-7{padding:12px}
   .event-info-card-title{font-size:17px}
   .event-info-card-copy,.event-info-card-list-item{font-size:13px;line-height:1.55}
   .event-info-card-value{font-size:36px}
-  .event-info-card:not(.event-card-unpaired):is(.event-card-size-5,.event-card-size-6,.event-card-size-7) .event-info-card-title{font-size:15px}
-  .event-info-card:not(.event-card-unpaired):is(.event-card-size-5,.event-card-size-6,.event-card-size-7) .event-info-card-copy{font-size:12px}
+  .event-info-card:is(.event-card-size-5,.event-card-size-6,.event-card-size-7) .event-info-card-title{font-size:15px}
+  .event-info-card:is(.event-card-size-5,.event-card-size-6,.event-card-size-7) .event-info-card-copy{font-size:12px}
   .event-info-card-header{gap:6px;margin-bottom:9px}
   .event-info-card-icon{width:30px;height:30px}
   .event-info-card-icon svg{width:16px;height:16px}
@@ -82,7 +82,4 @@
   .event-info-card-value{margin-bottom:10px}
   .event-info-card-body{padding:14px}
   .event-card-grid>.event-info-card--imagen.has-image{padding:0!important}
-}
-@media(max-width:329px){
-  .event-card-grid>.event-info-card{grid-column:1/-1!important}
 }

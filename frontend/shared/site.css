@@ -3084,3 +3084,33 @@ body.page-detail #event-cover.cover-style-fullbleed .editorial-photo-month{
 
 
 
+
+/* Studio: compact card customizer, shared public card renderer. */
+.page-editor .editor-card-config{background:#f2f2f2;border-radius:24px;padding:16px;display:flex;flex-direction:column;gap:10px;min-width:0}
+.page-editor .editor-card-config>div:first-child{margin-bottom:0}
+.page-editor .editor-card-config .input-control{background:#fff;border-radius:18px;min-height:42px;font-size:13px}
+.page-editor .editor-card-config textarea.input-control{min-height:70px}
+.page-editor .editor-card-config .mt-3{margin-top:0}
+.page-editor .editor-card-mini{display:grid;grid-template-columns:minmax(0,1fr);min-width:0}
+.page-editor .editor-card-mini>.event-info-card{grid-column:1/-1!important;min-width:0;max-width:100%;margin:0!important}
+.page-editor .editor-card-appearance{display:grid;gap:12px;margin-top:4px}
+.page-editor .editor-card-option-group{display:grid;gap:5px}
+.page-editor .editor-card-option-label{font-size:12px;font-weight:500}
+.page-editor .editor-card-pills{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+.page-editor .editor-card-pill{background:#fff;color:#151c25;border-radius:999px;min-height:36px;padding:6px 10px;font-size:12px;font-weight:500}
+.page-editor .editor-card-pill[aria-pressed=true]{background:#0061a4;color:#fff}
+.page-editor .editor-card-swatches{display:flex;flex-wrap:wrap;gap:9px;padding:4px}
+.page-editor .editor-card-swatch{width:30px;height:30px;border-radius:50%;background:var(--card-swatch);border:1px solid #aab2b5}
+.page-editor .editor-card-swatch[aria-pressed=true]{outline:2px solid #0061a4;outline-offset:3px}
+.page-editor .editor-card-pill:focus-visible,.page-editor .editor-card-swatch:focus-visible{outline:2px solid #2b88d9;outline-offset:3px}
+html.theme-dark .page-editor .editor-card-config{background:#202b35;color:#f5f8f7}
+html.theme-dark .page-editor .editor-card-config .input-control,html.theme-dark .page-editor .editor-card-pill:not([aria-pressed=true]){background:#151c25;color:#f5f8f7;border-color:#53616c}
+@media(max-width:767px){
+ body.page-editor .editor-intro{display:none}
+ body.page-editor .editor-main{padding:18px 16px calc(160px + env(safe-area-inset-bottom))!important}
+ body.page-editor .editor-section{padding:0!important;background:transparent!important;box-shadow:none!important;border:0!important}
+ body.page-editor .editor-section-heading{margin-bottom:14px}
+ body.page-editor .editor-section-heading .editor-step{display:none}
+ body.page-editor .editor-card-config{padding:12px}
+ body.page-editor .editor-add-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}

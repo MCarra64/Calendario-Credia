@@ -60,9 +60,7 @@
   const input = (value, type = 'text', placeholder = '') => { const node = document.createElement('input'); node.className = 'input-control'; node.type = type; node.value = value ?? ''; node.placeholder = placeholder; return node; };
   const textarea = (value, placeholder = '') => { const node = document.createElement('textarea'); node.className = 'input-control'; node.rows = 3; node.value = value ?? ''; node.placeholder = placeholder; return node; };
   const field = (labelText, control) => { const label = make('label', 'flex flex-col gap-2 text-xs font-semibold text-light-on-surface-variant', labelText); label.appendChild(control); return label; };
-  const colorOptions = ['ink', 'azul', 'celeste-soft', 'celeste', 'verde', 'verde-soft', 'gris'];
-  const shapeOptions = ['rounded', 'capsule', 'oval', 'editorial'];
-  const sizeOptions = [{ value: 'full', label: 'Completa' }, { value: '7', label: '7/12' }, { value: '6', label: 'Mitad' }, { value: '5', label: '5/12' }];
+  const {colors:colorOptions,shapes:shapeOptions,sizes:sizeOptions,decorations:decorationOptions,icons:iconOptions,defaults:cardDefaults,createIcon} = window.CrediaEventCards;
 
   function showMessage(text, error = false) { message.textContent = text; message.className = 'notice mb-6 ' + (error ? 'notice-error' : 'notice-success'); message.hidden = false; }
   async function guard() { if (!api.getToken()) { window.location.href = 'login.html'; return false; } try { await api.me(); return true; } catch { api.clearToken(); window.location.href = 'login.html'; return false; } }
@@ -81,12 +79,12 @@
   }
   function cardPayload() {
     return cards.map((card, index) => {
-      const result = { tipo: card.tipo, titulo: card.titulo.trim(), contenido: card.contenido || null, valor_destacado: card.valor_destacado || null, media_id: card.media_id || null, texto_alternativo: card.texto_alternativo || null, texto_boton: card.texto_boton || null, orden: index + 1, forma: card.forma || 'rounded', tamano: card.tamano || 'full', color: card.color || 'gris', activo: card.activo !== false };
+      const result = { tipo: card.tipo, titulo: card.titulo.trim(), contenido: card.contenido || null, valor_destacado: card.valor_destacado || null, media_id: card.media_id || null, texto_alternativo: card.texto_alternativo || null, texto_boton: card.texto_boton || null, orden: index + 1, forma: card.forma || 'rounded', tamano: card.tamano || 'full', color: card.color || 'gris', etiqueta: card.etiqueta?.trim() || null, icono: card.icono || 'auto', decoracion: card.decoracion || 'organica', activo: card.activo !== false };
       if (card.tipo === 'LISTA') result.items = (card.items || []).map((item, i) => ({ orden: i + 1, contenido: item.contenido }));
       return result;
     });
   }
-  function addCard(type, data = {}) { cards.push({ localId: cardSequence++, tipo: type, titulo: data.titulo || ({ TEXTO: 'Información de la actividad', IMAGEN: 'Imagen de la actividad', CIFRA: 'Dato destacado', LISTA: 'Agenda de actividades', DETALLE: 'Información complementaria', ACCION: 'Actividad' }[type] || 'Tarjeta'), contenido: data.contenido || '', valor_destacado: data.valor_destacado || '', media_id: data.media_id || null, media_url: data.media_url || '', texto_alternativo: data.texto_alternativo || '', texto_boton: data.texto_boton || 'Ver actividad', items: (data.items || []).map(item => ({ contenido: item.contenido })), forma: data.forma || 'rounded', tamano: data.tamano || 'full', color: data.color || 'gris', activo: data.activo !== false }); renderCards(); renderPreview(); }
+  function addCard(type, data = {}) { cards.push({ localId: cardSequence++, tipo: type, titulo: data.titulo || ({ TEXTO: 'Información de la actividad', IMAGEN: 'Imagen de la actividad', CIFRA: 'Dato destacado', LISTA: 'Agenda de actividades', DETALLE: 'Información complementaria', ACCION: 'Actividad' }[type] || 'Tarjeta'), contenido: data.contenido || '', valor_destacado: data.valor_destacado || '', media_id: data.media_id || null, media_url: data.media_url || '', texto_alternativo: data.texto_alternativo || '', texto_boton: data.texto_boton || 'Ver actividad', items: (data.items || []).map(item => ({ contenido: item.contenido })), forma: data.forma || 'rounded', tamano: data.tamano || cardDefaults[type]?.tamano || 'full', color: data.color || cardDefaults[type]?.color || 'gris', etiqueta: data.etiqueta || '', icono: data.icono || 'auto', decoracion: data.decoracion || 'organica', activo: data.activo !== false }); renderCards(); renderPreview(); }
   function renderCards() {
     cardList.replaceChildren(); $('card-count').textContent = cards.length + (cards.length === 1 ? ' tarjeta' : ' tarjetas');
     if (!cards.length) { cardList.appendChild(make('div', 'rounded-2xl border border-dashed border-light-outline-variant p-6 text-center text-sm text-light-on-surface-variant', 'Todavía no hay tarjetas. Agrega las que necesites para esta fecha.')); return; }
@@ -101,6 +99,9 @@
       const remove = make('button', 'rounded-full bg-white px-3 py-2 text-xs font-semibold text-[#8F2020]', 'Eliminar'); remove.type = 'button'; remove.addEventListener('click', () => { cards.splice(index, 1); renderCards(); renderPreview(); });
       controls.append(up, down, remove); header.appendChild(controls); panel.appendChild(header);
       panel.dataset.editKey = 'card:' + card.localId;
+      const labelInput = input(card.etiqueta, 'text', 'Ej. Cuencas vivas'); labelInput.maxLength = 80;
+      labelInput.addEventListener('input', () => { card.etiqueta = labelInput.value; renderPreview(); });
+      panel.appendChild(field('Etiqueta breve (opcional)', labelInput));
       const titleInput = input(card.titulo, 'text', 'Título de la tarjeta'); titleInput.maxLength = 180; titleInput.addEventListener('input', () => { card.titulo = titleInput.value; renderPreview(); }); panel.appendChild(field('Título', titleInput));
       const contentInput = textarea(card.contenido, 'Escribe aquí el contenido que quieres mostrar.'); contentInput.classList.add('mt-3'); contentInput.addEventListener('input', () => { card.contenido = contentInput.value; renderPreview(); }); panel.appendChild(field('Contenido', contentInput));
       if (card.tipo === 'CIFRA') { const valueInput = input(card.valor_destacado, 'text', 'Ej. 100+'); valueInput.addEventListener('input', () => { card.valor_destacado = valueInput.value; renderPreview(); }); const wrapper = field('Valor destacado', valueInput); wrapper.classList.add('mt-3'); panel.appendChild(wrapper); }
@@ -116,9 +117,11 @@
       }
       const appearance = make('div', 'editor-card-appearance');
       const groups = [
-        ['Forma', 'forma', shapeOptions.map((value,i)=>({value,label:['Redondeada','Cápsula','Óvalo','Editorial'][i]}))],
+        ['Forma', 'forma', shapeOptions],
         ['Tamaño en pantalla','tamano',sizeOptions],
-        ['Color de tarjeta','color',colorOptions.map((value,i)=>({value,label:['Oscuro','Azul','Celeste suave','Celeste','Verde','Verde suave','Gris'][i],hex:['#151C25','#0061A4','#DEF4FF','#80D2F2','#A2BF39','#FAFFE4','#F2F2F2'][i]}))]
+        ['Color de tarjeta','color',colorOptions],
+        ['Decoración','decoracion',decorationOptions],
+        ['Icono','icono',iconOptions]
       ];
       groups.forEach(([label,key,options])=>{
         const group=make('div','editor-card-option-group');
@@ -129,11 +132,14 @@
           const button=make('button',key==='color'?'editor-card-swatch':'editor-card-pill',key==='color'?undefined:option.label);
           button.type='button'; button.setAttribute('aria-label',option.label); button.title=option.label;
           if(option.hex)button.style.setProperty('--card-swatch',option.hex);
+          if(key==='icono'){const icon=createIcon(option.value);if(icon){icon.style.width='16px';icon.style.height='16px';icon.style.display='inline-block';icon.style.marginRight='5px';icon.style.verticalAlign='middle';button.prepend(icon);}}
           button.setAttribute('aria-pressed',String(card[key]===option.value));
           button.addEventListener('click',()=>{card[key]=option.value; choices.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(b===button))); renderPreview();});
           choices.appendChild(button);
         });
-        group.appendChild(choices); appearance.appendChild(group);
+        group.appendChild(choices);
+        if(key==='tamano') group.appendChild(make('small','editor-muted','Combina 7/12 con 5/12 o dos mitades consecutivas. Una tarjeta sin pareja ocupa toda la fila.'));
+        appearance.appendChild(group);
       });
       panel.appendChild(appearance); cardList.appendChild(panel);
     });
@@ -180,7 +186,7 @@
     const date = (event.fechas || [])[0];
     if (date?.tipo_recurrencia === 'ANUAL') { document.querySelector('input[name="date-mode"][value="ANUAL"]').checked = true; $('input-month').value = String(date.mes); $('input-day').value = String(date.dia); $('input-year-start').value = date.anio_inicio || ''; $('input-year-end').value = date.anio_fin || ''; }
     else { document.querySelector('input[name="date-mode"][value="UNICA"]').checked = true; $('input-date').value = date?.fecha_unica || $('input-date').value; }
-    cards = (event.tarjetas || []).map(card => ({ localId: cardSequence++, tipo: card.tipo, titulo: card.titulo || '', contenido: card.contenido || '', valor_destacado: card.valor_destacado || '', media_id: card.media_id || null, media_url: card.media_url || '', texto_alternativo: card.texto_alternativo || '', texto_boton: card.texto_boton || 'Ver actividad', items: (card.items || []).map(item => ({ contenido: item.contenido })), forma: card.forma || 'rounded', tamano: card.tamano || 'full', color: card.color || 'gris', activo: card.activo !== false }));
+    cards = (event.tarjetas || []).map(card => ({ localId: cardSequence++, tipo: card.tipo, titulo: card.titulo || '', contenido: card.contenido || '', valor_destacado: card.valor_destacado || '', media_id: card.media_id || null, media_url: card.media_url || '', texto_alternativo: card.texto_alternativo || '', texto_boton: card.texto_boton || 'Ver actividad', items: (card.items || []).map(item => ({ contenido: item.contenido })), forma: card.forma || 'rounded', tamano: card.tamano || 'full', color: card.color || 'gris', etiqueta: card.etiqueta || '', icono: card.icono || 'auto', decoracion: card.decoracion || 'organica', activo: card.activo !== false }));
     toggleDateMode(); renderCards(); renderPreview();
   }
   async function loadCatalogs() {

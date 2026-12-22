@@ -72,3 +72,11 @@ body.page-editor .editor-action-dock #preview-toggle { display:inline-flex; marg
   body.page-editor .editor-action-dock button { flex:1 1 135px; font-size:11px; padding:0 8px; min-height:40px; }
   body.page-editor .editor-action-dock #preview-toggle { display:inline-flex; flex-basis:100%; margin:0; }
 }
+
+/* Keep the action dock outside both scrolling panes. */
+html:has(body.page-editor) body.page-editor {display:grid!important;grid-template-rows:auto minmax(0,1fr) auto;box-sizing:border-box;min-height:0!important;max-height:100dvh;}
+body.page-editor > .editor-main {min-height:0!important;height:100%;box-sizing:border-box;}
+body.page-editor .editor-layout {grid-template-rows:minmax(0,1fr);min-height:0;}
+body.page-editor #event-form,body.page-editor .editor-preview-panel {min-height:0;max-height:100%;}
+body.page-editor > .editor-action-dock {position:static!important;inset:auto!important;width:100%;box-sizing:border-box;margin:0;}
+@media(max-width:767px){body.page-editor #event-form,body.page-editor .editor-preview-panel{flex:1 1 0;}}

@@ -38,62 +38,53 @@
 }
 .credia-button--icon:hover{background:rgba(128,210,242,.12);transform:translateY(-1px)}
 
-/* Un único componente para todos los controles de tema: header y footer. */
+/* Control de tema compartido: reproduce el botón original del header de index. */
 .credia-theme-toggle.credia-theme-toggle-icon{
   box-sizing:border-box!important;
   display:inline-flex!important;
   align-items:center!important;
   justify-content:center!important;
-  flex:0 0 48px!important;
-  width:48px!important;height:48px!important;
-  min-width:48px!important;min-height:48px!important;
+  flex:0 0 42px!important;
+  width:42px!important;height:42px!important;
+  min-width:42px!important;min-height:42px!important;
   padding:0!important;
   border:0!important;
   border-radius:50%!important;
   background:transparent!important;
   box-shadow:none!important;
-  color:#176ba9!important;
+  color:#26343b!important;
   opacity:1!important;
   cursor:pointer;
   transition:color .25s ease,transform .25s ease!important;
 }
 .credia-theme-toggle.credia-theme-toggle-icon:hover{
-  background:transparent!important;
-  border-color:transparent!important;
-  box-shadow:none!important;
-  color:#004f87!important;
+  background:transparent!important;border-color:transparent!important;
+  box-shadow:none!important;color:#176ba9!important;
   transform:scale(1.06)!important;
 }
 .credia-theme-toggle.credia-theme-toggle-icon svg{
-  position:relative;
-  display:block;
-  width:28px!important;height:28px!important;
-  fill:none!important;
-  stroke:currentColor!important;
-  stroke-width:1.8!important;
-  stroke-linecap:round;
-  stroke-linejoin:round;
+  position:relative;display:block;
+  width:19px!important;height:19px!important;
+  fill:none!important;stroke:currentColor!important;stroke-width:1.7!important;
+  stroke-linecap:round;stroke-linejoin:round;
 }
-:root.theme-dark .credia-theme-toggle.credia-theme-toggle-icon{color:#80d2f2!important}
-:root.theme-dark .credia-theme-toggle.credia-theme-toggle-icon:hover{color:#a6e4fa!important}
-/* El footer es oscuro en ambos temas; conserva el mismo componente con contraste adecuado. */
-.credia-footer .credia-theme-toggle.credia-theme-toggle-icon{color:#80d2f2!important}
-.credia-footer .credia-theme-toggle.credia-theme-toggle-icon:hover{color:#a2bf39!important}
-.credia-theme-icon-stack{position:relative;display:block;width:28px!important;height:28px!important;flex:0 0 28px!important}
+:root.theme-dark .credia-theme-toggle.credia-theme-toggle-icon{color:#f5f8f7!important}
+:root.theme-dark .credia-theme-toggle.credia-theme-toggle-icon:hover{color:#80d2f2!important}
+.credia-theme-icon-stack{position:relative;display:block;width:19px!important;height:19px!important;flex:0 0 19px!important}
 .credia-theme-icon-stack svg{
-  position:absolute;inset:0;
-  width:28px!important;height:28px!important;
+  position:absolute;inset:0;width:19px!important;height:19px!important;
   opacity:0;transform:scale(.72) rotate(-35deg);
   transition:transform .3s ease,opacity .3s ease,color .25s ease;
 }
 .credia-theme-icon-stack svg.is-active{opacity:1;transform:scale(1) rotate(0)}
 @media(max-width:767px){
-  .credia-theme-toggle.credia-theme-toggle-icon{flex-basis:42px!important;width:42px!important;height:42px!important;min-width:42px!important;min-height:42px!important}
-  .credia-theme-toggle.credia-theme-toggle-icon svg,.credia-theme-icon-stack,.credia-theme-icon-stack svg{width:26px!important;height:26px!important}
-  .credia-theme-icon-stack{flex-basis:26px!important}
+  .credia-theme-toggle.credia-theme-toggle-icon{
+    flex-basis:42px!important;width:42px!important;height:42px!important;
+    min-width:42px!important;min-height:42px!important;
+  }
 }
 @media(prefers-reduced-motion:reduce){
-  .credia-button,.credia-theme-toggle.credia-theme-toggle-icon,.credia-theme-icon-stack svg{transition:none!important}
+  .credia-theme-toggle.credia-theme-toggle-icon,.credia-theme-icon-stack svg{transition:none!important}
 }
 
 /* Compatibilidad: los botones ya existentes adoptan este sistema sin cambiar su HTML ni sus acciones. */

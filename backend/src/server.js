@@ -12,7 +12,7 @@ import crypto from 'node:crypto';
 import { env } from './config/env.js';
 import { pool, checkDatabaseConnection } from './config/database.js';
 import { authenticate, requireRoles } from './middleware/auth.js';
-import { saveEvent, getEventById, listAdminEvents, listPublicCalendar, getCatalogs, updatePublication, mediaUrl } from './services/events.js';
+import { saveEvent, getEventById, listAdminEvents, listPublicCalendar, getCatalogs, updatePublication, mediaUrl, ensureCardPresentationSchema } from './services/events.js';
 
 const cloudinaryEnabled = env.cloudinary.enabled;
 if (cloudinaryEnabled) {
@@ -189,6 +189,7 @@ let server;
 async function start() {
   if (env.isProduction && !cloudinaryEnabled) throw new Error('Configura CLOUDINARY_CLOUD_NAME, CLOUDINARY_API_KEY y CLOUDINARY_API_SECRET en el hosting.');
   await checkDatabaseConnection();
+  await ensureCardPresentationSchema();
   server = app.listen(env.port, env.host, () => {
     console.log('[CREDIA API] Escuchando en ' + env.host + ':' + env.port);
     console.log('[CREDIA API] MySQL: ' + env.db.host + ':' + env.db.port + '/' + env.db.name);

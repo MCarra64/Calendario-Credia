@@ -2520,7 +2520,6 @@ body.page-detail .credia-shared-header{
   backdrop-filter:blur(16px);
 }
 body.page-detail .credia-shared-header .credia-header-title{color:#fff!important}
-body.page-detail .credia-shared-header .credia-theme-toggle.credia-theme-toggle-icon{color:#80d2f2!important}
 body.page-detail #event-cover.cover-style-fullbleed{
   width:100%;
   border:0!important;
@@ -2747,14 +2746,6 @@ body.page-detail .credia-footer{margin:0!important}
 :root:not(.theme-dark) body.page-detail .credia-shared-header .credia-header-title{
   color:#17232b!important;
 }
-:root:not(.theme-dark) body.page-detail .credia-shared-header .credia-theme-toggle.credia-theme-toggle-icon{
-  color:#176ba9!important;
-  border-color:#2b88d9!important;
-  background:rgba(43,136,217,.07)!important;
-}
-:root:not(.theme-dark) body.page-detail .credia-shared-header .credia-theme-toggle.credia-theme-toggle-icon svg{
-  stroke:#176ba9!important;
-}
 :root:not(.theme-dark) body.page-detail .detail-main{
   background:#f4f6f4!important;
   color:#17232b!important;
@@ -2798,12 +2789,6 @@ body.page-detail .credia-footer{margin:0!important}
   box-shadow:0 9px 28px rgba(0,0,0,.25)!important;
 }
 :root.theme-dark body.page-detail .credia-shared-header .credia-header-title{color:#f5f8f7!important}
-:root.theme-dark body.page-detail .credia-shared-header .credia-theme-toggle.credia-theme-toggle-icon{
-  color:#80d2f2!important;
-  border-color:#80d2f2!important;
-  background:rgba(128,210,242,.07)!important;
-}
-:root.theme-dark body.page-detail .credia-shared-header .credia-theme-toggle.credia-theme-toggle-icon svg{stroke:#80d2f2!important}
 :root.theme-dark body.page-detail .detail-main{
   background:#101820!important;
   color:#edf3f4!important;
@@ -2955,7 +2940,6 @@ body.bg-light-surface.flex>main,body.bg-light-surface.flex>main>#actividades,bod
     backdrop-filter:blur(18px) saturate(155%)!important;
   }
   html:not(.theme-dark) body.bg-light-surface>header.credia-shared-header .credia-header-title{color:#17232b!important}
-  html:not(.theme-dark) body.bg-light-surface>header.credia-shared-header .credia-theme-toggle{color:#176ba9!important}
   html.theme-dark body.bg-light-surface>header.credia-shared-header{
     background:#0c141b!important;
     background-color:#0c141b!important;

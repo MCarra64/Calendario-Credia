@@ -45,7 +45,7 @@
     cardList.replaceChildren(); $('card-count').textContent = cards.length + (cards.length === 1 ? ' tarjeta' : ' tarjetas'); if ($('header-cards-count')) $('header-cards-count').textContent = $('card-count').textContent;
     if (!cards.length) { cardList.appendChild(make('div', 'rounded-2xl border border-dashed border-light-outline-variant p-6 text-center text-sm text-light-on-surface-variant', 'Todavía no hay tarjetas. Agrega las que necesites para esta fecha.')); return; }
     cards.forEach((card, index) => {
-      const panel = make('article', 'rounded-2xl border border-light-outline-variant/70 bg-gris-claro p-4');
+      const panel = make('article', 'editor-card-config');
       const header = make('div', 'mb-4 flex items-center justify-between gap-3');
       const labels = { TEXTO: 'Texto', IMAGEN: 'Imagen', CIFRA: 'Cifra destacada', LISTA: 'Lista', DETALLE: 'Detalle', ACCION: 'Acción / actividad' };
       header.appendChild(make('span', 'rounded-full bg-white px-3 py-1 text-xs font-bold', labels[card.tipo] || 'Tarjeta'));
@@ -54,6 +54,7 @@
       const down = make('button', 'rounded-full bg-white px-3 py-2 text-xs font-semibold', '↓'); down.type = 'button'; down.disabled = index === cards.length - 1; down.addEventListener('click', () => { [cards[index + 1], cards[index]] = [cards[index], cards[index + 1]]; renderCards(); renderPreview(); });
       const remove = make('button', 'rounded-full bg-white px-3 py-2 text-xs font-semibold text-[#8F2020]', 'Eliminar'); remove.type = 'button'; remove.addEventListener('click', () => { cards.splice(index, 1); renderCards(); renderPreview(); });
       controls.append(up, down, remove); header.appendChild(controls); panel.appendChild(header);
+      const mini = make('div','editor-card-mini'); mini.dataset.cardId = String(card.localId); panel.appendChild(mini);
       const titleInput = input(card.titulo, 'text', 'Título de la tarjeta'); titleInput.maxLength = 180; titleInput.addEventListener('input', () => { card.titulo = titleInput.value; renderPreview(); }); panel.appendChild(field('Título', titleInput));
       const contentInput = textarea(card.contenido, 'Escribe aquí el contenido que quieres mostrar.'); contentInput.classList.add('mt-3'); contentInput.addEventListener('input', () => { card.contenido = contentInput.value; renderPreview(); }); panel.appendChild(field('Contenido', contentInput));
       if (card.tipo === 'CIFRA') { const valueInput = input(card.valor_destacado, 'text', 'Ej. 100+'); valueInput.addEventListener('input', () => { card.valor_destacado = valueInput.value; renderPreview(); }); const wrapper = field('Valor destacado', valueInput); wrapper.classList.add('mt-3'); panel.appendChild(wrapper); }
@@ -68,10 +69,27 @@
         if (card.media_url) { const img = make('img', 'mt-3 max-h-44 w-auto rounded-xl object-cover'); img.src = card.media_url; img.alt = card.texto_alternativo || card.titulo; panel.appendChild(img); }
         const altInput = input(card.texto_alternativo, 'text', 'Descripción accesible de la imagen'); altInput.maxLength = 255; altInput.addEventListener('input', () => { card.texto_alternativo = altInput.value; }); const altField = field('Texto alternativo', altInput); altField.classList.add('mt-3'); panel.appendChild(altField);
       }
-      const appearance = make('div', 'mt-4 grid gap-3 sm:grid-cols-3');
-      const shape = document.createElement('select'); shape.className = 'input-control text-xs'; shapeOptions.forEach(option => { const opt = make('option', '', option); opt.value = option; opt.selected = card.forma === option; shape.appendChild(opt); }); shape.addEventListener('change', () => { card.forma = shape.value; renderPreview(); }); appearance.appendChild(field('Forma', shape));
-      const size = document.createElement('select'); size.className = 'input-control text-xs'; sizeOptions.forEach(option => { const opt = make('option', '', option.label); opt.value = option.value; opt.selected = card.tamano === option.value; size.appendChild(opt); }); size.addEventListener('change', () => { card.tamano = size.value; renderPreview(); }); appearance.appendChild(field('Tamaño', size));
-      const color = document.createElement('select'); color.className = 'input-control text-xs'; colorOptions.forEach(option => { const opt = make('option', '', option); opt.value = option; opt.selected = card.color === option; color.appendChild(opt); }); color.addEventListener('change', () => { card.color = color.value; renderPreview(); }); appearance.appendChild(field('Color', color));
+      const appearance = make('div', 'editor-card-appearance');
+      const groups = [
+        ['Forma', 'forma', shapeOptions.map((value,i)=>({value,label:['Redondeada','Cápsula','Óvalo','Editorial'][i]}))],
+        ['Tamaño en pantalla','tamano',sizeOptions],
+        ['Color de tarjeta','color',colorOptions.map((value,i)=>({value,label:['Oscuro','Azul','Celeste suave','Celeste','Verde','Verde suave','Gris'][i],hex:['#151C25','#0061A4','#DEF4FF','#80D2F2','#A2BF39','#FAFFE4','#F2F2F2'][i]}))]
+      ];
+      groups.forEach(([label,key,options])=>{
+        const group=make('div','editor-card-option-group');
+        group.appendChild(make('span','editor-card-option-label',label));
+        const choices=make('div',key==='color'?'editor-card-swatches':'editor-card-pills');
+        choices.setAttribute('role','group'); choices.setAttribute('aria-label',label);
+        options.forEach(option=>{
+          const button=make('button',key==='color'?'editor-card-swatch':'editor-card-pill',key==='color'?undefined:option.label);
+          button.type='button'; button.setAttribute('aria-label',option.label); button.title=option.label;
+          if(option.hex)button.style.setProperty('--card-swatch',option.hex);
+          button.setAttribute('aria-pressed',String(card[key]===option.value));
+          button.addEventListener('click',()=>{card[key]=option.value; choices.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(b===button))); renderPreview();});
+          choices.appendChild(button);
+        });
+        group.appendChild(choices); appearance.appendChild(group);
+      });
       panel.appendChild(appearance); cardList.appendChild(panel);
     });
   }
@@ -128,6 +146,10 @@
     const image = $('preview-event-image');
     if (coverUrl) { image.src = coverUrl; image.alt = $('input-cover-alt').value.trim() || title; image.hidden = false; }
     else { image.removeAttribute('src'); image.hidden = true; }
+    $('editor-mini-date').textContent = day;
+    $('editor-mini-label').textContent = label;
+    $('editor-mini-title').textContent = title;
+    document.querySelectorAll('.editor-card-mini').forEach(node => { const card = cards.find(c => String(c.localId) === node.dataset.cardId); if(card) node.replaceChildren(window.CrediaEventCards.render(card)); });
     const preview = $('preview-cards');
     preview.replaceChildren();
     const activeCards = cards.filter(card => card.activo !== false);

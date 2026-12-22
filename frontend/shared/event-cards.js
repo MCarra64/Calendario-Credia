@@ -10,6 +10,8 @@
   ];
   const shapes=[{value:'rounded',label:'Redondeada'},{value:'capsule',label:'Cápsula'},{value:'oval',label:'Asimétrica'},{value:'editorial',label:'Editorial'}];
   const sizes=[{value:'full',label:'Completa'},{value:'7',label:'7/12'},{value:'6',label:'Mitad'},{value:'5',label:'5/12'}];
+  const heights=[{value:'1',label:'Normal'},{value:'2',label:'Doble'},{value:'3',label:'Triple'}];
+  const alignments=[{value:'auto',label:'Automática'},{value:'izquierda',label:'Izquierda'},{value:'derecha',label:'Derecha'}];
   const decorations=[{value:'organica',label:'Orgánica'},{value:'minimal',label:'Una forma'},{value:'waves',label:'Óvalos'},{value:'none',label:'Lisa'}];
   const icons=[
     {value:'auto',label:'Según tipo'}, {value:'none',label:'Sin icono'},
@@ -88,8 +90,42 @@
     if(type==='ACCION'&&card.texto_boton)body.appendChild(make('span','event-info-card-action',card.texto_boton));
     return article;
   }
-  // La cuadrícula coloca las tarjetas consecutivas según su ancho elegido.
-  // Se conserva esta función para las vistas que ya la llaman.
-  function arrange(cards,nodes){return nodes;}
-  global.CrediaEventCards={render,arrange,createIcon,colors,shapes,sizes,decorations,icons,defaults};
+  // Posicionamiento determinista en 12 columnas, sin solapamientos. Una tarjeta
+  // alta reserva las celdas inferiores, dejando libres las de su otro lado.
+  function planLayout(cards){
+    const occupied=[];
+    let cursorRow=0;
+    const fits=(row,col,w,h)=>{
+      for(let r=row;r<row+h;r++)for(let c=col;c<col+w;c++)if(occupied[r]?.[c])return false;
+      return true;
+    };
+    return cards.map(card=>{
+      const width=Number(valid(sizes,String(card.tamano),'full').replace('full','12'));
+      const height=Number(valid(heights,String(card.alto),'1'));
+      const align=valid(alignments,card.alineacion,'auto');
+      const columns=align==='izquierda'?[0]:align==='derecha'?[12-width]:Array.from({length:13-width},(_,i)=>i);
+      let row=cursorRow,col;
+      while(col===undefined){
+        col=columns.find(c=>fits(row,c,width,height));
+        if(col===undefined)row++;
+      }
+      for(let r=row;r<row+height;r++){
+        if(!occupied[r])occupied[r]=Array(12).fill(false);
+        for(let c=col;c<col+width;c++)occupied[r][c]=true;
+      }
+      cursorRow=row;
+      return {row:row+1,column:col+1,width,height};
+    });
+  }
+  function arrange(cards,nodes){
+    const positions=planLayout(cards);
+    nodes.forEach((node,i)=>{
+      const {row,column,width,height}=positions[i];
+      node.style.gridColumn=column+' / span '+width;
+      node.style.gridRow=row+' / span '+height;
+      node.dataset.gridHeight=String(height);
+    });
+    return nodes;
+  }
+  global.CrediaEventCards={render,arrange,planLayout,createIcon,colors,shapes,sizes,heights,alignments,decorations,icons,defaults};
 })(window);

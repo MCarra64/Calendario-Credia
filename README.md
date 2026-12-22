@@ -17,3 +17,8 @@ Aplicación para consultar y administrar únicamente las fechas y actividades de
 Consulta \`backend/README.md\` para las instrucciones detalladas y la configuración de hosting.
 
 **Seguridad:** no subas archivos \`.env\`, contraseñas, tokens ni claves JWT al repositorio.
+
+## Tarjetas editoriales
+La vista pública y la vista previa usan el mismo catálogo y renderer (`frontend/shared/event-cards.js`) y los mismos estilos (`frontend/shared/components/cards.css`). Los anchos 7/12 y 5/12, o dos mitades, se muestran juntos si son consecutivos; una tarjeta sin pareja utiliza la fila completa. En pantallas inferiores a 330 px las tarjetas se apilan.
+
+La API migra automáticamente el esquema de tarjetas existentes al iniciar: amplía el ENUM de colores y añade las columnas opcionales `etiqueta`, `icono` y `decoracion`. Es una migración aditiva, no elimina registros. La cuenta de base de datos necesita permisos ALTER para la primera ejecución; si el proveedor no los permite, un administrador de la base debe aplicar la ampliación antes de iniciar la API.

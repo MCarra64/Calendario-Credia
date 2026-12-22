@@ -99,11 +99,12 @@
     location.hidden = !event.ubicacion;
     const cards = document.getElementById('event-cards');
     const active = (event.tarjetas || []).filter(card => card.activo).sort((a,b) => a.orden - b.orden);
-    cards.replaceChildren(...active.map(card => {
+    const nodes = active.map(card => {
       const node = renderCard(card);
       if (embedded && card.localId != null) node.dataset.editKey = 'card:' + card.localId;
       return node;
-    }));
+    });
+    cards.replaceChildren(...window.CrediaEventCards.arrange(active,nodes));
     if (embedded) highlightPreview(selectedKey);
     document.getElementById('no-event-cards').hidden = active.length > 0;
     loading.hidden = true;

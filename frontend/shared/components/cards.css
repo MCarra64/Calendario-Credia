@@ -19,6 +19,11 @@
   display:grid;grid-template-columns:repeat(12,minmax(0,1fr))!important;
   grid-auto-flow:row;align-items:stretch;gap:clamp(12px,1.7vw,22px)
 }
+/* Las filas tienen una unidad mínima cuando hay tarjetas de varias alturas.
+   Se expanden si el contenido necesita más espacio, sin recortarlo. */
+.event-card-grid:has(> .event-info-card:is([data-grid-height="2"],[data-grid-height="3"])){
+  grid-auto-rows:minmax(clamp(112px,26vw,164px),auto);
+}
 .event-card-grid>.event-info-card{
   position:relative;isolation:isolate;overflow:hidden;grid-column:span 12;
   min-width:0;box-sizing:border-box;padding:clamp(18px,2.5vw,30px);

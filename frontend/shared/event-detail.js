@@ -103,8 +103,9 @@
       const node = renderCard(card);
       if (embedded && card.localId != null) {
         node.dataset.editKey = 'card:' + card.localId;
+        if(card.tipo==='DECORACION'){node.removeAttribute('aria-hidden');node.setAttribute('aria-label','Widget decorativo: '+window.CrediaEventCards.widgetMotif(card.motivo).label);}
         node.draggable = true;
-        node.title = 'Arrastra sobre otra tarjeta para intercambiar su posición';
+        node.title = 'Arrastra sobre otro elemento para intercambiar su posición';
         node.querySelectorAll('img').forEach(image=>{image.draggable=false;});
       }
       return node;

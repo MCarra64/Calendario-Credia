@@ -12,6 +12,7 @@
     <link rel="stylesheet" href="shared/site.css">
     <script defer src="config.js"></script>
     <script defer src="shared/api.js"></script>
+    <script defer src="shared/event-cards.js"></script>
     <script defer src="shared/event-detail.js"></script>
     <style>
         body {
@@ -85,7 +86,7 @@
                 <h2>Conoce más sobre esta fecha</h2>
                 <p>Información y contenido adicional de la actividad.</p>
             </div>
-            <section aria-label="Información adicional" class="grid grid-cols-1 gap-5 md:grid-cols-12" id="event-cards">
+            <section aria-label="Información adicional" class="event-card-grid" id="event-cards">
             </section>
             <div id="no-event-cards" class="rounded-2xl bg-gris-claro p-6 text-sm text-light-on-surface-variant" hidden>
                 Esta actividad todavía no tiene tarjetas adicionales.</div>

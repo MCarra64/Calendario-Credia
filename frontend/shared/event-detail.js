@@ -101,7 +101,12 @@
     const active = (event.tarjetas || []).filter(card => card.activo).sort((a,b) => a.orden - b.orden);
     const nodes = active.map(card => {
       const node = renderCard(card);
-      if (embedded && card.localId != null) node.dataset.editKey = 'card:' + card.localId;
+      if (embedded && card.localId != null) {
+        node.dataset.editKey = 'card:' + card.localId;
+        node.draggable = true;
+        node.title = 'Arrastra sobre otra tarjeta para intercambiar su posición';
+        node.querySelectorAll('img').forEach(image=>{image.draggable=false;});
+      }
       return node;
     });
     cards.replaceChildren(...window.CrediaEventCards.arrange(active,nodes));
@@ -151,7 +156,43 @@
     }, { passive: false });
     const style = document.createElement('style');
     style.textContent = '[data-edit-key]{cursor:pointer} .credia-preview-selected{outline:3px solid #2B88D9!important;outline-offset:-3px!important;}';
+    style.textContent += ' .event-info-card[draggable=true]{cursor:grab} .event-info-card.credia-dragging{opacity:.65;cursor:grabbing} .event-info-card.credia-drop-target{outline:3px dashed #2B88D9!important;outline-offset:-4px!important;}';
     document.head.appendChild(style);
+    const cardGrid=document.getElementById('event-cards');
+    let draggedKey='';
+    function clearDrag(){
+      draggedKey='';
+      cardGrid.querySelectorAll('.credia-dragging,.credia-drop-target').forEach(node=>node.classList.remove('credia-dragging','credia-drop-target'));
+    }
+    cardGrid.addEventListener('dragstart',event=>{
+      const node=event.target.closest('.event-info-card[draggable=true]');
+      if(!node||!event.dataTransfer)return;
+      draggedKey=node.dataset.editKey;
+      event.dataTransfer.effectAllowed='move';
+      event.dataTransfer.setData('text/plain',draggedKey);
+      node.classList.add('credia-dragging');
+    });
+    cardGrid.addEventListener('dragover',event=>{
+      const node=event.target.closest('.event-info-card[draggable=true]');
+      if(!draggedKey||!node||node.dataset.editKey===draggedKey)return;
+      event.preventDefault();
+      event.dataTransfer.dropEffect='move';
+      cardGrid.querySelectorAll('.credia-drop-target').forEach(target=>target.classList.toggle('credia-drop-target',target===node));
+      node.classList.add('credia-drop-target');
+    });
+    cardGrid.addEventListener('dragleave',event=>{
+      const node=event.target.closest('.event-info-card[draggable=true]');
+      if(node&&!node.contains(event.relatedTarget))node.classList.remove('credia-drop-target');
+    });
+    cardGrid.addEventListener('drop',event=>{
+      const node=event.target.closest('.event-info-card[draggable=true]');
+      if(!draggedKey||!node)return;
+      event.preventDefault();
+      const from=draggedKey,to=node.dataset.editKey;
+      clearDrag();
+      if(from!==to)window.parent.postMessage({type:'credia:preview-reorder',from,to},window.location.origin);
+    });
+    cardGrid.addEventListener('dragend',clearDrag);
     const targets = {'event-cover':'cover','event-title':'input-title','event-category':'input-label','event-description':'input-description','event-location':'input-location','event-cover-day':'date','event-cover-month':'date','event-cover-year':'date','event-weekday':'date'};
     Object.entries(targets).forEach(([id,key]) => {const node=document.getElementById(id);if(node)node.dataset.editKey=key;});
     document.addEventListener('click', event => {

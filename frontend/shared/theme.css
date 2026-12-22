@@ -521,3 +521,19 @@ html{scroll-behavior:smooth}
     background-color:#0c141b!important;color:#f5f8f7!important;
   }
 }
+
+
+/* El selector de tema de detalle debe conservar exactamente el color del header principal. */
+body.page-detail .credia-shared-header .credia-theme-toggle.credia-theme-toggle-icon{
+  color:#176ba9!important;
+  background:transparent!important;
+  border:0!important;
+  box-shadow:none!important;
+}
+body.page-detail .credia-shared-header .credia-theme-toggle.credia-theme-toggle-icon svg{
+  color:currentColor!important;
+  stroke:currentColor!important;
+}
+:root.theme-dark body.page-detail .credia-shared-header .credia-theme-toggle.credia-theme-toggle-icon{
+  color:#80d2f2!important;
+}

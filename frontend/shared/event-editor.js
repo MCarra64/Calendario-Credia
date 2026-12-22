@@ -4,12 +4,21 @@
   if (!api || !form) return;
   const params = new URLSearchParams(window.location.search);
   let eventId = Number(params.get('id')) || null;
-  let currentStatus = 'BORRADOR';
+  let currentStatus = 'BORRADOR', saving = false, pendingUploads = 0, initialized = false;
   let coverMediaId = null, coverUrl = '', cards = [], cardSequence = 1;
   const message = document.getElementById('editor-message');
   const cardList = document.getElementById('cards-editor-list');
   const coverFile = document.getElementById('input-cover-file');
   const $ = (id) => document.getElementById(id);
+  const frame = $('preview-event');
+  let previewData = null;
+  function sendPreview() {
+    if (previewData && frame.contentWindow) frame.contentWindow.postMessage({ type: 'credia:preview-event', event: previewData }, window.location.origin);
+  }
+  window.addEventListener('message', event => {
+    if (event.origin === window.location.origin && event.source === frame.contentWindow && event.data?.type === 'credia:preview-ready') sendPreview();
+  });
+  frame.addEventListener('load', sendPreview);
   const make = (tag, className, text) => { const element = document.createElement(tag); if (className) element.className = className; if (text !== undefined) element.textContent = text; return element; };
   const input = (value, type = 'text', placeholder = '') => { const node = document.createElement('input'); node.className = 'input-control'; node.type = type; node.value = value ?? ''; node.placeholder = placeholder; return node; };
   const textarea = (value, placeholder = '') => { const node = document.createElement('textarea'); node.className = 'input-control'; node.rows = 3; node.value = value ?? ''; node.placeholder = placeholder; return node; };
@@ -18,9 +27,9 @@
   const shapeOptions = ['rounded', 'capsule', 'oval', 'editorial'];
   const sizeOptions = [{ value: 'full', label: 'Completa' }, { value: '7', label: '7/12' }, { value: '6', label: 'Mitad' }, { value: '5', label: '5/12' }];
 
-  function showMessage(text, error = false) { message.textContent = text; message.className = 'notice mb-6 ' + (error ? 'notice-error' : 'notice-success'); message.hidden = false; message.scrollIntoView({ behavior: 'smooth', block: 'nearest' }); }
+  function showMessage(text, error = false) { message.textContent = text; message.className = 'notice mb-6 ' + (error ? 'notice-error' : 'notice-success'); message.hidden = false; }
   async function guard() { if (!api.getToken()) { window.location.href = 'login.html'; return false; } try { await api.me(); return true; } catch { api.clearToken(); window.location.href = 'login.html'; return false; } }
-  async function upload(file, onSuccess, statusNode) { if (!file) return; statusNode.textContent = 'Subiendo imagen...'; try { const result = await api.uploadMedia(file); onSuccess(result.data); statusNode.textContent = 'Imagen cargada correctamente.'; renderPreview(); } catch (error) { statusNode.textContent = error.message; throw error; } }
+  async function upload(file, onSuccess, statusNode) { if (!file) return; pendingUploads++; updateActions(); statusNode.textContent = 'Subiendo imagen...'; try { const result = await api.uploadMedia(file); onSuccess(result.data); statusNode.textContent = 'Imagen cargada correctamente.'; renderPreview(); } catch (error) { statusNode.textContent = error.message; throw error; } finally { pendingUploads--; updateActions(); } }
   function getDateMode() { return document.querySelector('input[name="date-mode"]:checked')?.value || 'UNICA'; }
   function toggleDateMode() { const annual = getDateMode() === 'ANUAL'; $('single-date-fields').hidden = annual; $('annual-date-fields').hidden = !annual; }
   function setDateDefaults() { const d = new Date(); const iso = d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); $('input-date').value = /^\d{4}-\d{2}-\d{2}$/.test(params.get('fecha') || '') ? params.get('fecha') : iso; }
@@ -64,10 +73,10 @@
         const imageRow = make('div', 'mt-3 flex flex-col gap-3 sm:flex-row sm:items-center');
         const file = document.createElement('input'); file.type = 'file'; file.accept = 'image/jpeg,image/png,image/webp,image/avif'; file.setAttribute('aria-label', 'Seleccionar imagen para la tarjeta (máximo 15 MB)'); file.className = 'block min-w-0 flex-1 text-xs file:mr-2 file:rounded-full file:border-0 file:bg-white file:px-3 file:py-2 file:text-xs file:font-semibold';
         const status = make('p', 'text-xs text-light-on-surface-variant', card.media_id ? 'Imagen cargada.' : 'Selecciona una imagen para esta tarjeta.');
-        file.addEventListener('change', async () => { const selected = file.files?.[0]; if (!selected) return; try { await upload(selected, media => { card.media_id = media.media_id; card.media_url = media.url; }, status); } catch { } });
+        file.addEventListener('change', async () => { const selected = file.files?.[0]; if (!selected) return; const previous = card.media_url; const local = URL.createObjectURL(selected); file.disabled = true; card.media_url = local; renderPreview(); try { await upload(selected, media => { card.media_id = media.media_id; card.media_url = media.url; }, status); } catch { card.media_url = previous; } finally { file.disabled = false; renderPreview(); URL.revokeObjectURL(local); } });
         imageRow.append(file, status); panel.appendChild(field('Fotografía', imageRow));
         if (card.media_url) { const img = make('img', 'mt-3 max-h-44 w-auto rounded-xl object-cover'); img.src = card.media_url; img.alt = card.texto_alternativo || card.titulo; panel.appendChild(img); }
-        const altInput = input(card.texto_alternativo, 'text', 'Descripción accesible de la imagen'); altInput.maxLength = 255; altInput.addEventListener('input', () => { card.texto_alternativo = altInput.value; }); const altField = field('Texto alternativo', altInput); altField.classList.add('mt-3'); panel.appendChild(altField);
+        const altInput = input(card.texto_alternativo, 'text', 'Descripción accesible de la imagen'); altInput.maxLength = 255; altInput.addEventListener('input', () => { card.texto_alternativo = altInput.value; renderPreview(); }); const altField = field('Texto alternativo', altInput); altField.classList.add('mt-3'); panel.appendChild(altField);
       }
       const appearance = make('div', 'editor-card-appearance');
       const groups = [
@@ -107,54 +116,27 @@
   }
   function renderPreview() {
     const title = $('input-title').value.trim() || 'Título del evento';
-    const label = $('input-label').value.trim() || $('input-category').selectedOptions[0]?.textContent || 'Actividad';
-    const description = $('input-description').value.trim();
-    const location = $('input-location').value.trim();
-    let date = null, dateText = 'Fecha por confirmar';
-    if (getDateMode() === 'ANUAL') {
-      const day = Number($('input-day').value) || 1, month = Number($('input-month').value) || 1;
-      date = new Date(2024, month - 1, day);
-      dateText = date.toLocaleDateString('es-HN', {day:'2-digit',month:'long'});
-    } else if ($('input-date').value) {
-      const parts = $('input-date').value.split('-').map(Number);
-      date = new Date(parts[0], parts[1]-1, parts[2]);
-      dateText = date.toLocaleDateString('es-HN', {day:'2-digit',month:'long',year:'numeric'});
-    }
-    const day = date ? String(date.getDate()) : '—';
-    const month = date ? date.toLocaleDateString('es-HN',{month:'long'}).toUpperCase() : 'POR CONFIRMAR';
-    const year = date && getDateMode() !== 'ANUAL' ? String(date.getFullYear()) : '';
-    $('preview-event-day').textContent = day;
-    $('preview-event-month').textContent = month;
-    $('preview-event-year').textContent = year;
-    $('preview-event-date').textContent = dateText;
-    $('preview-event-weekday').textContent = date ? date.toLocaleDateString('es-HN',{weekday:'long'}) : '';
-    $('preview-event-title').textContent = title;
-    $('preview-event-category').textContent = label;
-    $('preview-event-description').textContent = description;
-    $('preview-event-description').hidden = !description;
-    $('preview-event-location').textContent = location ? 'Lugar: ' + location : '';
-    $('preview-event-location').hidden = !location;
-    const color = selectedCoverColor();
-    const cover = $('preview-event-cover');
-    cover.className = 'detail-preview-cover credia-event-cover cover-style-fullbleed cover-theme-' + $('input-theme').value;
-    cover.style.backgroundColor = color;
-    cover.style.setProperty('--cover-fade-color', color);
-    const stage = cover.querySelector('.editorial-photo-stage');
-    stage.style.backgroundColor = color;
-    cover.querySelector('.event-cover-copy').style.backgroundColor = color;
-    stage.querySelector('.detail-hero').style.background = 'linear-gradient(to top,' + color + 'F2 0%,' + color + 'B8 22%,' + color + '55 46%,' + color + '00 76%)';
-    const image = $('preview-event-image');
-    if (coverUrl) { image.src = coverUrl; image.alt = $('input-cover-alt').value.trim() || title; image.hidden = false; }
-    else { image.removeAttribute('src'); image.hidden = true; }
-    $('editor-mini-date').textContent = day;
-    $('editor-mini-label').textContent = label;
+    const category = $('input-category').selectedOptions[0]?.textContent || 'Actividad';
+    const label = $('input-label').value.trim();
+    let dates = [];
+    try { dates = currentDates(); } catch { /* incomplete dates while editing */ }
+    const first = dates[0];
+    $('editor-mini-date').textContent = first ? (first.tipo_recurrencia === 'ANUAL' ? first.dia : Number(first.fecha_unica.slice(-2))) : '—';
+    $('editor-mini-label').textContent = label || category;
     $('editor-mini-title').textContent = title;
-    document.querySelectorAll('.editor-card-mini').forEach(node => { const card = cards.find(c => String(c.localId) === node.dataset.cardId); if(card) node.replaceChildren(window.CrediaEventCards.render(card)); });
-    const preview = $('preview-cards');
-    preview.replaceChildren();
-    const activeCards = cards.filter(card => card.activo !== false);
-    activeCards.forEach(card => preview.appendChild(window.CrediaEventCards.render(card)));
-    $('preview-no-cards').hidden = activeCards.length > 0;
+    $('editor-cover-preview').style.backgroundColor = selectedCoverColor();
+    document.querySelectorAll('.editor-card-mini').forEach(node => {
+      const card = cards.find(c => String(c.localId) === node.dataset.cardId);
+      if (card) node.replaceChildren(window.CrediaEventCards.render(card));
+    });
+    previewData = {
+      titulo: title, categoria: category, etiqueta: label,
+      descripcion: $('input-description').value.trim(), ubicacion: $('input-location').value.trim(),
+      portada_url: coverUrl, portada_alt: $('input-cover-alt').value.trim(),
+      tema_portada: $('input-theme').value, estilo_portada: 'fullbleed',
+      fechas: dates, tarjetas: cards.map((card, index) => ({ ...card, orden: index + 1, activo: card.activo !== false }))
+    };
+    sendPreview();
   }
   function hydrateEvent(event) {
     currentStatus = event.estado_codigo || 'BORRADOR'; $('editor-heading').textContent = 'Editar evento'; $('event-status').textContent = event.estado || currentStatus;
@@ -184,30 +166,56 @@
     else { payload.estado_codigo = 'BORRADOR'; result = await api.post('/api/admin/events', payload); eventId = result.data.evento_id; history.replaceState(null, '', window.location.pathname + '?id=' + encodeURIComponent(eventId)); $('editor-heading').textContent = 'Editar evento'; }
     currentStatus = result.data.estado_codigo || currentStatus; $('event-status').textContent = result.data.estado || currentStatus; return result.data;
   }
-  async function saveDraft() { const button = $('save-draft'); button.disabled = true; button.textContent = 'Guardando...'; try { await saveEvent(); showMessage('El evento se guardó correctamente.'); } catch (error) { showMessage(error.message, true); } finally { button.disabled = false; button.textContent = eventId ? 'Guardar cambios' : 'Guardar borrador'; } }
-  async function publishEvent() { const button = $('publish-event'); button.disabled = true; button.textContent = 'Publicando...'; try { await saveEvent(); const result = await api.patch('/api/admin/events/' + eventId + '/publication', { estado_codigo: 'PUBLICADO' }); currentStatus = 'PUBLICADO'; $('event-status').textContent = result.data.estado || 'Publicado'; showMessage('El evento fue publicado y ya puede aparecer en el calendario público.'); } catch (error) { showMessage(error.message, true); } finally { button.disabled = false; button.textContent = 'Guardar y publicar'; } }
-  function showMessage(text, error = false) { message.textContent = text; message.className = 'notice mb-6 ' + (error ? 'notice-error' : 'notice-success'); message.hidden = false; message.scrollIntoView({ behavior: 'smooth', block: 'nearest' }); }
+  function updateActions() {
+    $('save-changes').hidden = !eventId;
+    $('publish-event').hidden = !!eventId && currentStatus === 'PUBLICADO';
+    ['save-draft', 'save-changes', 'publish-event'].forEach(id => { $(id).disabled = saving || pendingUploads > 0 || !initialized; });
+  }
+  async function performSave(action) {
+    if (saving || pendingUploads || !initialized) return;
+    if (action === 'draft' && currentStatus === 'PUBLICADO' && !window.confirm('Guardar como borrador retirará este evento del calendario público. ¿Continuar?')) return;
+    const button = $(action === 'draft' ? 'save-draft' : action === 'publish' ? 'publish-event' : 'save-changes');
+    const label = button.textContent;
+    saving = true; updateActions(); button.textContent = 'Guardando...';
+    try {
+      await saveEvent();
+      const status = action === 'draft' ? 'BORRADOR' : action === 'publish' ? 'PUBLICADO' : currentStatus;
+      if (status !== currentStatus) {
+        const result = await api.patch('/api/admin/events/' + eventId + '/publication', { estado_codigo: status });
+        currentStatus = status; $('event-status').textContent = result.data.estado || status;
+      }
+      showMessage(action === 'publish' ? 'El evento fue publicado.' : action === 'draft' ? 'Borrador guardado correctamente.' : 'Cambios guardados correctamente.');
+    } catch (error) { showMessage(error.message, true); }
+    finally { saving = false; button.textContent = label; updateActions(); }
+  }
 
   document.querySelectorAll('input[name="date-mode"]').forEach(radio => radio.addEventListener('change', () => { toggleDateMode(); renderPreview(); }));
-  ['input-date', 'input-month', 'input-day', 'input-title', 'input-label', 'input-description', 'input-location', 'input-cover-alt'].forEach(id => $(id).addEventListener('input', renderPreview));
+  ['input-date', 'input-month', 'input-day', 'input-title', 'input-label', 'input-description', 'input-location', 'input-cover-alt', 'input-year-start', 'input-year-end'].forEach(id => $(id).addEventListener('input', renderPreview));
   $('input-category').addEventListener('change', renderPreview);
   document.querySelectorAll('[data-add-card]').forEach(button => button.addEventListener('click', () => addCard(button.dataset.addCard)));
   document.querySelectorAll('[data-cover-color]').forEach(button => button.addEventListener('click', () => setCoverTheme(button.dataset.coverColor)));
   function setEditorMode(mode) {
-    const preview = mode === 'preview';
+    const preview = mode !== 'editor';
     document.body.classList.toggle('editor-preview-mode', preview);
+    document.body.classList.toggle('editor-desktop-preview', mode === 'desktop');
+    document.body.classList.toggle('editor-mobile-preview', mode === 'mobile');
     $('tab-configurar').classList.toggle('is-active', !preview);
-    $('tab-preview').classList.toggle('is-active', preview);
+    $('tab-preview').classList.toggle('is-active', mode === 'desktop');
     $('tab-configurar').setAttribute('aria-selected', String(!preview));
-    $('tab-preview').setAttribute('aria-selected', String(preview));
-    $('preview-toggle').textContent = preview ? 'Seguir editando' : 'Vista previa';
-    if (preview) renderPreview();
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+    $('tab-preview').setAttribute('aria-selected', String(mode === 'desktop'));
+    $('preview-toggle').textContent = mode === 'mobile' ? 'Seguir editando' : 'Vista previa móvil';
+    $('preview-heading').textContent = mode === 'desktop' ? 'Vista de escritorio' : 'Vista móvil';
+    frame.title = mode === 'desktop' ? 'Vista de escritorio del evento' : 'Vista móvil del evento';
+    renderPreview();
   }
   $('tab-configurar').addEventListener('click', () => setEditorMode('editor'));
-  $('tab-preview').addEventListener('click', () => setEditorMode('preview'));
-  $('preview-toggle').addEventListener('click', () => setEditorMode(document.body.classList.contains('editor-preview-mode') ? 'editor' : 'preview'));
-  $('save-draft').addEventListener('click', saveDraft); $('publish-event').addEventListener('click', publishEvent); $('logout-button').addEventListener('click', () => api.logout());
+  $('tab-preview').addEventListener('click', () => setEditorMode('desktop'));
+  $('preview-toggle').addEventListener('click', () => setEditorMode(document.body.classList.contains('editor-mobile-preview') ? 'editor' : 'mobile'));
+  $('save-draft').addEventListener('click', () => performSave('draft'));
+  $('save-changes').addEventListener('click', () => performSave('changes'));
+  $('publish-event').addEventListener('click', () => performSave('publish'));
+  $('logout-button').addEventListener('click', () => api.logout());
+  updateActions();
   coverFile.addEventListener('change', async (event) => {
     event.preventDefault();
     event.stopPropagation();
@@ -229,6 +237,8 @@
       return;
     }
     const localUrl = URL.createObjectURL(file);
+    coverUrl = localUrl;
+    pendingUploads++; coverFile.disabled = true; updateActions(); renderPreview();
     preview.src = localUrl;
     preview.hidden = false;
     empty.hidden = true;
@@ -254,13 +264,14 @@
       }
       status.textContent = 'No se pudo subir la imagen: ' + error.message;
     } finally {
+      pendingUploads--; coverFile.disabled = false; updateActions(); renderPreview();
       URL.revokeObjectURL(localUrl);
     }
   });
 
   async function init() {
     if (!(await guard())) return;
-    try { setDateDefaults(); await loadCatalogs(); if (eventId) { const result = await api.get('/api/admin/events/' + eventId); hydrateEvent(result.data); } else { renderCards(); renderPreview(); } toggleDateMode(); renderPreview(); $('save-draft').textContent = eventId ? 'Guardar cambios' : 'Guardar borrador'; }
+    try { setDateDefaults(); await loadCatalogs(); if (eventId) { const result = await api.get('/api/admin/events/' + eventId); hydrateEvent(result.data); } else { renderCards(); renderPreview(); } toggleDateMode(); renderPreview(); initialized = true; updateActions(); }
     catch (error) { showMessage(error.message, true); }
   }
   init();

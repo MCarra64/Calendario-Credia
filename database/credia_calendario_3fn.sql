@@ -287,6 +287,8 @@ CREATE TABLE IF NOT EXISTS tarjetas_evento (
   etiqueta         VARCHAR(80) NULL,
   icono            VARCHAR(24) NOT NULL DEFAULT 'auto',
   decoracion       VARCHAR(16) NOT NULL DEFAULT 'organica',
+  alto             TINYINT UNSIGNED NOT NULL DEFAULT 1,
+  alineacion       VARCHAR(12) NOT NULL DEFAULT 'auto',
   activo           BOOLEAN NOT NULL DEFAULT TRUE,
   creado_en        DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
   actualizado_en   DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP

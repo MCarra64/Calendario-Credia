@@ -56,6 +56,16 @@
   }
 
   // Both the public route and the editor iframe use the exact same renderer.
+  const embedded = params.get('preview') === 'editor' && window.parent !== window;
+  let selectedKey = '';
+  function highlightPreview(key, reveal = false) {
+    selectedKey = key;
+    document.querySelectorAll('[data-edit-key]').forEach(node => {
+      const selected = node.dataset.editKey === key;
+      node.classList.toggle('credia-preview-selected', selected);
+      if (selected && reveal) node.scrollIntoView({block:'nearest', behavior:'smooth'});
+    });
+  }
   function renderEvent(event) {
     document.title = 'CREDIA — ' + event.titulo;
     document.getElementById('event-title').textContent = event.titulo;
@@ -89,7 +99,12 @@
     location.hidden = !event.ubicacion;
     const cards = document.getElementById('event-cards');
     const active = (event.tarjetas || []).filter(card => card.activo).sort((a,b) => a.orden - b.orden);
-    cards.replaceChildren(...active.map(renderCard));
+    cards.replaceChildren(...active.map(card => {
+      const node = renderCard(card);
+      if (embedded && card.localId != null) node.dataset.editKey = 'card:' + card.localId;
+      return node;
+    }));
+    if (embedded) highlightPreview(selectedKey);
     document.getElementById('no-event-cards').hidden = active.length > 0;
     loading.hidden = true;
     errorBox.hidden = true;
@@ -133,10 +148,23 @@
         scroll.scrollTop += delta;
       }
     }, { passive: false });
+    const style = document.createElement('style');
+    style.textContent = '[data-edit-key]{cursor:pointer} .credia-preview-selected{outline:3px solid #2B88D9!important;outline-offset:-3px!important;}';
+    document.head.appendChild(style);
+    const targets = {'event-cover':'cover','event-title':'input-title','event-category':'input-label','event-description':'input-description','event-location':'input-location','event-cover-day':'date','event-cover-month':'date','event-cover-year':'date','event-weekday':'date'};
+    Object.entries(targets).forEach(([id,key]) => {const node=document.getElementById(id);if(node)node.dataset.editKey=key;});
+    document.addEventListener('click', event => {
+      const node=event.target.closest('[data-edit-key]');
+      if (!node) return;
+      event.preventDefault();
+      highlightPreview(node.dataset.editKey);
+      window.parent.postMessage({type:'credia:preview-select',key:node.dataset.editKey},window.location.origin);
+    },true);
     // Only accept unsaved data from the embedding same-origin editor.
     document.querySelectorAll('[data-return-previous], .credia-header-brand').forEach(link => link.addEventListener('click', event => event.preventDefault()));
     window.addEventListener('message', message => {
-      if (message.origin !== window.location.origin || message.source !== window.parent || message.data?.type !== 'credia:preview-event') return;
+      if (message.origin !== window.location.origin || message.source !== window.parent || !['credia:preview-event','credia:editor-select'].includes(message.data?.type)) return;
+      if (message.data.type === 'credia:editor-select') { highlightPreview(message.data.key, message.data.reveal); return; }
       if (message.data.event && typeof message.data.event === 'object') renderEvent(message.data.event);
     });
     window.parent.postMessage({ type: 'credia:preview-ready' }, window.location.origin);

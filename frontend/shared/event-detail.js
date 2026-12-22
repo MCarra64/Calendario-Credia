@@ -16,7 +16,7 @@
     return el;
   };
   function getEventDate(event) {
-    let iso = dateParam && /^\\d{4}-\\d{2}-\\d{2}$/.test(dateParam) ? dateParam : '';
+    let iso = dateParam && /^\d{4}-\d{2}-\d{2}$/.test(dateParam) ? dateParam : '';
     if (!iso) {
       const date = (event.fechas || [])[0];
       if (!date) return null;
@@ -55,6 +55,47 @@
     return window.CrediaEventCards.render(card);
   }
 
+  // Both the public route and the editor iframe use the exact same renderer.
+  function renderEvent(event) {
+    document.title = 'CREDIA — ' + event.titulo;
+    document.getElementById('event-title').textContent = event.titulo;
+    const eventDate = getEventDate(event);
+    document.getElementById('event-category').textContent = event.etiqueta || event.categoria || 'Actividad';
+    document.getElementById('event-cover-day').textContent = eventDate ? String(eventDate.getDate()) : '—';
+    document.getElementById('event-cover-month').textContent = eventDate ? eventDate.toLocaleDateString('es-HN', { month: 'long' }).toUpperCase() : 'POR CONFIRMAR';
+    document.getElementById('event-cover-year').textContent = eventDate ? String(eventDate.getFullYear()) : '';
+    document.getElementById('event-weekday').textContent = eventDate ? eventDate.toLocaleDateString('es-HN', { weekday: 'long' }) : '';
+    const cover = document.getElementById('event-cover');
+    const palette = { ink:'#151C25', azul:'#2B88D9', celeste:'#80D2F2', verde:'#A2BF39', 'verde-oliva':'#A2A63C', gris:'#F2F2F2', blanco:'#FFFFFF', 'azul-acciones':'#0061A4' };
+    const theme = Object.prototype.hasOwnProperty.call(palette, event.tema_portada) ? event.tema_portada : 'ink';
+    for (const name of [...cover.classList]) if (name.startsWith('cover-theme-')) cover.classList.remove(name);
+    cover.classList.add('cover-style-fullbleed', 'cover-theme-' + theme);
+    cover.classList.toggle('cover-without-image', !event.portada_url);
+    cover.style.backgroundColor = palette[theme];
+    cover.querySelector('.event-cover-copy').style.backgroundColor = palette[theme];
+    cover.querySelector('.editorial-photo-stage').style.backgroundColor = palette[theme];
+    cover.style.setProperty('--cover-fade-color', palette[theme]);
+    const image = document.getElementById('event-image');
+    if (event.portada_url) {
+      if (image.getAttribute('src') !== event.portada_url) image.src = event.portada_url;
+      image.alt = event.portada_alt || event.titulo;
+      image.hidden = false;
+    } else { image.removeAttribute('src'); image.hidden = true; }
+    const description = document.getElementById('event-description');
+    description.textContent = event.descripcion || '';
+    description.hidden = !event.descripcion;
+    const location = document.getElementById('event-location');
+    location.textContent = event.ubicacion ? 'Lugar: ' + event.ubicacion : '';
+    location.hidden = !event.ubicacion;
+    const cards = document.getElementById('event-cards');
+    const active = (event.tarjetas || []).filter(card => card.activo).sort((a,b) => a.orden - b.orden);
+    cards.replaceChildren(...active.map(renderCard));
+    document.getElementById('no-event-cards').hidden = active.length > 0;
+    loading.hidden = true;
+    errorBox.hidden = true;
+    content.hidden = false;
+  }
+
   async function load() {
     if (!slug) {
       loading.hidden = true;
@@ -65,60 +106,22 @@
     wireReturnLinks();
     try {
       const result = await api.get('/api/public/events/' + encodeURIComponent(slug), { auth: false });
-      const event = result.data;
-      document.title = 'CREDIA — ' + event.titulo;
-      document.getElementById('event-title').textContent = event.titulo;
-      const eventDate = getEventDate(event);
-      document.getElementById('event-category').textContent = event.categoria || event.etiqueta || 'Actividad';
-      if (eventDate) {
-        document.getElementById('event-cover-day').textContent = String(eventDate.getDate());
-        document.getElementById('event-cover-month').textContent = eventDate.toLocaleDateString('es-HN', { month: 'long' }).toUpperCase();
-        document.getElementById('event-cover-year').textContent = String(eventDate.getFullYear());
-        document.getElementById('event-weekday').textContent = eventDate.toLocaleDateString('es-HN', { weekday: 'long' });
-      } else {
-        document.getElementById('event-cover-day').textContent = '—';
-        document.getElementById('event-cover-month').textContent = 'POR CONFIRMAR';
-        document.getElementById('event-cover-year').textContent = '';
-      }
-
-      const cover = document.getElementById('event-cover');
-      const style = 'fullbleed';
-      const theme = ['ink', 'azul', 'celeste', 'verde', 'verde-oliva', 'gris', 'blanco', 'azul-acciones'].includes(event.tema_portada) ? event.tema_portada : 'ink';
-      cover.classList.add('cover-style-' + style, 'cover-theme-' + theme);
-      const palette = { ink:'#151C25', azul:'#2B88D9', celeste:'#80D2F2', verde:'#A2BF39', 'verde-oliva':'#A2A63C', gris:'#F2F2F2', blanco:'#FFFFFF', 'azul-acciones':'#0061A4' };
-      cover.style.backgroundColor = palette[theme] || palette.ink;
-      cover.querySelector('.event-cover-copy').style.backgroundColor = palette[theme] || palette.ink;
-      cover.querySelector('.editorial-photo-stage').style.backgroundColor = palette[theme] || palette.ink;
-      cover.style.setProperty('--cover-fade-color', palette[theme] || palette.ink);
-      if (event.portada_url) {
-        const image = document.getElementById('event-image');
-        image.src = event.portada_url;
-        image.alt = event.portada_alt || event.titulo;
-        image.hidden = false;
-      } else cover.classList.add('cover-without-image');
-
-      const description = document.getElementById('event-description');
-      if (event.descripcion) {
-        description.textContent = event.descripcion;
-        description.hidden = false;
-      }
-      const location = document.getElementById('event-location');
-      if (event.ubicacion) {
-        location.textContent = 'Lugar: ' + event.ubicacion;
-        location.hidden = false;
-      }
-
-      const cards = document.getElementById('event-cards');
-      cards.replaceChildren();
-      (event.tarjetas || []).filter((card) => card.activo).sort((a, b) => a.orden - b.orden).forEach((card) => cards.appendChild(renderCard(card)));
-      document.getElementById('no-event-cards').hidden = (event.tarjetas || []).some((card) => card.activo);
-      loading.hidden = true;
-      content.hidden = false;
+      renderEvent(result.data);
     } catch (err) {
       loading.hidden = true;
       errorBox.hidden = false;
       errorBox.textContent = err.message;
     }
   }
-  load();
+  if (params.get('preview') === 'editor' && window.parent !== window) {
+    document.documentElement.style.overscrollBehavior = 'none';
+    document.body.style.overscrollBehavior = 'none';
+    // Only accept unsaved data from the embedding same-origin editor.
+    document.querySelectorAll('[data-return-previous], .credia-header-brand').forEach(link => link.addEventListener('click', event => event.preventDefault()));
+    window.addEventListener('message', message => {
+      if (message.origin !== window.location.origin || message.source !== window.parent || message.data?.type !== 'credia:preview-event') return;
+      if (message.data.event && typeof message.data.event === 'object') renderEvent(message.data.event);
+    });
+    window.parent.postMessage({ type: 'credia:preview-ready' }, window.location.origin);
+  } else load();
 })();

@@ -130,23 +130,7 @@
     const preview = $('preview-cards');
     preview.replaceChildren();
     const activeCards = cards.filter(card => card.activo !== false);
-    activeCards.forEach((card, index) => {
-      const article = make('article', 'card-color-' + (colorOptions.includes(card.color) ? card.color : 'gris') + ' card-shape-' + (shapeOptions.includes(card.forma) ? card.forma : 'rounded') + ' event-info-card overflow-hidden p-5');
-      if (card.tipo === 'IMAGEN' && card.media_url) {
-        const img = make('img','mb-4 max-h-72 w-full rounded-xl object-cover');
-        img.src = card.media_url; img.alt = card.texto_alternativo || card.titulo || 'Imagen de la actividad'; img.loading='lazy'; article.appendChild(img);
-      }
-      if (card.tipo === 'CIFRA' && card.valor_destacado) article.appendChild(make('p','mb-2 text-4xl font-extrabold leading-none',card.valor_destacado));
-      article.appendChild(make('h3','text-lg font-bold leading-snug',card.titulo || ''));
-      if (card.contenido) article.appendChild(make('p','mt-2 whitespace-pre-line text-sm leading-6 opacity-90',card.contenido));
-      if (card.tipo === 'LISTA' && card.items?.length) {
-        const list=make('ol','mt-4 flex flex-col gap-3');
-        card.items.forEach((item,i)=>{const li=make('li','flex items-start gap-3 text-sm leading-6');li.appendChild(make('span','flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-white/70 text-xs font-bold text-ink',String(i+1)));li.appendChild(make('span','pt-0.5',item.contenido));list.appendChild(li);});
-        article.appendChild(list);
-      }
-      if (card.tipo === 'ACCION' && card.texto_boton) article.appendChild(make('span','mt-4 inline-flex rounded-full bg-white/85 px-4 py-2 text-xs font-bold text-ink',card.texto_boton));
-      preview.appendChild(article);
-    });
+    activeCards.forEach(card => preview.appendChild(window.CrediaEventCards.render(card)));
     $('preview-no-cards').hidden = activeCards.length > 0;
   }
   function hydrateEvent(event) {

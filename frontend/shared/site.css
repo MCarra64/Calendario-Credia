@@ -2362,7 +2362,7 @@ body.page-editor .detail-preview-main #preview-cards{display:grid;grid-template-
     overflow:visible!important;
   }
   body.bg-light-surface.flex>header.credia-shared-header{
-    flex:0 0 72px;
+    flex:0 0 var(--credia-header-height);
     margin:0!important;
     padding:0!important;
   }
@@ -2440,10 +2440,8 @@ body.page-editor .detail-preview-main #preview-cards{display:grid;grid-template-
     display:block!important;
     position:relative!important;
     z-index:5!important;
-    flex:0 0 72px!important;
+    flex:0 0 var(--credia-header-height)!important;
     width:100%!important;
-    height:72px!important;
-    min-height:72px!important;
     margin:0!important;
     padding:0!important;
     border:0!important;
@@ -2453,8 +2451,6 @@ body.page-editor .detail-preview-main #preview-cards{display:grid;grid-template-
   }
   body.bg-light-surface.flex>header.credia-shared-header>.credia-header-inner{
     width:100%!important;
-    height:72px!important;
-    min-height:72px!important;
     margin:0!important;
     padding-top:8px!important;
     padding-bottom:8px!important;

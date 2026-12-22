@@ -14,6 +14,7 @@
   position:absolute;inset:0;display:block;width:100%;height:100%;
   max-width:none;object-fit:cover;object-position:center 46%;
 }
+:is(body.page-detail #event-cover,body.page-editor #preview-event-cover).credia-event-cover.cover-style-fullbleed .editorial-photo-stage>img[hidden]{display:none!important}
 :is(body.page-detail #event-cover,body.page-editor #preview-event-cover).credia-event-cover.cover-style-fullbleed .editorial-photo-stage .detail-hero{
   position:absolute;inset:0;
   background:linear-gradient(180deg,rgba(10,18,16,.12) 0%,rgba(10,18,16,.02) 42%,rgba(12,20,24,.28) 66%,rgba(21,28,37,.78) 88%,var(--cover-fade-color,#151C25) 100%)!important;

@@ -32,9 +32,17 @@
         <button id="logout-button" type="button" class="editor-logout">Cerrar sesión</button>
       </div>
     </div>
-    <div class="editor-mode-tabs" role="tablist" aria-label="Modo de edición">
-      <button id="tab-configurar" type="button" role="tab" aria-selected="true" class="is-active">Configurar</button>
-      <button id="tab-preview" type="button" role="tab" aria-selected="false">Vista de escritorio</button>
+    <div class="editor-toolbar">
+      <div class="editor-mode-tabs" role="tablist" aria-label="Modo de edición">
+        <button id="tab-configurar" type="button" role="tab" aria-selected="true" class="is-active">Configurar</button>
+        <button id="tab-mobile-preview" type="button" role="tab" aria-selected="false">Vista móvil</button>
+        <button id="tab-preview" type="button" role="tab" aria-selected="false">Vista de escritorio</button>
+      </div>
+      <div class="editor-save-actions" role="group" aria-label="Acciones del evento">
+        <button id="save-draft" type="button" class="btn-secondary">Guardar borrador</button>
+        <button id="save-changes" type="button" class="btn-primary" hidden>Guardar cambios</button>
+        <button id="publish-event" type="button" class="btn-primary">Guardar y publicar</button>
+      </div>
     </div>
   </header>
 
@@ -115,23 +123,12 @@
         </section>
       </div>
 
-      <aside id="editor-preview-panel" class="editor-preview-panel">
-        <section class="editor-preview-card">
-          <div class="editor-section-heading"><h2 id="preview-heading">Vista móvil</h2><span class="editor-live-dot">En vivo</span></div>
-          <div class="editor-frame-container">
-            <iframe id="preview-event" src="detalle-actividad.html?preview=editor" title="Vista móvil del evento"></iframe>
-          </div>
-        </section>
+      <aside id="editor-preview-panel" class="editor-preview-panel" aria-label="Vista previa del evento">
+        <iframe id="preview-event" src="detalle-actividad.html?preview=editor" title="Vista móvil del evento"></iframe>
       </aside>
     </div>
   </main>
 
-  <div class="editor-action-dock" role="group" aria-label="Acciones del evento">
-    <button id="preview-toggle" type="button" class="btn-secondary editor-preview-toggle">Vista previa móvil</button>
-    <button id="save-draft" type="button" class="btn-secondary editor-save-draft">Guardar borrador</button>
-    <button id="save-changes" type="button" class="btn-primary editor-save-changes" hidden>Guardar cambios</button>
-    <button id="publish-event" type="button" class="btn-primary editor-publish">Guardar y publicar</button>
-  </div>
   <script defer src="shared/theme.js"></script>
 </body>
 </html>

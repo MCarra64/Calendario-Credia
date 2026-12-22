@@ -8,17 +8,6 @@ body{min-height:100vh}
 .cal-day.has-events:after{content:'';position:absolute;bottom:3px;left:50%;transform:translateX(-50%);width:5px;height:5px;border-radius:9999px;background:#526600}
 .cal-day.selected{background:#0061A4;color:#fff}
 .cal-day.selected:after{background:#80D2F2}
-.card-shape-rounded{border-radius:20px}
-.card-shape-capsule{border-radius:30px}
-.card-shape-oval{border-radius:32px 18px 32px 18px}
-.card-shape-editorial{border-radius:6px 22px 6px 22px}
-.card-color-ink{background:#151C25;color:#fff}
-.card-color-azul{background:#0061A4;color:#fff}
-.card-color-celeste-soft{background:#DEF4FF;color:#1A1C1C}
-.card-color-celeste{background:#80D2F2;color:#1A1C1C}
-.card-color-verde{background:#A2BF39;color:#1A1C1C}
-.card-color-verde-soft{background:#FAFFE4;color:#1A1C1C}
-.card-color-gris{background:#F2F2F2;color:#1A1C1C}
 .input-control{width:100%;border:1px solid #C6C6C7;border-radius:12px;background:#fff;padding:11px 13px;color:#1A1C1C;outline:none}
 .input-control:focus{border-color:#0061A4;box-shadow:0 0 0 2px rgba(0,97,164,.12)}
 .btn-primary{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:#0061A4;color:#fff;padding:12px 20px;border-radius:9999px;font-weight:500;transition:background .15s ease}
@@ -95,9 +84,7 @@ button,a{touch-action:manipulation}
   #event-form section h2{font-size:1.15rem;line-height:1.3}
   /* Detalle de actividad y acceso */
   #event-cover h1{font-size:clamp(2rem,9vw,3rem);line-height:1.12}
-  #event-content{min-width:0}
-  #event-cards>*{grid-column:1/-1;min-width:0}
-  body.flex>main{border-radius:20px}
+  #event-content{min-width:0}body.flex>main{border-radius:20px}
   body.flex>main>section:last-child{padding:24px 20px}
 }
 @media(max-width:380px){
@@ -863,9 +850,7 @@ body.page-calendar #proximas-fechas-lista p{line-height:1.6}
   body.page-detail .detail-main{width:100%;max-width:none;margin:0;padding:clamp(40px,5vw,80px) clamp(28px,5vw,100px)!important}
   body.page-detail #event-content{width:100%;max-width:1440px;margin:0 auto}
   body.page-detail #event-description-wrap{max-width:1100px}
-  body.page-detail #event-cards{grid-template-columns:repeat(12,minmax(0,1fr));gap:24px}
-  body.page-detail #event-cards>*{min-width:0}
-  body.page-detail footer{padding-left:clamp(28px,5vw,100px);padding-right:clamp(28px,5vw,100px)}
+  body.page-detail #event-cards{grid-template-columns:repeat(12,minmax(0,1fr));gap:24px}body.page-detail footer{padding-left:clamp(28px,5vw,100px);padding-right:clamp(28px,5vw,100px)}
 }
 @media(max-width:767px){
   body.page-detail .detail-page-shell{width:100%;max-width:none}
@@ -1078,13 +1063,7 @@ body.page-detail .credia-shared-header>div>a span{
   #event-cover.cover-style-oval #event-image{width:46%;height:84%;right:5%;top:8%;left:auto;bottom:auto}
   #event-cover.cover-style-oval .detail-hero{background:linear-gradient(90deg,rgba(21,28,37,.98),rgba(21,28,37,.92) 40%,rgba(21,28,37,.08))}
   #event-cover.cover-style-oval .event-cover-copy{width:min(55%,720px)}
-  body.page-detail #event-cards{grid-template-columns:repeat(12,minmax(0,1fr))!important;grid-auto-flow:row dense}
-  body.page-detail #event-cards>[class*="col-span-12"]{grid-column:1/-1}
-  body.page-detail #event-cards>[class*="col-span-7"]{grid-column:span 7}
-  body.page-detail #event-cards>[class*="col-span-6"]{grid-column:span 6}
-  body.page-detail #event-cards>[class*="col-span-5"]{grid-column:span 5}
-  body.page-detail #event-cards>*{min-width:0;align-self:stretch}
-}
+  body.page-detail #event-cards{grid-template-columns:repeat(12,minmax(0,1fr))!important;grid-auto-flow:row dense}}
 @media(max-width:767px){
   #event-cover>.relative.z-10{min-height:560px;padding:22px 16px 24px;gap:32px}
   #event-cover .event-cover-copy{padding:20px;border-radius:20px}
@@ -1099,9 +1078,7 @@ body.page-detail .credia-shared-header>div>a span{
   #event-cover.cover-style-framed .detail-hero{inset:12px;border-radius:22px}
   #event-cover.cover-style-framed .event-cover-copy{margin-top:auto;padding:18px}
   #event-cover.cover-style-fullbleed .event-cover-copy{margin-top:auto}
-  body.page-detail #event-cards{grid-template-columns:minmax(0,1fr)!important;gap:16px}
-  body.page-detail #event-cards>*{grid-column:1/-1!important}
-}
+  body.page-detail #event-cards{grid-template-columns:minmax(0,1fr)!important;gap:16px}}
 
 
 /* Portada editorial: composición de Stitch, fotografía y bloque editorial continuo */
@@ -1510,9 +1487,7 @@ body.page-editor .detail-preview-cover .event-cover-copy h1{margin:0;color:#fff;
 body.page-editor .detail-preview-cover .event-cover-description{margin-top:8px;color:rgba(255,255,255,.9);font-size:13px;line-height:1.55}
 body.page-editor .detail-preview-cover .event-cover-location{margin-top:10px;color:#8AD7F1;font-size:12px}
 body.page-editor .detail-preview-main{padding:22px 16px 28px;background:#fff;color:#1A1C1C}
-body.page-editor .detail-preview-main #preview-cards{display:grid;grid-template-columns:1fr;gap:16px}
-body.page-editor .detail-preview-main .event-info-card{width:100%;max-width:none}
-@media(min-width:768px){
+body.page-editor .detail-preview-main #preview-cards{display:grid;grid-template-columns:1fr;gap:16px}@media(min-width:768px){
  body.page-editor .detail-preview-shell{max-width:430px;margin:0 auto;border:1px solid #D9DEDF;border-radius:18px;box-shadow:0 10px 30px rgba(21,28,37,.10)}
  body.page-editor .detail-preview-cover .editorial-photo-stage{height:360px;min-height:360px}
  body.page-editor .detail-preview-main{padding:20px 16px}
@@ -2712,35 +2687,7 @@ body.page-detail #event-cards{
   display:grid;
   align-items:stretch;
   gap:22px;
-}
-body.page-detail #event-cards>.event-info-card{
-  min-width:0;
-  padding:clamp(20px,2.4vw,32px)!important;
-  border:1px solid rgba(21,28,37,.08);
-  box-shadow:0 10px 30px rgba(21,28,37,.055);
-  transition:transform .28s ease,box-shadow .28s ease;
-}
-body.page-detail #event-cards>.event-info-card:hover{
-  transform:translateY(-4px);
-  box-shadow:0 18px 38px rgba(21,28,37,.11);
-}
-body.page-detail #event-cards>.event-info-card h3{
-  font-size:clamp(17px,1.5vw,21px);
-  font-weight:700;
-  line-height:1.3;
-  letter-spacing:-.02em;
-}
-body.page-detail #event-cards>.event-info-card p{
-  line-height:1.75;
-}
-body.page-detail #event-cards>.event-info-card img{
-  width:100%;
-  max-height:440px;
-  margin-bottom:22px;
-  border-radius:12px;
-  object-fit:cover;
-}
-body.page-detail #no-event-cards{
+}body.page-detail #no-event-cards{
   border:1px dashed rgba(0,97,164,.28);
   border-radius:16px;
   background:rgba(128,210,242,.12);
@@ -2790,15 +2737,10 @@ body.page-detail .credia-footer{margin:0!important}
   body.page-detail .detail-main{padding:34px 16px 48px!important}
   body.page-detail .detail-section-heading{margin-bottom:20px;padding-bottom:17px}
   body.page-detail .detail-section-heading h2{font-size:25px}
-  body.page-detail #event-cards{gap:15px}
-  body.page-detail #event-cards>.event-info-card{padding:20px!important}
-  body.page-detail #back-to-previous-bottom{margin-top:28px!important}
+  body.page-detail #event-cards{gap:15px}body.page-detail #back-to-previous-bottom{margin-top:28px!important}
 }
 @media(prefers-reduced-motion:reduce){
-  body.page-detail #event-cover.cover-style-fullbleed .editorial-photo-stage #event-image{animation:none}
-  body.page-detail #event-cards>.event-info-card,
-  body.page-detail #back-to-previous-bottom{transition:none}
-}
+  body.page-detail #event-cover.cover-style-fullbleed .editorial-photo-stage #event-image{animation:none}}
 
 
 /* Tema claro/oscuro completo para detalles de actividad, incluido móvil.
@@ -2850,20 +2792,7 @@ body.page-detail .credia-footer{margin:0!important}
   background:#eaf5f8!important;
   border:1px dashed rgba(0,97,164,.25)!important;
   color:#53636b!important;
-}
-:root:not(.theme-dark) body.page-detail #event-cards>.event-info-card.card-color-gris{
-  background:#fff!important;
-  color:#17232b!important;
-  border-color:rgba(21,28,37,.09)!important;
-  box-shadow:0 10px 30px rgba(21,28,37,.06)!important;
-}
-:root:not(.theme-dark) body.page-detail #event-cards>.event-info-card.card-color-celeste-soft,
-:root:not(.theme-dark) body.page-detail #event-cards>.event-info-card.card-color-verde-soft{
-  border-color:rgba(21,28,37,.06)!important;
-}
-:root:not(.theme-dark) body.page-detail #event-cards .event-info-card h3{color:inherit}
-:root:not(.theme-dark) body.page-detail #event-cards .event-info-card p{color:inherit}
-:root:not(.theme-dark) body.page-detail #back-to-previous-bottom{
+}:root:not(.theme-dark) body.page-detail #back-to-previous-bottom{
   background:#0061a4!important;
   color:#fff!important;
 }
@@ -2912,30 +2841,7 @@ body.page-detail .credia-footer{margin:0!important}
   background:#1b2b34!important;
   border:1px dashed rgba(128,210,242,.25)!important;
   color:#c1d0d4!important;
-}
-:root.theme-dark body.page-detail #event-cards>.event-info-card.card-color-gris{
-  background:#202d37!important;
-  color:#edf3f4!important;
-  border-color:rgba(255,255,255,.10)!important;
-  box-shadow:0 12px 32px rgba(0,0,0,.2)!important;
-}
-:root.theme-dark body.page-detail #event-cards>.event-info-card.card-color-celeste-soft{
-  background:#263f4b!important;
-  color:#edf7fa!important;
-  border-color:rgba(128,210,242,.13)!important;
-}
-:root.theme-dark body.page-detail #event-cards>.event-info-card.card-color-verde-soft{
-  background:#303b25!important;
-  color:#f0f6df!important;
-  border-color:rgba(162,191,57,.18)!important;
-}
-:root.theme-dark body.page-detail #event-cards .event-info-card h3,
-:root.theme-dark body.page-detail #event-cards .event-info-card p{color:inherit}
-:root.theme-dark body.page-detail #event-cards .event-info-card li>span:first-child{
-  background:rgba(255,255,255,.15)!important;
-  color:#f5f8f7!important;
-}
-:root.theme-dark body.page-detail #back-to-previous-bottom{
+}:root.theme-dark body.page-detail #back-to-previous-bottom{
   background:#176ba9!important;
   color:#fff!important;
   box-shadow:0 8px 22px rgba(0,0,0,.25)!important;
@@ -2949,9 +2855,7 @@ body.page-detail .credia-footer{margin:0!important}
   :root:not(.theme-dark) body.page-detail .detail-main{background:#f4f6f4!important}
   :root.theme-dark body.page-detail .detail-main{background:#101820!important}
   :root:not(.theme-dark) body.page-detail .detail-section-heading h2{color:#17232b!important}
-  :root.theme-dark body.page-detail .detail-section-heading h2{color:#f2f7f7!important}
-  body.page-detail #event-cards>.event-info-card{transition:background-color .25s ease,color .25s ease,border-color .25s ease,box-shadow .25s ease}
-}
+  :root.theme-dark body.page-detail .detail-section-heading h2{color:#f2f7f7!important}}
 
 
 /* Portada principal: alternancia clara/oscura coherente también en móvil.

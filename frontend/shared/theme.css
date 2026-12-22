@@ -196,30 +196,16 @@ html{scroll-behavior:smooth}
 }
 @media(max-width:390px){.credia-header-title{font-size:.75rem}.credia-header-right{gap:7px}.credia-logo{max-width:34vw}}
 
-/* El control de tema queda como icono independiente{
-  background:transparent!important;
-  border:0!important;
-  box-shadow:none!important;
-  outline-offset:4px;
-}
-
-
 /* Identidad consistente y contraste permanente para los controles de tema */
 .credia-header-title{display:inline-flex;align-items:center;background:transparent!important;border:0!important;padding:0!important;border-radius:0!important;font-weight:600;letter-spacing:.01em;white-space:nowrap}
 :root:not(.theme-dark) .credia-shared-header .credia-header-title{color:#26343b!important}
 :root.theme-dark .credia-shared-header .credia-header-title{color:#f5f8f7!important}
-/* En el pie{
-  background:transparent!important;border:1px solid rgba(255,255,255,.28)!important;
-  box-shadow:none!important;color:#fff!important;
-}
 @media(max-width:767px){.credia-header-title{font-size:.84rem}}
 @media(max-width:390px){.credia-header-title{font-size:.76rem}}
 
 
 /* Igualar altura y escala del encabezado en todas las pantallas */
-.credia-shared-header{min-height:76px!important;height:76px!important}
 .credia-shared-header>.credia-header-inner{
-  min-height:76px!important;height:76px!important;
   padding:8px clamp(24px,3.2vw,64px)!important;
   display:flex!important;flex-direction:row!important;align-items:center!important;
   justify-content:space-between!important;gap:24px!important;
@@ -236,9 +222,7 @@ html{scroll-behavior:smooth}
 .credia-wide-header>div{min-height:76px!important;height:76px!important;padding-top:8px!important;padding-bottom:8px!important}
 .credia-wide-header .credia-admin-brand .credia-logo{height:54px!important;max-height:54px!important;max-width:min(210px,42vw)!important}
 @media(max-width:767px){
-  .credia-shared-header{min-height:66px!important;height:66px!important}
   .credia-shared-header>.credia-header-inner{
-    min-height:66px!important;height:66px!important;
     display:flex!important;flex-direction:row!important;grid-template-columns:none!important;
     grid-template-areas:none!important;align-items:center!important;justify-content:space-between!important;
     padding:8px 16px!important;gap:12px!important;
@@ -282,26 +266,6 @@ html{scroll-behavior:smooth}
 }
 @media(max-width:390px){
  .credia-shared-header .credia-logo{height:43px!important;max-height:43px!important}
-}
-
-
-/* Ajustes finales del encabezado y controles de tema */
-.credia-shared-header{min-height:84px!important;height:84px!important}
-.credia-shared-header>.credia-header-inner{min-height:84px!important;height:84px!important}
-@media(max-width:767px){
-  .credia-shared-header{min-height:72px!important;height:72px!important}
-  .credia-shared-header>.credia-header-inner{min-height:72px!important;height:72px!important}
-}
-
-/* Controles de tema unificados: icono limpio{
-  width:48px!important;height:48px!important;min-width:48px!important;min-height:48px!important;
-  padding:0!important;border:0!important;border-radius:50%!important;
-  background:transparent!important;box-shadow:none!important;
-  display:inline-flex!important;align-items:center!important;justify-content:center!important;
-  color:inherit!important;opacity:1!important;
-  transition:color .25s ease,transform .25s ease!important;
-}
-@media(max-width:767px){
 }
 
 

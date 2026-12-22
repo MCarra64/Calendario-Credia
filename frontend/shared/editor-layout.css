@@ -1,82 +1,94 @@
-/* Event studio: one scrolling surface per pane, the public page in an iframe. */
-html:has(body.page-editor) { height:100%; overflow:hidden; }
-body.page-editor {
-  display:flex; flex-direction:column; height:100vh; height:100dvh;
-  min-height:0; padding:0!important; overflow:hidden;
+/* Studio layout. The editor and the actual public iframe scroll independently. */
+html:has(body.page-editor) {
+  height:100%; min-height:0; overflow:hidden!important;
 }
-body.page-editor .editor-context-header { flex:0 0 auto; position:relative; }
-body.page-editor .editor-mode-tabs button#tab-preview:not(.is-active),
-body.page-editor #preview-toggle, body.page-editor #save-draft {
-  background:#eef3f7; color:#154970; border:1px solid #c1d3e0;
+html body.page-editor {
+  display:grid!important; grid-template-rows:auto minmax(0,1fr);
+  height:100vh; height:100dvh; min-height:0!important; max-height:100dvh;
+  box-sizing:border-box; padding:0!important; margin:0; overflow:hidden!important;
 }
-body.page-editor .editor-mode-tabs button.is-active { background:#0061a4; color:white; }
-html.theme-dark body.page-editor .editor-mode-tabs button#tab-preview:not(.is-active),
-html.theme-dark body.page-editor #preview-toggle, html.theme-dark body.page-editor #save-draft {
-  background:#263d50; color:#e2f2ff; border-color:#668aa6;
+body.page-editor .editor-context-header {
+  position:relative; flex:none; padding:12px clamp(20px,4vw,64px);
 }
-body.page-editor .editor-main {
-  display:flex; flex:1 1 0; flex-direction:column; min-height:0; overflow:hidden;
-  padding:16px clamp(16px,3vw,48px) 0!important;
+body.page-editor .editor-context-top,
+body.page-editor .editor-toolbar {
+  max-width:1320px; margin-inline:auto;
 }
-body.page-editor .editor-intro { flex:none; margin-bottom:12px; }
+body.page-editor .editor-toolbar {
+  display:flex; align-items:center; justify-content:space-between; gap:16px; margin-top:10px;
+}
+body.page-editor .editor-mode-tabs {
+  display:flex; flex-wrap:wrap; flex:0 1 auto; width:auto; max-width:none;
+  margin:0; background:#eef1f3; padding:4px; gap:4px;
+}
+body.page-editor .editor-mode-tabs button {
+  padding:0 17px; min-height:36px; color:#26343b!important; white-space:nowrap;
+}
+body.page-editor .editor-mode-tabs button.is-active {
+  background:#0061a4!important; color:#fff!important;
+}
+html.theme-dark body.page-editor .editor-mode-tabs { background:#26343f; }
+html.theme-dark body.page-editor .editor-mode-tabs button:not(.is-active) { color:#e2f2ff!important; }
+body.page-editor #tab-mobile-preview { display:none; }
+body.page-editor .editor-save-actions {
+  display:flex; flex-wrap:wrap; align-items:center; justify-content:flex-end; gap:8px;
+}
+body.page-editor .editor-save-actions button {
+  min-height:38px; padding:8px 18px; font-size:12px; font-weight:700; white-space:nowrap;
+}
+body.page-editor .editor-save-actions button[hidden] { display:none!important; }
+body.page-editor .editor-save-actions button:disabled { opacity:.55; cursor:not-allowed; }
+body.page-editor #save-draft { background:#eef3f7; color:#154970; border:1px solid #c1d3e0; }
+html.theme-dark body.page-editor #save-draft { background:#263d50!important; color:#e2f2ff!important; border-color:#668aa6; }
+body.page-editor #save-changes,body.page-editor #publish-event { color:#fff!important; }
+body.page-editor > .editor-main {
+  display:flex; flex-direction:column; min-height:0!important; height:100%; width:100%;
+  max-width:1320px!important; margin-inline:auto; overflow:hidden; box-sizing:border-box;
+  padding:20px clamp(24px,4vw,64px) 14px!important;
+}
 body.page-editor #editor-message { flex:none; margin:0 0 8px; padding:10px 15px; }
 body.page-editor .editor-layout {
-  display:grid; grid-template-columns:minmax(0,1fr) minmax(340px,440px);
-  gap:clamp(16px,2vw,30px); flex:1 1 0; min-height:0; align-items:stretch; overflow:hidden;
+  display:grid; grid-template-columns:minmax(0,1fr) minmax(320px,430px);
+  grid-template-rows:minmax(0,1fr); align-items:stretch; gap:clamp(28px,5vw,70px);
+  flex:1 1 0; min-height:0; min-width:0; overflow:hidden;
 }
 body.page-editor #event-form {
-  min-height:0; overflow-y:auto; overscroll-behavior:contain; padding:0 8px 20px 0;
-  scrollbar-width:thin; width:auto;
+  min-height:0; min-width:0; max-height:100%; width:auto;
+  overflow-y:auto; overscroll-behavior:contain; scrollbar-width:thin;
+  padding:0 10px 12px 0;
 }
 body.page-editor .editor-form > * { flex-shrink:0; }
-body.page-editor .editor-preview-panel {
-  display:flex; flex-direction:column; position:relative; top:auto; min-height:0; max-height:none;
-  overflow:hidden; width:100%; margin:0; padding:0;
-}
-body.page-editor .editor-preview-card {
-  display:flex; flex:1 1 0; flex-direction:column; min-height:0; width:100%; padding:8px 0 0;
-  background:transparent; border:0; box-shadow:none;
-}
-body.page-editor .editor-preview-card .editor-section-heading { flex:none; margin:0 0 10px; align-items:center; }
-body.page-editor .editor-frame-container {
-  display:flex; flex:1 1 0; min-height:0; width:100%; overflow:auto;
-  justify-content:center; overscroll-behavior:contain;
+body.page-editor .editor-preview-panel, body.page-editor.editor-preview-mode .editor-preview-panel {
+  display:block; position:relative; inset:auto; width:100%; min-width:0;
+  min-height:0; height:100%; max-height:100%; max-width:none; margin:0; padding:0;
+  overflow:hidden; background:transparent!important; border:0; border-radius:0; box-shadow:none;
 }
 body.page-editor #preview-event {
-  display:block; width:min(100%,430px); height:100%; flex:0 0 auto;
-  border:1px solid #c6cdd2; border-radius:10px 10px 0 0; background:#fff;
+  display:block; width:100%; height:100%; min-height:0; margin:0; padding:0;
+  border:0; border-radius:0; box-shadow:none; background:#fff; pointer-events:auto;
 }
-body.page-editor.editor-preview-mode .editor-layout { display:flex; }
+body.page-editor.editor-preview-mode .editor-layout { display:grid; grid-template-columns:minmax(0,1fr); }
 body.page-editor.editor-preview-mode #event-form { display:none; }
-body.page-editor.editor-preview-mode .editor-preview-panel {
-  display:flex; position:relative; width:100%; max-width:none; min-height:0; max-height:none; overflow:hidden; margin:0;
+body.page-editor.editor-mobile-preview .editor-preview-panel { max-width:430px; margin-inline:auto; }
+body.page-editor.editor-desktop-preview .editor-preview-panel { overflow-x:auto; overscroll-behavior-x:contain; }
+body.page-editor.editor-desktop-preview #preview-event { min-width:1024px; }
+@media(max-width:1000px) {
+  body.page-editor .editor-toolbar { gap:8px; flex-wrap:wrap; }
+  body.page-editor .editor-save-actions button { padding-inline:12px; }
+  body.page-editor > .editor-main { padding-inline:24px!important; }
+  body.page-editor .editor-layout { gap:28px; grid-template-columns:minmax(0,1fr) minmax(300px,380px); }
 }
-body.page-editor.editor-preview-mode .editor-preview-card { padding:0; }
-body.page-editor.editor-desktop-preview .editor-frame-container { justify-content:flex-start; }
-body.page-editor.editor-desktop-preview #preview-event { width:100%; min-width:1024px; border-radius:8px 8px 0 0; }
-body.page-editor .editor-action-dock {
-  flex:0 0 auto; position:relative; display:flex; flex-wrap:wrap; justify-content:flex-end;
-  gap:8px; padding:10px clamp(16px,3vw,48px) calc(10px + env(safe-area-inset-bottom));
-}
-body.page-editor .editor-action-dock button { min-width:0; }
-body.page-editor .editor-action-dock button[hidden] { display:none!important; }
-body.page-editor .editor-action-dock button:disabled { opacity:.55; cursor:not-allowed; }
-body.page-editor .editor-action-dock #preview-toggle { display:inline-flex; margin-right:auto; }
 @media(max-width:767px) {
-  body.page-editor .editor-main { padding:12px 12px 0!important; }
-  body.page-editor .editor-layout { display:flex; }
+  body.page-editor .editor-context-header { padding:10px 12px; }
+  body.page-editor .editor-toolbar { flex-direction:column; align-items:stretch; gap:7px; }
+  body.page-editor .editor-mode-tabs { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); }
+  body.page-editor #tab-mobile-preview { display:block; }
+  body.page-editor .editor-mode-tabs button { padding:4px; min-height:34px; white-space:normal; font-size:11px; }
+  body.page-editor .editor-save-actions { justify-content:stretch; gap:6px; }
+  body.page-editor .editor-save-actions button { flex:1 1 auto; font-size:11px; padding:6px 8px; min-height:36px; white-space:normal; }
+  body.page-editor > .editor-main { padding:12px 14px 8px!important; }
+  body.page-editor .editor-layout { grid-template-columns:minmax(0,1fr); gap:0; }
   body.page-editor #event-form { width:100%; padding-right:0; }
   body.page-editor .editor-preview-panel { display:none; }
-  body.page-editor.editor-preview-mode .editor-preview-panel { display:flex; }
-  body.page-editor .editor-action-dock { gap:6px; padding:8px 10px calc(8px + env(safe-area-inset-bottom)); }
-  body.page-editor .editor-action-dock button { flex:1 1 135px; font-size:11px; padding:0 8px; min-height:40px; }
-  body.page-editor .editor-action-dock #preview-toggle { display:inline-flex; flex-basis:100%; margin:0; }
+  body.page-editor.editor-preview-mode .editor-preview-panel { display:block; }
 }
-
-/* Keep the action dock outside both scrolling panes. */
-html:has(body.page-editor) body.page-editor {display:grid!important;grid-template-rows:auto minmax(0,1fr) auto;box-sizing:border-box;min-height:0!important;max-height:100dvh;}
-body.page-editor > .editor-main {min-height:0!important;height:100%;box-sizing:border-box;}
-body.page-editor .editor-layout {grid-template-rows:minmax(0,1fr);min-height:0;}
-body.page-editor #event-form,body.page-editor .editor-preview-panel {min-height:0;max-height:100%;}
-body.page-editor > .editor-action-dock {position:static!important;inset:auto!important;width:100%;box-sizing:border-box;margin:0;}
-@media(max-width:767px){body.page-editor #event-form,body.page-editor .editor-preview-panel{flex:1 1 0;}}

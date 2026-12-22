@@ -114,8 +114,25 @@
     }
   }
   if (params.get('preview') === 'editor' && window.parent !== window) {
-    document.documentElement.style.overscrollBehavior = 'none';
-    document.body.style.overscrollBehavior = 'none';
+    // The iframe document, not an outer container or its body, owns vertical scrolling.
+    const root = document.documentElement;
+    root.style.setProperty('overflow-y', 'auto', 'important');
+    root.style.setProperty('overflow-x', 'hidden', 'important');
+    root.style.setProperty('scroll-behavior', 'auto', 'important');
+    root.style.setProperty('overscroll-behavior-y', 'contain', 'important');
+    document.body.style.setProperty('overflow', 'visible', 'important');
+    document.body.style.setProperty('height', 'auto', 'important');
+    // Normalize mouse-wheel deltas in embedded mode; preserve zoom and horizontal gestures.
+    window.addEventListener('wheel', event => {
+      if (event.defaultPrevented || event.ctrlKey || event.shiftKey || Math.abs(event.deltaX) > Math.abs(event.deltaY) || !event.deltaY) return;
+      const scroll = document.scrollingElement;
+      if (!scroll || scroll.scrollHeight <= scroll.clientHeight) return;
+      const delta = event.deltaY * (event.deltaMode === 1 ? 16 : event.deltaMode === 2 ? scroll.clientHeight : 1);
+      if (event.cancelable) {
+        event.preventDefault();
+        scroll.scrollTop += delta;
+      }
+    }, { passive: false });
     // Only accept unsaved data from the embedding same-origin editor.
     document.querySelectorAll('[data-return-previous], .credia-header-brand').forEach(link => link.addEventListener('click', event => event.preventDefault()));
     window.addEventListener('message', message => {

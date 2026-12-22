@@ -8,8 +8,25 @@
     {value:'verde-oliva',label:'Oliva',hex:'#A2A63C'}, {value:'verde-soft',label:'Verde suave',hex:'#FAFFE4'},
     {value:'gris',label:'Gris',hex:'#F2F2F2'}
   ];
-  const shapes=[{value:'rounded',label:'Redondeada'},{value:'capsule',label:'Cápsula'},{value:'oval',label:'Asimétrica'},{value:'editorial',label:'Editorial'}];
+  const shapes=[
+    {value:'rounded',label:'Redondeada'},{value:'capsule',label:'Cápsula'},{value:'oval',label:'Asimétrica'},{value:'editorial',label:'Editorial'},
+    {value:'ellipse',label:'Óvalo'},{value:'leaf',label:'Hoja'},{value:'pebble',label:'Piedra de río'},{value:'petal',label:'Pétalo'},{value:'arch',label:'Arco'}
+  ];
   const sizes=[{value:'full',label:'Completa'},{value:'7',label:'7/12'},{value:'6',label:'Mitad'},{value:'5',label:'5/12'}];
+  const widgetSizes=[...sizes,{value:'4',label:'4/12'},{value:'3',label:'3/12'},{value:'2',label:'2/12'}];
+  const widgetColors=[...colors,{value:'dorado',label:'Dorado',hex:'#E8A92B'},{value:'coral',label:'Coral',hex:'#E36E50'},{value:'turquesa',label:'Turquesa',hex:'#239F97'}];
+  const widgetStyles=[{value:'duotono',label:'Multicolor'},{value:'solido',label:'Silueta'},{value:'contorno',label:'Contorno'}];
+  const motifs=[
+    {value:'sun',label:'Sol',color:'dorado',width:'3'},
+    {value:'leaves',label:'Hojas',color:'verde',width:'3'},
+    {value:'bird',label:'Tucán',color:'coral',width:'4'},
+    {value:'butterfly',label:'Mariposa',color:'celeste',width:'3'},
+    {value:'flower',label:'Flor',color:'coral',width:'3'},
+    {value:'tree',label:'Árbol',color:'verde-oliva',width:'4'},
+    {value:'wave',label:'Olas',color:'turquesa',width:'4'},
+    {value:'mountain',label:'Montañas',color:'azul',width:'4'},
+    {value:'moon',label:'Luna',color:'azul-soft',width:'3'}
+  ];
   const heights=[{value:'1',label:'Normal'},{value:'2',label:'Doble'},{value:'3',label:'Triple'}];
   const alignments=[{value:'auto',label:'Automática'},{value:'izquierda',label:'Izquierda'},{value:'derecha',label:'Derecha'}];
   const decorations=[{value:'organica',label:'Orgánica'},{value:'minimal',label:'Una forma'},{value:'waves',label:'Óvalos'},{value:'none',label:'Lisa'}];
@@ -37,7 +54,8 @@
     DETALLE:{color:'verde',tamano:'5',icono:'leaf'},
     LISTA:{color:'celeste-soft',tamano:'full',icono:'list'},
     IMAGEN:{color:'gris',tamano:'full',icono:'none'},
-    ACCION:{color:'verde-soft',tamano:'full',icono:'none'}
+    ACCION:{color:'verde-soft',tamano:'full',icono:'none'},
+    DECORACION:{color:'dorado',tamano:'3',icono:'none'}
   };
   const valid=(options,value,fallback)=>options.some(option=>option.value===value)?value:fallback;
   const make=(tag,className,text)=>{
@@ -53,7 +71,96 @@
     const path=document.createElementNS('http://www.w3.org/2000/svg','path');
     path.setAttribute('d',paths[key]);svg.appendChild(path);return svg;
   }
+  // Ilustraciones originales, construidas con geometrías estáticas.
+  // Las piezas comparten tres tintas, sin imágenes externas.
+  const motifArt={
+    sun:[
+      ['main','M60 6v13M60 101v13M6 60h13M101 60h13M22 22l10 10M88 88l10 10M22 98l10-10M88 32l10-10','stroke'],
+      ['main','M60 25a35 35 0 1 0 0 70 35 35 0 0 0 0-70Z'],
+      ['accent','M43 35c-18 13-21 37-8 51-3-25 8-42 26-59-6 0-13 3-18 8Z']
+    ],
+    leaves:[
+      ['main','M60 105C12 85 10 40 16 13 59 19 82 49 66 86Z'],
+      ['accent','M58 105C55 67 77 36 111 21c5 38-10 70-46 76Z'],
+      ['detail','M19 22c15 26 35 48 41 81M106 30C84 47 72 76 61 103M34 47l-4 17M46 65l12-7M90 52l4 15M78 72l-9-4','line']
+    ],
+    bird:[
+      ['main','M24 71c-9-8-10-25-4-40C27 12 50 9 64 27c6 8 8 17 6 26 10 12 15 29 9 41-8 15-26 20-42 12l-13 9 5-18C17 89 15 77 24 71Z'],
+      ['accent','M61 27c24-13 44-8 55 12-18 5-33 10-46 21 2-11-1-25-9-33Z'],
+      ['highlight','M28 36c10-11 23-9 34 0 4 6 4 15 1 23-19 5-31-3-35-23Z'],
+      ['accent','M33 73c20-14 40-4 42 11-9 14-27 16-42-11Z'],
+      ['detail','M51 38a3.5 3.5 0 1 0 0 .1Z'],
+      ['detail','M40 109h31','line']
+    ],
+    butterfly:[
+      ['main','M56 56C40 16 11 10 9 39 6 59 26 70 48 70 14 64 7 91 26 104 41 112 54 95 58 78Z'],
+      ['accent','M64 56c16-40 45-46 47-17 3 20-17 31-39 31 34-6 41 21 22 34-15 8-28-9-32-26Z'],
+      ['detail','M60 49v41M60 50c-2-13-9-18-16-21M60 50c2-13 9-18 16-21','line'],
+      ['highlight','M32 37a7 7 0 1 0 0 .1ZM88 37a7 7 0 1 0 0 .1ZM34 87a5 5 0 1 0 0 .1ZM86 87a5 5 0 1 0 0 .1Z']
+    ],
+    flower:[
+      ['main','M60 40C15 17 48-7 60 24 72-7 105 17 60 40ZM80 60c23-45 47-12 16 0 31 12 7 45-16 0ZM60 80c45 23 12 47 0 16-12 31-45 7 0-16ZM40 60C17 105-7 72 24 60-7 48 17 15 40 60Z'],
+      ['accent','M45 45C8 44 29 8 45 45ZM75 45c1-37 37-16 0 0ZM75 75c37 1 16 37 0 0ZM45 75c-1 37-37 16 0 0Z'],
+      ['highlight','M60 40a20 20 0 1 0 0 40 20 20 0 0 0 0-40Z'],
+      ['detail','M60 53a7 7 0 1 0 0 14 7 7 0 0 0 0-14Z']
+    ],
+    tree:[
+      ['detail','M54 67h12v44H54Z'],
+      ['accent','M17 69c-8-19 7-34 23-32-2-16 12-29 27-26 14 2 21 12 20 26 19-1 31 16 24 33-6 15-22 20-38 13-10 11-23 11-33 0-12 5-22-1-23-14Z'],
+      ['main','M10 57c-1-16 15-30 30-22C29 12 58 1 69 20 84 3 102 24 93 39c24 1 27 29 7 39-12 6-24-2-28-9-5 20-29 22-39 7C19 78 10 69 10 57Z'],
+      ['detail','M60 100V45M60 78l22-20M60 86 36 66','line']
+    ],
+    wave:[
+      ['main','M6 82C20 78 25 65 39 45c15-22 42-25 57-5 5 7 8 15 7 22-15-15-34-17-45 0-10 17-6 30 10 32 16 2 28-9 46-17v22c-16 9-35 13-54 9C36 110 21 101 6 104Z'],
+      ['accent','M7 90c15-6 26-3 38 5 13 9 25 10 40 5 12-4 19-7 29-13v13c-20 16-47 19-67 8-15-9-25-10-40-2Z'],
+      ['highlight','M55 45c9-11 27-12 37 1-14-5-24-1-30 8Z']
+    ],
+    mountain:[
+      ['accent','M6 103 46 30 78 103Z'],
+      ['main','M37 103 79 16 114 103Z'],
+      ['highlight','M61 52 79 16 96 55 80 45 74 59Z'],
+      ['detail','M8 103h104','line'],
+      ['accent','M28 25a12 12 0 1 0 0 24 12 12 0 0 0 0-24Z']
+    ],
+    moon:[
+      ['main','M76 10C36 5 9 33 12 67c3 35 41 57 73 39 12-7 18-15 23-27C72 91 45 65 51 42c4-15 13-25 25-32Z'],
+      ['accent','M28 72c4 20 22 31 44 29-27 10-48-3-55-21Z'],
+      ['detail','M91 15v22M80 26h22M109 43v12M103 49h12','line']
+    ]
+  };
+  function widgetMotif(value){return motifs.find(m=>m.value===value)||motifs[0];}
+  function bounded(value,min,max,fallback){
+    const n=Number(value);return value!=null&&value!==''&&Number.isFinite(n)?Math.max(min,Math.min(max,n)):fallback;
+  }
+  function svgNode(tag,attrs){
+    const node=document.createElementNS('http://www.w3.org/2000/svg',tag);
+    Object.entries(attrs).forEach(([key,value])=>node.setAttribute(key,String(value)));
+    return node;
+  }
+  function createMotif(value,giro=0,escala=100){
+    const motif=widgetMotif(value);
+    const svg=svgNode('svg',{viewBox:'-10 -10 140 140','aria-hidden':'true',focusable:'false',preserveAspectRatio:'xMidYMid meet'});
+    svg.setAttribute('class','event-widget-art');
+    const rotation=bounded(giro,-180,180,0);
+    const scale=bounded(escala,50,100,100)/100;
+    const group=svgNode('g',{transform:'translate(60 60) rotate('+rotation+') scale('+scale+') translate(-60 -60)'});
+    for(const [paint,d,kind] of motifArt[motif.value]){
+      group.appendChild(svgNode('path',{d,class:'widget-paint-'+paint+(kind?' widget-'+kind:'')}));
+    }
+    svg.appendChild(group);return svg;
+  }
+  function renderWidget(card){
+    const motif=widgetMotif(card.motivo);
+    const color=valid(widgetColors,card.color,motif.color);
+    const size=valid(widgetSizes,String(card.tamano),motif.width);
+    const style=valid(widgetStyles,card.estilo_widget,'duotono');
+    const article=make('article',['event-info-card','event-info-card--decoracion','card-color-'+color,'event-card-size-'+(size==='full'?'12':size),'widget-style-'+style].join(' '));
+    article.setAttribute('aria-hidden','true');
+    article.appendChild(createMotif(motif.value,card.giro,card.escala));
+    return article;
+  }
   function render(card){
+    if(card.tipo==='DECORACION')return renderWidget(card);
     const color=valid(colors,card.color,'gris');
     const shape=valid(shapes,card.forma,'rounded');
     const size=valid(sizes,String(card.tamano),'full');
@@ -100,7 +207,8 @@
       return true;
     };
     return cards.map(card=>{
-      const width=Number(valid(sizes,String(card.tamano),'full').replace('full','12'));
+      const isWidget=card.tipo==='DECORACION';
+      const width=Number(valid(isWidget?widgetSizes:sizes,String(card.tamano),isWidget?widgetMotif(card.motivo).width:'full').replace('full','12'));
       const height=Number(valid(heights,String(card.alto),'1'));
       const align=valid(alignments,card.alineacion,'auto');
       const columns=align==='izquierda'?[0]:align==='derecha'?[12-width]:Array.from({length:13-width},(_,i)=>i);
@@ -127,5 +235,5 @@
     });
     return nodes;
   }
-  global.CrediaEventCards={render,arrange,planLayout,createIcon,colors,shapes,sizes,heights,alignments,decorations,icons,defaults};
+  global.CrediaEventCards={render,arrange,planLayout,createIcon,createMotif,widgetMotif,colors,shapes,sizes,widgetSizes,widgetColors,widgetStyles,motifs,heights,alignments,decorations,icons,defaults};
 })(window);

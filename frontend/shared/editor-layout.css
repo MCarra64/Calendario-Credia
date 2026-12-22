@@ -147,3 +147,13 @@ body.page-editor.editor-preview-mode .editor-card-library { display:none; }
   body.page-editor .editor-card-library-grid button { padding:8px 12px; }
   body.page-editor .editor-card-library-grid button small { display:none; }
 }
+
+/* Las miniaturas de motivo describen una opción, no una segunda vista previa. */
+body.page-editor .editor-card-library-grid .editor-library-widget{border-style:dashed;border-color:#729BAA}
+body.page-editor .editor-motif-options{grid-template-columns:repeat(3,minmax(0,1fr))}
+body.page-editor .editor-motif-option{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:60px;--widget-main:currentColor}
+body.page-editor .editor-motif-option .event-widget-art{width:30px;height:30px;display:block}
+body.page-editor .editor-shape-sample{width:21px;height:15px;background:currentColor;opacity:.75;display:inline-block;vertical-align:middle;margin-right:6px}
+body.page-editor .editor-widget-range .editor-card-option-label{display:flex;justify-content:space-between;align-items:center}
+body.page-editor .editor-widget-range input{width:100%;accent-color:#0061A4}
+body.page-editor .editor-widget-range-value{font-variant-numeric:tabular-nums}

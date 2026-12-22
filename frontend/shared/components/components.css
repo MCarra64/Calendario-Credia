@@ -1,0 +1,3 @@
+/* Punto único de entrada de los componentes visuales compartidos. */
+@import url("./buttons.css");
+@import url("./header.css");

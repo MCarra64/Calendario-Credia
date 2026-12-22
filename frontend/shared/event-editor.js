@@ -51,7 +51,7 @@
   }
   function addCard(type, data = {}) { cards.push({ localId: cardSequence++, tipo: type, titulo: data.titulo || ({ TEXTO: 'Información de la actividad', IMAGEN: 'Imagen de la actividad', CIFRA: 'Dato destacado', LISTA: 'Agenda de actividades', DETALLE: 'Información complementaria', ACCION: 'Actividad' }[type] || 'Tarjeta'), contenido: data.contenido || '', valor_destacado: data.valor_destacado || '', media_id: data.media_id || null, media_url: data.media_url || '', texto_alternativo: data.texto_alternativo || '', texto_boton: data.texto_boton || 'Ver actividad', items: (data.items || []).map(item => ({ contenido: item.contenido })), forma: data.forma || 'rounded', tamano: data.tamano || 'full', color: data.color || 'gris', activo: data.activo !== false }); renderCards(); renderPreview(); }
   function renderCards() {
-    cardList.replaceChildren(); $('card-count').textContent = cards.length + (cards.length === 1 ? ' tarjeta' : ' tarjetas'); if ($('header-cards-count')) $('header-cards-count').textContent = $('card-count').textContent;
+    cardList.replaceChildren(); $('card-count').textContent = cards.length + (cards.length === 1 ? ' tarjeta' : ' tarjetas');
     if (!cards.length) { cardList.appendChild(make('div', 'rounded-2xl border border-dashed border-light-outline-variant p-6 text-center text-sm text-light-on-surface-variant', 'Todavía no hay tarjetas. Agrega las que necesites para esta fecha.')); return; }
     cards.forEach((card, index) => {
       const panel = make('article', 'editor-card-config');
@@ -203,14 +203,19 @@
     $('tab-preview').classList.toggle('is-active', mode === 'desktop');
     $('tab-configurar').setAttribute('aria-selected', String(!preview));
     $('tab-preview').setAttribute('aria-selected', String(mode === 'desktop'));
-    $('preview-toggle').textContent = mode === 'mobile' ? 'Seguir editando' : 'Vista previa móvil';
-    $('preview-heading').textContent = mode === 'desktop' ? 'Vista de escritorio' : 'Vista móvil';
+    $('tab-mobile-preview').classList.toggle('is-active', mode === 'mobile');
+    $('tab-mobile-preview').setAttribute('aria-selected', String(mode === 'mobile'));
     frame.title = mode === 'desktop' ? 'Vista de escritorio del evento' : 'Vista móvil del evento';
     renderPreview();
   }
   $('tab-configurar').addEventListener('click', () => setEditorMode('editor'));
   $('tab-preview').addEventListener('click', () => setEditorMode('desktop'));
-  $('preview-toggle').addEventListener('click', () => setEditorMode(document.body.classList.contains('editor-mobile-preview') ? 'editor' : 'mobile'));
+  $('tab-mobile-preview').addEventListener('click', () => setEditorMode('mobile'));
+  // When returning to a wide viewport, restore the two-column editing view.
+  const narrowViewport = window.matchMedia('(max-width: 767px)');
+  narrowViewport.addEventListener('change', event => {
+    if (!event.matches && document.body.classList.contains('editor-mobile-preview')) setEditorMode('editor');
+  });
   $('save-draft').addEventListener('click', () => performSave('draft'));
   $('save-changes').addEventListener('click', () => performSave('changes'));
   $('publish-event').addEventListener('click', () => performSave('publish'));

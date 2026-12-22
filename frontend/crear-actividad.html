@@ -49,6 +49,17 @@
   <main class="editor-main">
     <div id="editor-message" class="notice" role="status" hidden></div>
     <div class="editor-layout">
+      <aside class="editor-card-library" aria-labelledby="card-library-title">
+        <h2 id="card-library-title">Agregar tarjeta</h2>
+        <div class="editor-card-library-grid">
+          <button type="button" data-add-card="TEXTO"><strong>¿Sabías que...?</strong><small>Dato o texto destacado</small></button>
+          <button type="button" data-add-card="CIFRA"><strong>Cifra clave</strong><small>Número + descripción</small></button>
+          <button type="button" data-add-card="DETALLE"><strong>Bloque informativo</strong><small>Icono + párrafo</small></button>
+          <button type="button" data-add-card="LISTA"><strong>Lista de pasos</strong><small>Puntos ordenados</small></button>
+          <button type="button" data-add-card="IMAGEN"><strong>Fotografía</strong><small>Imagen + descripción</small></button>
+          <button type="button" data-add-card="ACCION"><strong>Reto / acción</strong><small>Llamada a participar</small></button>
+        </div>
+      </aside>
       <div id="event-form" class="editor-form">
 
         <section class="editor-section editor-cover-section">
@@ -109,17 +120,6 @@
         <section class="editor-section">
           <div class="editor-section-heading"><div><span class="editor-step">03 · CONTENIDO</span><h2>Tarjetas de contenido</h2><p>Agrega bloques editoriales para destacar información de esta fecha.</p></div><span id="card-count" class="editor-card-counter">0 tarjetas</span></div>
           <div id="cards-editor-list" class="flex flex-col gap-4"></div>
-          <div class="editor-add-card">
-            <strong>+ Agregar tipo de tarjeta</strong><p>Elige un bloque y personaliza su contenido, forma, tamaño y color.</p>
-            <div class="editor-add-grid">
-              <button type="button" data-add-card="TEXTO"><strong>¿Sabías que...?</strong><small>Dato o texto destacado</small></button>
-              <button type="button" data-add-card="CIFRA"><strong>Cifra clave</strong><small>Número + descripción</small></button>
-              <button type="button" data-add-card="DETALLE"><strong>Bloque informativo</strong><small>Icono + párrafo</small></button>
-              <button type="button" data-add-card="LISTA"><strong>Lista de pasos</strong><small>Puntos ordenados</small></button>
-              <button type="button" data-add-card="IMAGEN"><strong>Fotografía</strong><small>Imagen + descripción</small></button>
-              <button type="button" data-add-card="ACCION"><strong>Reto / acción</strong><small>Llamada a participar</small></button>
-            </div>
-          </div>
         </section>
       </div>
 

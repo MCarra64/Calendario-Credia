@@ -16,6 +16,7 @@
   <script defer src="shared/event-editor.js"></script>
   <link rel="stylesheet" href="shared/theme.css">
   <link rel="stylesheet" href="shared/components/components.css">
+  <link rel="stylesheet" href="shared/editor-layout.css">
 </head>
 <body class="page-editor bg-gris-claro text-light-on-surface antialiased">
   <header class="editor-context-header sticky top-0 z-50">
@@ -33,7 +34,7 @@
     </div>
     <div class="editor-mode-tabs" role="tablist" aria-label="Modo de edición">
       <button id="tab-configurar" type="button" role="tab" aria-selected="true" class="is-active">Configurar</button>
-      <button id="tab-preview" type="button" role="tab" aria-selected="false">Vista previa</button>
+      <button id="tab-preview" type="button" role="tab" aria-selected="false">Vista de escritorio</button>
     </div>
   </header>
 
@@ -42,10 +43,12 @@
       <div><p class="editor-eyebrow">Administración del calendario</p><h2>Diseña la próxima fecha CREDIA</h2><p>Organiza la información y construye una página atractiva para cada celebración o actividad.</p></div>
       <span id="badge-card-count" class="editor-card-counter"><i></i><span id="header-cards-count">0 tarjetas</span></span>
     </div>
-    <div id="editor-message" class="notice mb-6" role="status" hidden></div>
+    
 
+    <div id="editor-message" class="notice" role="status" hidden></div>
     <div class="editor-layout">
       <div id="event-form" class="editor-form">
+
         <section class="editor-section editor-cover-section">
           <div class="editor-section-heading"><div><span class="editor-step">01 · IMAGEN</span><h2>Portada e imagen</h2></div><span class="editor-muted">Del dispositivo</span></div>
           <div id="editor-cover-preview" class="editor-cover-preview">
@@ -120,40 +123,19 @@
 
       <aside id="editor-preview-panel" class="editor-preview-panel">
         <section class="editor-preview-card">
-          <div class="editor-section-heading"><div><span class="editor-step">VISTA EN VIVO</span><h2>Así se verá la fecha</h2></div><span class="editor-live-dot">En vivo</span></div>
-          <div id="preview-event" class="detail-preview-shell">
-            <header id="preview-event-cover" class="detail-preview-cover credia-event-cover cover-style-fullbleed">
-              <div class="editorial-photo-stage">
-                <img id="preview-event-image" alt="" hidden>
-                <div class="detail-hero"></div>
-                <span class="detail-cover-back" aria-hidden="true">← <span>Regresar</span></span>
-                <div class="editorial-photo-day" id="preview-event-day">--</div>
-                <div class="editorial-photo-month"><span id="preview-event-year"></span><strong id="preview-event-month">POR CONFIRMAR</strong><span id="preview-event-weekday" class="editorial-photo-weekday"></span></div>
-              </div>
-              <div class="event-cover-copy">
-                <span id="preview-event-date" hidden></span>
-                <div class="event-cover-copy-inner">
-                  <p id="preview-event-category" class="event-cover-category">Actividad</p>
-                  <h1 id="preview-event-title" class="text-4xl font-extrabold leading-tight">Título del evento</h1>
-                  <p id="preview-event-description" class="event-cover-description" hidden></p>
-                  <p id="preview-event-location" class="event-cover-location" hidden></p>
-                </div>
-              </div>
-            </header>
-            <main class="detail-preview-main">
-              <section id="preview-cards" class="event-card-grid" aria-label="Información adicional"></section>
-              <div id="preview-no-cards" class="rounded-2xl bg-gris-claro p-6 text-sm text-light-on-surface-variant" hidden>Esta actividad todavía no tiene tarjetas adicionales.</div>
-            </main>
+          <div class="editor-section-heading"><h2 id="preview-heading">Vista móvil</h2><span class="editor-live-dot">En vivo</span></div>
+          <div class="editor-frame-container">
+            <iframe id="preview-event" src="detalle-actividad.html?preview=editor" title="Vista móvil del evento"></iframe>
           </div>
-
         </section>
       </aside>
     </div>
   </main>
 
   <div class="editor-action-dock" role="group" aria-label="Acciones del evento">
-    <button id="preview-toggle" type="button" class="btn-secondary editor-preview-toggle">Vista previa</button>
+    <button id="preview-toggle" type="button" class="btn-secondary editor-preview-toggle">Vista previa móvil</button>
     <button id="save-draft" type="button" class="btn-secondary editor-save-draft">Guardar borrador</button>
+    <button id="save-changes" type="button" class="btn-primary editor-save-changes" hidden>Guardar cambios</button>
     <button id="publish-event" type="button" class="btn-primary editor-publish">Guardar y publicar</button>
   </div>
   <script defer src="shared/theme.js"></script>

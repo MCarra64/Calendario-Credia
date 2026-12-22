@@ -101,3 +101,49 @@ body.page-editor.editor-desktop-preview .editor-layout,
 body.page-editor.editor-desktop-preview .editor-preview-panel {
   width:100%; max-width:none; margin-inline:0;
 }
+
+/* Card library: always accessible beside the independent editor scroll area. */
+body.page-editor .editor-card-library {
+  min-width:0; min-height:0; overflow-y:auto; overscroll-behavior:contain;
+  scrollbar-width:thin; padding:2px 2px 12px;
+  color:var(--app-text);
+}
+body.page-editor .editor-card-library h2 {
+  font-size:14px; font-weight:700; margin:0 0 12px;
+}
+body.page-editor .editor-card-library-grid {
+  display:grid; grid-template-columns:minmax(0,1fr); gap:8px;
+}
+body.page-editor .editor-card-library-grid button {
+  display:flex; flex-direction:column; gap:3px; text-align:left; min-width:0;
+  border:1px solid var(--app-border); background:var(--app-surface);
+  color:var(--app-text); border-radius:10px; padding:11px 12px;
+  transition:background .15s,border-color .15s;
+}
+body.page-editor .editor-card-library-grid button strong { font-size:12px; font-weight:600; }
+body.page-editor .editor-card-library-grid button small { font-size:10px; color:var(--app-muted); }
+body.page-editor .editor-card-library-grid button:hover { background:var(--app-soft); border-color:#2B88D9; }
+body.page-editor .editor-card-library-grid button:focus-visible { outline:2px solid #2B88D9; outline-offset:-2px; }
+body.page-editor.editor-preview-mode .editor-card-library { display:none; }
+@media(min-width:1100px) {
+  body.page-editor:not(.editor-preview-mode) > .editor-main {
+    max-width:1580px!important; padding-inline:clamp(20px,3vw,44px)!important;
+  }
+  body.page-editor:not(.editor-preview-mode) .editor-layout {
+    grid-template-columns:clamp(166px,13vw,200px) minmax(0,1fr) minmax(320px,clamp(320px,30vw,430px));
+    column-gap:clamp(24px,2.6vw,40px);
+  }
+}
+@media(max-width:1099px) {
+  body.page-editor:not(.editor-preview-mode) .editor-layout {
+    grid-template-rows:auto minmax(0,1fr); row-gap:14px;
+  }
+  body.page-editor .editor-card-library { grid-column:1/-1; overflow:hidden; padding:0; }
+  body.page-editor .editor-card-library h2 { margin-bottom:6px; }
+  body.page-editor .editor-card-library-grid {
+    grid-template-columns:none; grid-auto-flow:column; grid-auto-columns:max-content;
+    overflow-x:auto; overscroll-behavior-x:contain; scrollbar-width:thin; padding-bottom:5px;
+  }
+  body.page-editor .editor-card-library-grid button { padding:8px 12px; }
+  body.page-editor .editor-card-library-grid button small { display:none; }
+}

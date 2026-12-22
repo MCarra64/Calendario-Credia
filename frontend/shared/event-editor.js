@@ -12,8 +12,45 @@
   const $ = (id) => document.getElementById(id);
   const frame = $('preview-event');
   let previewData = null;
+  let selectedKey = '';
+  function highlightEditor(key, reveal = false) {
+    selectedKey = key;
+    form.querySelectorAll('[data-edit-key]').forEach(node => {
+      const selected = node.dataset.editKey === key;
+      node.classList.toggle('credia-editor-selected', selected);
+      if (selected && reveal) node.scrollIntoView({block:'nearest',behavior:'smooth'});
+    });
+  }
+  function selectEditor(key, reveal = false) {
+    highlightEditor(key, reveal);
+    frame.contentWindow?.postMessage({type:'credia:editor-select',key,reveal},window.location.origin);
+  }
+  const selectionStyle = document.createElement('style');
+  selectionStyle.textContent = '.credia-editor-selected{outline:3px solid #2B88D9!important;outline-offset:-3px!important;}';
+  document.head.appendChild(selectionStyle);
+  form.querySelector('.editor-cover-section').dataset.editKey = 'cover';
+  ['input-title','input-label','input-category','input-description','input-location'].forEach(id => {
+    const node = $(id).closest('label');
+    if(node) node.dataset.editKey = id === 'input-category' ? 'input-label' : id;
+  });
+  ['single-date-fields','annual-date-fields'].forEach(id => $(id).dataset.editKey = 'date');
+  const dateMode = form.querySelector('.editor-date-mode');
+  if(dateMode) dateMode.dataset.editKey = 'date';
+  function handleEditorSelection(event) {
+    const node = event.target.closest('[data-edit-key]');
+    if(node && selectedKey !== node.dataset.editKey) selectEditor(node.dataset.editKey,true);
+  }
+  form.addEventListener('click',handleEditorSelection);
+  form.addEventListener('focusin',handleEditorSelection);
+  window.addEventListener('message',event => {
+    if(event.origin !== window.location.origin || event.source !== frame.contentWindow || event.data?.type !== 'credia:preview-select') return;
+    const key = event.data.key;
+    if(!form.querySelectorAll('[data-edit-key]').length || !Array.from(form.querySelectorAll('[data-edit-key]')).some(node=>node.dataset.editKey===key)) return;
+    if(document.body.classList.contains('editor-preview-mode')) setEditorMode('editor');
+    highlightEditor(key,true);
+  });
   function sendPreview() {
-    if (previewData && frame.contentWindow) frame.contentWindow.postMessage({ type: 'credia:preview-event', event: previewData }, window.location.origin);
+    if (previewData && frame.contentWindow) { frame.contentWindow.postMessage({ type: 'credia:preview-event', event: previewData }, window.location.origin); frame.contentWindow.postMessage({type:'credia:editor-select',key:selectedKey,reveal:false},window.location.origin); }
   }
   window.addEventListener('message', event => {
     if (event.origin === window.location.origin && event.source === frame.contentWindow && event.data?.type === 'credia:preview-ready') sendPreview();
@@ -63,7 +100,7 @@
       const down = make('button', 'rounded-full bg-white px-3 py-2 text-xs font-semibold', '↓'); down.type = 'button'; down.disabled = index === cards.length - 1; down.addEventListener('click', () => { [cards[index + 1], cards[index]] = [cards[index], cards[index + 1]]; renderCards(); renderPreview(); });
       const remove = make('button', 'rounded-full bg-white px-3 py-2 text-xs font-semibold text-[#8F2020]', 'Eliminar'); remove.type = 'button'; remove.addEventListener('click', () => { cards.splice(index, 1); renderCards(); renderPreview(); });
       controls.append(up, down, remove); header.appendChild(controls); panel.appendChild(header);
-      const mini = make('div','editor-card-mini'); mini.dataset.cardId = String(card.localId); panel.appendChild(mini);
+      panel.dataset.editKey = 'card:' + card.localId;
       const titleInput = input(card.titulo, 'text', 'Título de la tarjeta'); titleInput.maxLength = 180; titleInput.addEventListener('input', () => { card.titulo = titleInput.value; renderPreview(); }); panel.appendChild(field('Título', titleInput));
       const contentInput = textarea(card.contenido, 'Escribe aquí el contenido que quieres mostrar.'); contentInput.classList.add('mt-3'); contentInput.addEventListener('input', () => { card.contenido = contentInput.value; renderPreview(); }); panel.appendChild(field('Contenido', contentInput));
       if (card.tipo === 'CIFRA') { const valueInput = input(card.valor_destacado, 'text', 'Ej. 100+'); valueInput.addEventListener('input', () => { card.valor_destacado = valueInput.value; renderPreview(); }); const wrapper = field('Valor destacado', valueInput); wrapper.classList.add('mt-3'); panel.appendChild(wrapper); }
@@ -75,7 +112,6 @@
         const status = make('p', 'text-xs text-light-on-surface-variant', card.media_id ? 'Imagen cargada.' : 'Selecciona una imagen para esta tarjeta.');
         file.addEventListener('change', async () => { const selected = file.files?.[0]; if (!selected) return; const previous = card.media_url; const local = URL.createObjectURL(selected); file.disabled = true; card.media_url = local; renderPreview(); try { await upload(selected, media => { card.media_id = media.media_id; card.media_url = media.url; }, status); } catch { card.media_url = previous; } finally { file.disabled = false; renderPreview(); URL.revokeObjectURL(local); } });
         imageRow.append(file, status); panel.appendChild(field('Fotografía', imageRow));
-        if (card.media_url) { const img = make('img', 'mt-3 max-h-44 w-auto rounded-xl object-cover'); img.src = card.media_url; img.alt = card.texto_alternativo || card.titulo; panel.appendChild(img); }
         const altInput = input(card.texto_alternativo, 'text', 'Descripción accesible de la imagen'); altInput.maxLength = 255; altInput.addEventListener('input', () => { card.texto_alternativo = altInput.value; renderPreview(); }); const altField = field('Texto alternativo', altInput); altField.classList.add('mt-3'); panel.appendChild(altField);
       }
       const appearance = make('div', 'editor-card-appearance');
@@ -125,10 +161,7 @@
     $('editor-mini-label').textContent = label || category;
     $('editor-mini-title').textContent = title;
     $('editor-cover-preview').style.backgroundColor = selectedCoverColor();
-    document.querySelectorAll('.editor-card-mini').forEach(node => {
-      const card = cards.find(c => String(c.localId) === node.dataset.cardId);
-      if (card) node.replaceChildren(window.CrediaEventCards.render(card));
-    });
+    highlightEditor(selectedKey);
     previewData = {
       titulo: title, categoria: category, etiqueta: label,
       descripcion: $('input-description').value.trim(), ubicacion: $('input-location').value.trim(),

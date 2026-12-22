@@ -1,26 +1,76 @@
 /* CREDIA Design System — portada editorial compartida.
-   La portada del evento publicado y la vista previa usan exactamente estas reglas. */
+   Los colores institucionales de las tarjetas se conservan. Solo la portada
+   usa una versión mineral, de menor saturación y con contraste para texto blanco. */
 :is(body.page-detail #event-cover,body.page-editor #preview-event-cover).credia-event-cover.cover-style-fullbleed{
+  --editorial-tone:#151C25;
+  --editorial-gutter:max(clamp(20px,7vw,112px),calc((100% - 1100px)/2));
+  --editorial-day-size:clamp(88px,9.8vw,148px);
+  --editorial-month-size:clamp(24px,3vw,43px);
+  --editorial-date-gap:clamp(14px,2vw,26px);
+  --editorial-photo-height:clamp(420px,51vw,720px);
+  --editorial-date-bottom:clamp(22px,3vw,42px);
+  --editorial-back-top:22px;
   display:flex;flex-direction:column;min-height:0!important;overflow:hidden;
+  width:100%;margin:0!important;padding:0!important;
   border:0!important;border-radius:0!important;box-shadow:none!important;
-  background:var(--cover-fade-color,#151C25)!important;color:#fff!important;
+  background:var(--editorial-tone)!important;color:#fff!important;
+}
+:is(body.page-detail #event-cover,body.page-editor #preview-event-cover).credia-event-cover.cover-style-fullbleed.cover-theme-azul{--editorial-tone:#233D54}
+:is(body.page-detail #event-cover,body.page-editor #preview-event-cover).credia-event-cover.cover-style-fullbleed.cover-theme-celeste{--editorial-tone:#25434B}
+:is(body.page-detail #event-cover,body.page-editor #preview-event-cover).credia-event-cover.cover-style-fullbleed.cover-theme-verde{--editorial-tone:#304333}
+:is(body.page-detail #event-cover,body.page-editor #preview-event-cover).credia-event-cover.cover-style-fullbleed.cover-theme-verde-oliva{--editorial-tone:#41432E}
+:is(body.page-detail #event-cover,body.page-editor #preview-event-cover).credia-event-cover.cover-style-fullbleed.cover-theme-gris{--editorial-tone:#333B40}
+:is(body.page-detail #event-cover,body.page-editor #preview-event-cover).credia-event-cover.cover-style-fullbleed.cover-theme-blanco{--editorial-tone:#494B47}
+:is(body.page-detail #event-cover,body.page-editor #preview-event-cover).credia-event-cover.cover-style-fullbleed.cover-theme-azul-acciones{--editorial-tone:#193347}
+
+/* El único borde del hero es el propio límite de la pantalla.
+   El header compartido no proyecta una franja de sombra sobre la imagen. */
+body.page-detail>.credia-shared-header{box-shadow:none!important;border-bottom:0!important}
+body.page-detail>.credia-shared-header+header{
+  display:block;width:100%;max-width:none;margin:0!important;padding:0!important;
+  border:0!important;border-radius:0!important;box-shadow:none!important;
 }
 :is(body.page-detail #event-cover,body.page-editor #preview-event-cover).credia-event-cover.cover-style-fullbleed .editorial-photo-stage{
-  position:relative;isolation:isolate;width:100%;
-  height:clamp(420px,58vw,760px);min-height:420px;overflow:hidden;
-  background:var(--cover-fade-color,#243B35);
+  position:relative;isolation:isolate;box-sizing:border-box;width:100%;max-width:none;
+  height:var(--editorial-photo-height)!important;min-height:0!important;overflow:hidden;
+  display:grid;grid-template-columns:max-content minmax(0,1fr);
+  grid-template-rows:auto;align-content:end;align-items:end;column-gap:var(--editorial-date-gap);
+  padding:0 var(--editorial-gutter) var(--editorial-date-bottom);
+  margin:0!important;border:0!important;border-radius:0!important;
+  background:var(--editorial-tone)!important;
 }
-:is(body.page-detail #event-cover,body.page-editor #preview-event-cover).credia-event-cover.cover-style-fullbleed .editorial-photo-stage>img{
-  position:absolute;inset:0;display:block;width:100%;height:100%;
-  max-width:none;object-fit:cover;object-position:center 46%;
+:is(body.page-detail #event-cover,body.page-editor #preview-event-cover).credia-event-cover.cover-style-fullbleed .editorial-photo-stage>img:is(#event-image,#preview-event-image){
+  position:absolute!important;inset:-1px!important;display:block;
+  width:calc(100% + 2px)!important;height:calc(100% + 2px)!important;
+  margin:0!important;padding:0!important;border:0!important;border-radius:0!important;
+  max-width:none!important;object-fit:cover;object-position:center 46%;
+  animation:editorial-photo-reveal .7s ease-out both;
+}
+@keyframes editorial-photo-reveal{
+  from{opacity:.82;transform:scale(1.018)}
+  to{opacity:1;transform:scale(1)}
 }
 :is(body.page-detail #event-cover,body.page-editor #preview-event-cover).credia-event-cover.cover-style-fullbleed .editorial-photo-stage>img[hidden]{display:none!important}
 :is(body.page-detail #event-cover,body.page-editor #preview-event-cover).credia-event-cover.cover-style-fullbleed .editorial-photo-stage .detail-hero{
-  position:absolute;inset:0;
-  background:linear-gradient(180deg,rgba(10,18,16,.12) 0%,rgba(10,18,16,.02) 42%,rgba(12,20,24,.28) 66%,rgba(21,28,37,.78) 88%,var(--cover-fade-color,#151C25) 100%)!important;
+  position:absolute;inset:0;z-index:1;pointer-events:none;
+  /* Transparencia real en la mitad superior y transición siempre al mismo
+     color de la sección de texto: no aparece un corte entre ambas. */
+  background:linear-gradient(to bottom,
+    transparent 0%,transparent 32%,
+    color-mix(in srgb,var(--editorial-tone) 8%,transparent) 48%,
+    color-mix(in srgb,var(--editorial-tone) 38%,transparent) 64%,
+    color-mix(in srgb,var(--editorial-tone) 83%,transparent) 84%,
+    var(--editorial-tone) 100%)!important;
+}
+:is(body.page-detail #event-cover,body.page-editor #preview-event-cover).credia-event-cover.cover-style-fullbleed.cover-without-image .editorial-photo-stage{
+  height:clamp(205px,27vw,320px)!important;
+  background:radial-gradient(ellipse at 75% 0%,color-mix(in srgb,var(--editorial-tone) 78%,#a0a99f),var(--editorial-tone) 70%)!important;
+}
+:is(body.page-detail #event-cover,body.page-editor #preview-event-cover).credia-event-cover.cover-style-fullbleed.cover-without-image .editorial-photo-stage .detail-hero{
+  background:linear-gradient(transparent 35%,var(--editorial-tone) 100%)!important;
 }
 :is(body.page-detail #event-cover,body.page-editor #preview-event-cover).credia-event-cover.cover-style-fullbleed .detail-cover-back{
-  position:absolute;z-index:8;top:22px;left:clamp(18px,4vw,58px);
+  position:absolute;z-index:8;top:var(--editorial-back-top);left:var(--editorial-gutter);
   display:inline-flex;align-items:center;justify-content:center;gap:8px;
   min-height:42px;padding:9px 15px;border:1px solid rgba(255,255,255,.42);
   border-radius:999px;background:rgba(21,28,37,.48);color:#fff;
@@ -30,42 +80,51 @@
 :is(body.page-detail #event-cover,body.page-editor #preview-event-cover).credia-event-cover.cover-style-fullbleed .detail-cover-back:hover{
   background:rgba(21,28,37,.72);border-color:rgba(255,255,255,.75);transform:translateY(-1px)
 }
+
+/* Fecha como una sola composición, alineada con el texto inferior.
+   La rejilla evita que el número y los meses largos se superpongan. */
 :is(body.page-detail #event-cover,body.page-editor #preview-event-cover).credia-event-cover.cover-style-fullbleed .editorial-photo-day{
-  position:absolute;z-index:3;top:auto!important;left:auto!important;
-  right:clamp(22px,6vw,92px)!important;bottom:clamp(34px,5vw,62px)!important;
-  width:clamp(130px,19vw,220px)!important;min-width:0!important;
-  padding:0!important;border:0!important;border-radius:0!important;background:transparent!important;
-  color:#fff!important;font-size:clamp(100px,30vw,142px)!important;
-  font-weight:800!important;line-height:.82!important;letter-spacing:-.07em;text-align:center!important;
+  position:relative!important;inset:auto!important;z-index:3;grid-area:1/1;
+  align-self:end;width:max-content!important;min-width:0!important;
+  margin:0!important;padding:0 0 .04em!important;border:0!important;
+  border-radius:0!important;background:transparent!important;box-shadow:none!important;
+  color:#fff!important;font-size:var(--editorial-day-size)!important;font-weight:800!important;
+  line-height:.84!important;letter-spacing:-.055em!important;text-align:left!important;
+  font-variant-numeric:tabular-nums;text-shadow:0 3px 16px rgba(0,0,0,.28);
 }
 :is(body.page-detail #event-cover,body.page-editor #preview-event-cover).credia-event-cover.cover-style-fullbleed .editorial-photo-month{
-  position:absolute;z-index:3;left:auto!important;
-  right:clamp(165px,25vw,320px)!important;bottom:clamp(42px,5.5vw,72px)!important;
-  width:max-content!important;max-width:calc(100% - 210px)!important;
-  transform:none!important;display:flex;flex-direction:column;align-items:flex-end!important;
-  color:#fff!important;text-align:right!important;text-shadow:0 2px 12px #0008;
+  position:relative!important;inset:auto!important;z-index:3;grid-area:1/2;
+  align-self:end;justify-self:start;box-sizing:border-box;
+  width:fit-content!important;min-width:0!important;max-width:100%!important;
+  transform:none!important;margin:0 0 .15em!important;
+  padding:2px 0 3px var(--editorial-date-gap);
+  border-inline-start:1px solid rgba(255,255,255,.42);
+  display:flex;flex-direction:column;align-items:flex-start!important;gap:4px!important;
+  color:#fff!important;text-align:left!important;text-shadow:0 2px 10px rgba(0,0,0,.35);
 }
 :is(body.page-detail #event-cover,body.page-editor #preview-event-cover).credia-event-cover.cover-style-fullbleed .editorial-photo-month>span:not(.editorial-photo-weekday){
-  font-size:10px;font-weight:600;letter-spacing:.12em;
+  order:3;color:rgba(255,255,255,.84)!important;
+  font-size:clamp(12px,1.45vw,17px)!important;font-weight:500!important;letter-spacing:.11em;
 }
 :is(body.page-detail #event-cover,body.page-editor #preview-event-cover).credia-event-cover.cover-style-fullbleed .editorial-photo-month strong{
-  color:#fff!important;font-size:clamp(30px,5vw,54px)!important;
-  font-weight:800;line-height:1!important;letter-spacing:-.04em!important;
+  order:2;color:#fff!important;font-size:var(--editorial-month-size)!important;
+  font-weight:750;line-height:1.03!important;letter-spacing:-.035em!important;overflow-wrap:break-word;
 }
 :is(body.page-detail #event-cover,body.page-editor #preview-event-cover).credia-event-cover.cover-style-fullbleed .editorial-photo-month .editorial-photo-weekday{
-  margin-top:5px;color:rgba(255,255,255,.88)!important;
-  font-size:clamp(12px,1.2vw,15px)!important;font-weight:500!important;
+  order:1;margin-top:0!important;color:rgba(255,255,255,.93)!important;
+  font-size:clamp(10px,1.25vw,14px)!important;font-weight:600!important;
+  letter-spacing:.12em;text-transform:uppercase;
 }
 :is(body.page-detail #event-cover,body.page-editor #preview-event-cover).credia-event-cover.cover-style-fullbleed>.event-cover-copy{
-  position:relative;z-index:6;display:block;width:100%;margin:0;
-  padding:0 clamp(32px,7vw,112px) clamp(18px,2.4vw,28px)!important;
-  background:var(--cover-fade-color,#151C25)!important;color:#fff!important;
+  position:relative;z-index:6;display:block;width:100%;max-width:none;margin:0;
+  padding:0 var(--editorial-gutter) clamp(24px,3.5vw,48px)!important;
+  background:var(--editorial-tone)!important;color:#fff!important;
 }
 :is(body.page-detail #event-cover,body.page-editor #preview-event-cover).credia-event-cover.cover-style-fullbleed .event-cover-copy-inner{
-  width:100%;max-width:1100px;margin:0 auto;padding-top:22px;
+  width:100%;max-width:1100px;margin:0 auto;padding-top:8px!important;
 }
 :is(body.page-detail #event-cover,body.page-editor #preview-event-cover).credia-event-cover.cover-style-fullbleed .event-cover-category{
-  display:block;margin:0 0 5px;color:#8AD7F1;font-size:12px;font-weight:600;
+  display:block;margin:0 0 6px;color:#8AD7F1;font-size:12px;font-weight:600;
 }
 :is(body.page-detail #event-cover,body.page-editor #preview-event-cover).credia-event-cover.cover-style-fullbleed .event-cover-copy h1{
   margin:0;color:#fff;font-size:clamp(30px,4vw,58px);font-weight:800;line-height:1.08;letter-spacing:-.04em;
@@ -76,67 +135,36 @@
 :is(body.page-detail #event-cover,body.page-editor #preview-event-cover).credia-event-cover.cover-style-fullbleed .event-cover-location{
   margin-top:10px;color:#8AD7F1;font-size:13px;font-weight:600;
 }
+@media(max-width:767px){
+  :is(body.page-detail #event-cover,body.page-editor #preview-event-cover).credia-event-cover.cover-style-fullbleed{
+    --editorial-gutter:clamp(16px,4.8vw,30px);
+    --editorial-day-size:clamp(72px,23vw,116px);
+    --editorial-month-size:clamp(19px,5.6vw,30px);
+    --editorial-date-gap:clamp(10px,3vw,18px);
+    --editorial-photo-height:clamp(320px,104vw,460px);
+    --editorial-date-bottom:20px;
+    --editorial-back-top:16px;
+  }
+  :is(body.page-detail #event-cover,body.page-editor #preview-event-cover).credia-event-cover.cover-style-fullbleed .detail-cover-back{min-height:38px;padding:8px 12px;font-size:12px}
+  :is(body.page-detail #event-cover,body.page-editor #preview-event-cover).credia-event-cover.cover-style-fullbleed .event-cover-copy-inner{padding-top:6px!important}
+  :is(body.page-detail #event-cover,body.page-editor #preview-event-cover).credia-event-cover.cover-style-fullbleed .event-cover-copy h1{font-size:clamp(25px,7vw,32px)!important;line-height:1.12}
+}
+/* Compatibilidad con el antiguo shell; el editor actual usa el mismo
+   documento de detalle dentro de un iframe y recibe las reglas móviles. */
 body.page-editor .detail-preview-shell{container-type:inline-size}
-body.page-editor .detail-preview-shell .credia-event-cover.cover-style-fullbleed .editorial-photo-stage{
-  height:clamp(340px,105cqw,440px);min-height:340px;
+body.page-editor .detail-preview-shell #preview-event-cover.credia-event-cover.cover-style-fullbleed{
+  --editorial-gutter:clamp(16px,4.8cqw,30px);
+  --editorial-day-size:clamp(72px,23cqw,116px);
+  --editorial-month-size:clamp(19px,5.6cqw,30px);
+  --editorial-date-gap:clamp(10px,3cqw,18px);
+  --editorial-photo-height:clamp(320px,104cqw,460px);
+  --editorial-date-bottom:20px;
+  --editorial-back-top:16px;
 }
-body.page-editor .detail-preview-shell .credia-event-cover.cover-style-fullbleed .detail-cover-back{
-  top:16px;left:16px;min-height:38px;padding:8px 12px;font-size:12px;
-}
-body.page-editor .detail-preview-shell .credia-event-cover.cover-style-fullbleed .editorial-photo-day{
-  right:clamp(16px,4cqw,22px)!important;bottom:24px!important;
-  width:clamp(112px,34cqw,150px)!important;font-size:clamp(100px,30cqw,136px)!important;
-}
-body.page-editor .detail-preview-shell .credia-event-cover.cover-style-fullbleed .editorial-photo-month{
-  right:clamp(132px,39cqw,172px)!important;bottom:31px!important;
-  max-width:calc(100% - 165px)!important;
-}
-body.page-editor .detail-preview-shell .credia-event-cover.cover-style-fullbleed .editorial-photo-month strong{
-  font-size:clamp(22px,6cqw,31px)!important;
-}
-body.page-editor .detail-preview-shell .credia-event-cover.cover-style-fullbleed .editorial-photo-month .editorial-photo-weekday{
-  font-size:clamp(10px,2.8cqw,13px)!important;
-}
-body.page-editor .detail-preview-shell .credia-event-cover.cover-style-fullbleed>.event-cover-copy{
-  padding:0 16px 20px!important;
-}
-body.page-editor .detail-preview-shell .credia-event-cover.cover-style-fullbleed .event-cover-copy-inner{
-  padding-top:14px!important;
-}
-body.page-editor .detail-preview-shell .credia-event-cover.cover-style-fullbleed .event-cover-copy h1{
+body.page-editor .detail-preview-shell #preview-event-cover.credia-event-cover.cover-style-fullbleed .event-cover-copy h1{
   font-size:clamp(25px,7cqw,32px)!important;line-height:1.12;
 }
-@media(max-width:767px){
-  :is(body.page-detail #event-cover,body.page-editor #preview-event-cover).credia-event-cover.cover-style-fullbleed .editorial-photo-stage{
-    height:clamp(340px,105vw,440px);min-height:340px;
-  }
-  :is(body.page-detail #event-cover,body.page-editor #preview-event-cover).credia-event-cover.cover-style-fullbleed .detail-cover-back{
-    top:16px;left:16px;min-height:38px;padding:8px 12px;font-size:12px;
-  }
-  :is(body.page-detail #event-cover,body.page-editor #preview-event-cover).credia-event-cover.cover-style-fullbleed .editorial-photo-day{
-    right:16px!important;bottom:24px!important;width:clamp(112px,34vw,150px)!important;
-    font-size:clamp(100px,29vw,136px)!important;
-  }
-  :is(body.page-detail #event-cover,body.page-editor #preview-event-cover).credia-event-cover.cover-style-fullbleed .editorial-photo-month{
-    right:clamp(132px,39vw,172px)!important;bottom:31px!important;max-width:calc(100% - 165px)!important;
-  }
-  :is(body.page-detail #event-cover,body.page-editor #preview-event-cover).credia-event-cover.cover-style-fullbleed .editorial-photo-month strong{
-    font-size:clamp(22px,6vw,31px)!important;
-  }
-  :is(body.page-detail #event-cover,body.page-editor #preview-event-cover).credia-event-cover.cover-style-fullbleed .editorial-photo-month .editorial-photo-weekday{
-    font-size:clamp(10px,2.8vw,13px)!important;
-  }
-  :is(body.page-detail #event-cover,body.page-editor #preview-event-cover).credia-event-cover.cover-style-fullbleed>.event-cover-copy{
-    padding:0 16px 20px!important;
-  }
-  :is(body.page-detail #event-cover,body.page-editor #preview-event-cover).credia-event-cover.cover-style-fullbleed .event-cover-copy-inner{
-    padding-top:14px!important;
-  }
-  :is(body.page-detail #event-cover,body.page-editor #preview-event-cover).credia-event-cover.cover-style-fullbleed .event-cover-copy h1{
-    font-size:clamp(25px,7vw,32px)!important;
-  }
-}
 @media(prefers-reduced-motion:reduce){
-  :is(body.page-detail #event-cover,body.page-editor #preview-event-cover).credia-event-cover .editorial-photo-stage>img{animation:none!important}
-  :is(body.page-detail #event-cover,body.page-editor #preview-event-cover).credia-event-cover .detail-cover-back{transition:none!important}
+  :is(body.page-detail #event-cover,body.page-editor #preview-event-cover).credia-event-cover.cover-style-fullbleed .editorial-photo-stage>img{animation:none!important}
+  :is(body.page-detail #event-cover,body.page-editor #preview-event-cover).credia-event-cover.cover-style-fullbleed .detail-cover-back{transition:none!important}
 }

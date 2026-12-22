@@ -95,3 +95,26 @@
 @media(prefers-reduced-motion:reduce){
   .credia-button,.credia-theme-toggle.credia-theme-toggle-icon,.credia-theme-icon-stack svg{transition:none!important}
 }
+
+/* Compatibilidad: los botones ya existentes adoptan este sistema sin cambiar su HTML ni sus acciones. */
+.btn-primary,.credia-button--primary{
+  display:inline-flex;align-items:center;justify-content:center;gap:9px;
+  min-height:44px;padding:11px 20px;border:1px solid transparent;border-radius:999px;
+  background:#0061a4;color:#fff;font:inherit;font-weight:600;line-height:1.2;
+  text-decoration:none;cursor:pointer;
+  transition:background-color .22s ease,color .22s ease,border-color .22s ease,box-shadow .22s ease,transform .22s ease;
+}
+.btn-primary:hover,.credia-button--primary:hover{background:#004f87;color:#fff;transform:translateY(-1px)}
+.btn-secondary,.credia-button--secondary{
+  display:inline-flex;align-items:center;justify-content:center;gap:9px;
+  min-height:44px;padding:11px 18px;border:1px solid var(--app-border,rgba(21,28,37,.10));border-radius:999px;
+  background:var(--app-soft,#f2f2f2);color:var(--app-text,#1a1c1c);font:inherit;font-weight:600;line-height:1.2;
+  text-decoration:none;cursor:pointer;
+  transition:background-color .22s ease,color .22s ease,border-color .22s ease,box-shadow .22s ease,transform .22s ease;
+}
+.btn-secondary:hover,.credia-button--secondary:hover{background:#def4ff;color:#1a1c1c;transform:translateY(-1px)}
+.btn-primary:focus-visible,.btn-secondary:focus-visible{outline:2px solid #80d2f2;outline-offset:4px}
+@media(max-width:767px){
+ .btn-primary,.btn-secondary{min-height:42px}
+}
+@media(prefers-reduced-motion:reduce){.btn-primary,.btn-secondary{transition:none}}

@@ -15,10 +15,6 @@
     if (text !== undefined) el.textContent = text;
     return el;
   };
-  const safeColor = (value) => ['ink', 'azul', 'celeste-soft', 'celeste', 'verde', 'verde-soft', 'gris'].includes(value) ? value : 'gris';
-  const safeShape = (value) => ['rounded', 'capsule', 'oval', 'editorial'].includes(value) ? value : 'rounded';
-  const safeSize = (value) => ({ full: 'md:col-span-12', '7': 'md:col-span-7', '6': 'md:col-span-6', '5': 'md:col-span-5' }[value] || 'md:col-span-12');
-
   function getEventDate(event) {
     let iso = dateParam && /^\\d{4}-\\d{2}-\\d{2}$/.test(dateParam) ? dateParam : '';
     if (!iso) {
@@ -56,29 +52,7 @@
   }
 
   function renderCard(card) {
-    const article = make('article', 'card-color-' + safeColor(card.color) + ' card-shape-' + safeShape(card.forma) + ' event-info-card ' + safeSize(card.tamano) + ' overflow-hidden p-5 md:p-6');
-    if (card.tipo === 'IMAGEN' && card.media_url) {
-      const img = make('img', 'mb-4 max-h-72 w-full rounded-xl object-cover');
-      img.src = card.media_url;
-      img.alt = card.texto_alternativo || card.titulo || 'Imagen de la actividad';
-      img.loading = 'lazy';
-      article.appendChild(img);
-    }
-    if (card.tipo === 'CIFRA' && card.valor_destacado) article.appendChild(make('p', 'mb-2 text-4xl font-extrabold leading-none md:text-5xl', card.valor_destacado));
-    article.appendChild(make('h3', 'text-lg font-bold leading-snug', card.titulo || ''));
-    if (card.contenido) article.appendChild(make('p', 'mt-2 whitespace-pre-line text-sm leading-6 opacity-90', card.contenido));
-    if (card.tipo === 'LISTA' && Array.isArray(card.items) && card.items.length) {
-      const list = make('ol', 'mt-4 flex flex-col gap-3');
-      for (const item of card.items) {
-        const li = make('li', 'flex items-start gap-3 text-sm leading-6');
-        li.appendChild(make('span', 'flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-white/70 text-xs font-bold text-ink', String(item.orden)));
-        li.appendChild(make('span', 'pt-0.5', item.contenido));
-        list.appendChild(li);
-      }
-      article.appendChild(list);
-    }
-    if (card.tipo === 'ACCION' && card.texto_boton) article.appendChild(make('span', 'mt-4 inline-flex rounded-full bg-white/85 px-4 py-2 text-xs font-bold text-ink', card.texto_boton));
-    return article;
+    return window.CrediaEventCards.render(card);
   }
 
   async function load() {

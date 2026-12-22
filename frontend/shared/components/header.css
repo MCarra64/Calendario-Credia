@@ -55,3 +55,51 @@
   .credia-shared-header .credia-logo{max-width:72px!important}
   .credia-shared-header .credia-header-title{font-size:.76rem!important}
 }
+
+/* Mobile public header: one theme surface, flush with the photographic cover. */
+@media(max-width:767px){
+  html body:is(.bg-light-surface.flex,.page-detail)>header.credia-shared-header{
+    --credia-mobile-header-bg:#f8faf8;
+    --credia-mobile-header-text:#17232b;
+    background:var(--credia-mobile-header-bg)!important;
+    color:var(--credia-mobile-header-text)!important;
+    border:0!important;box-shadow:none!important;
+    margin:0!important;padding:0!important;
+    position:sticky!important;top:0!important;z-index:60!important;
+    flex:0 0 var(--credia-header-height)!important;
+  }
+  html.theme-dark body:is(.bg-light-surface.flex,.page-detail)>header.credia-shared-header{
+    --credia-mobile-header-bg:#0c141b;
+    --credia-mobile-header-text:#f5f8f7;
+  }
+  html body:is(.bg-light-surface.flex,.page-detail)>header.credia-shared-header>.credia-header-inner{
+    background:transparent!important;border:0!important;box-shadow:none!important;
+    margin:0!important;height:100%!important;
+  }
+  html body:is(.bg-light-surface.flex,.page-detail)>header.credia-shared-header .credia-header-title{
+    color:var(--credia-mobile-header-text)!important;
+  }
+  html body:is(.bg-light-surface.flex,.page-detail)>header.credia-shared-header::after{
+    content:none!important;
+  }
+  html body.bg-light-surface.flex>header.credia-shared-header+main{
+    margin:0!important;padding:0!important;border:0!important;
+    width:100%!important;max-width:none!important;
+  }
+  html body.bg-light-surface.flex>header.credia-shared-header+main>#portada.hero-feature{
+    margin:0!important;left:auto!important;transform:none!important;
+    width:100%!important;min-width:0!important;max-width:none!important;
+    border:0!important;border-radius:0!important;
+  }
+  html body.page-detail>header.credia-shared-header+header,
+  html body.page-detail>header.credia-shared-header+header>#event-cover,
+  html body.page-detail #event-cover.credia-event-cover.cover-style-fullbleed>.editorial-photo-stage{
+    box-sizing:border-box!important;width:100%!important;max-width:none!important;
+    margin:0!important;padding:0!important;border:0!important;border-radius:0!important;
+  }
+  html body.page-detail #event-cover.credia-event-cover.cover-style-fullbleed>.editorial-photo-stage>#event-image{
+    inset:0!important;width:100%!important;height:100%!important;
+    max-width:none!important;margin:0!important;padding:0!important;border:0!important;
+    border-radius:0!important;object-fit:cover!important;
+  }
+}

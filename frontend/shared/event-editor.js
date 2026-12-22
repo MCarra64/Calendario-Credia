@@ -43,7 +43,14 @@
   form.addEventListener('click',handleEditorSelection);
   form.addEventListener('focusin',handleEditorSelection);
   window.addEventListener('message',event => {
-    if(event.origin !== window.location.origin || event.source !== frame.contentWindow || event.data?.type !== 'credia:preview-select') return;
+    if(event.origin !== window.location.origin || event.source !== frame.contentWindow) return;
+    if(event.data?.type === 'credia:preview-reorder'){
+      const from=cards.findIndex(card=>'card:'+card.localId===event.data.from);
+      const to=cards.findIndex(card=>'card:'+card.localId===event.data.to);
+      swapCards(from,to,true);
+      return;
+    }
+    if(event.data?.type !== 'credia:preview-select')return;
     const key = event.data.key;
     if(!form.querySelectorAll('[data-edit-key]').length || !Array.from(form.querySelectorAll('[data-edit-key]')).some(node=>node.dataset.editKey===key)) return;
     if(document.body.classList.contains('editor-preview-mode')) setEditorMode('editor');
@@ -60,7 +67,7 @@
   const input = (value, type = 'text', placeholder = '') => { const node = document.createElement('input'); node.className = 'input-control'; node.type = type; node.value = value ?? ''; node.placeholder = placeholder; return node; };
   const textarea = (value, placeholder = '') => { const node = document.createElement('textarea'); node.className = 'input-control'; node.rows = 3; node.value = value ?? ''; node.placeholder = placeholder; return node; };
   const field = (labelText, control) => { const label = make('label', 'flex flex-col gap-2 text-xs font-semibold text-light-on-surface-variant', labelText); label.appendChild(control); return label; };
-  const {colors:colorOptions,shapes:shapeOptions,sizes:sizeOptions,decorations:decorationOptions,icons:iconOptions,defaults:cardDefaults,createIcon} = window.CrediaEventCards;
+  const {colors:colorOptions,shapes:shapeOptions,sizes:sizeOptions,heights:heightOptions,alignments:alignmentOptions,decorations:decorationOptions,icons:iconOptions,defaults:cardDefaults,createIcon} = window.CrediaEventCards;
 
   function showMessage(text, error = false) { message.textContent = text; message.className = 'notice mb-6 ' + (error ? 'notice-error' : 'notice-success'); message.hidden = false; }
   async function guard() { if (!api.getToken()) { window.location.href = 'login.html'; return false; } try { await api.me(); return true; } catch { api.clearToken(); window.location.href = 'login.html'; return false; } }
@@ -79,12 +86,20 @@
   }
   function cardPayload() {
     return cards.map((card, index) => {
-      const result = { tipo: card.tipo, titulo: card.titulo.trim(), contenido: card.contenido || null, valor_destacado: card.valor_destacado || null, media_id: card.media_id || null, texto_alternativo: card.texto_alternativo || null, texto_boton: card.texto_boton || null, orden: index + 1, forma: card.forma || 'rounded', tamano: card.tamano || 'full', color: card.color || 'gris', etiqueta: card.etiqueta?.trim() || null, icono: card.icono || 'auto', decoracion: card.decoracion || 'organica', activo: card.activo !== false };
+      const result = { tipo: card.tipo, titulo: card.titulo.trim(), contenido: card.contenido || null, valor_destacado: card.valor_destacado || null, media_id: card.media_id || null, texto_alternativo: card.texto_alternativo || null, texto_boton: card.texto_boton || null, orden: index + 1, forma: card.forma || 'rounded', tamano: card.tamano || 'full', alto: Number(card.alto || 1), alineacion: card.alineacion || 'auto', color: card.color || 'gris', etiqueta: card.etiqueta?.trim() || null, icono: card.icono || 'auto', decoracion: card.decoracion || 'organica', activo: card.activo !== false };
       if (card.tipo === 'LISTA') result.items = (card.items || []).map((item, i) => ({ orden: i + 1, contenido: item.contenido }));
       return result;
     });
   }
-  function addCard(type, data = {}) { cards.push({ localId: cardSequence++, tipo: type, titulo: data.titulo || ({ TEXTO: 'Información de la actividad', IMAGEN: 'Imagen de la actividad', CIFRA: 'Dato destacado', LISTA: 'Agenda de actividades', DETALLE: 'Información complementaria', ACCION: 'Actividad' }[type] || 'Tarjeta'), contenido: data.contenido || '', valor_destacado: data.valor_destacado || '', media_id: data.media_id || null, media_url: data.media_url || '', texto_alternativo: data.texto_alternativo || '', texto_boton: data.texto_boton || 'Ver actividad', items: (data.items || []).map(item => ({ contenido: item.contenido })), forma: data.forma || 'rounded', tamano: data.tamano || cardDefaults[type]?.tamano || 'full', color: data.color || cardDefaults[type]?.color || 'gris', etiqueta: data.etiqueta || '', icono: data.icono || 'auto', decoracion: data.decoracion || 'organica', activo: data.activo !== false }); renderCards(); renderPreview(); }
+  function addCard(type, data = {}) { cards.push({ localId: cardSequence++, tipo: type, titulo: data.titulo || ({ TEXTO: 'Información de la actividad', IMAGEN: 'Imagen de la actividad', CIFRA: 'Dato destacado', LISTA: 'Agenda de actividades', DETALLE: 'Información complementaria', ACCION: 'Actividad' }[type] || 'Tarjeta'), contenido: data.contenido || '', valor_destacado: data.valor_destacado || '', media_id: data.media_id || null, media_url: data.media_url || '', texto_alternativo: data.texto_alternativo || '', texto_boton: data.texto_boton || 'Ver actividad', items: (data.items || []).map(item => ({ contenido: item.contenido })), forma: data.forma || 'rounded', tamano: data.tamano || cardDefaults[type]?.tamano || 'full', alto: String(data.alto || 1), alineacion: data.alineacion || 'auto', color: data.color || cardDefaults[type]?.color || 'gris', etiqueta: data.etiqueta || '', icono: data.icono || 'auto', decoracion: data.decoracion || 'organica', activo: data.activo !== false }); renderCards(); renderPreview(); }
+  function swapCards(from,to,swapAlignment=false) {
+    if(!Number.isInteger(from)||!Number.isInteger(to)||from===to||!cards[from]||!cards[to])return;
+    const key='card:'+cards[from].localId;
+    if(swapAlignment)[cards[from].alineacion,cards[to].alineacion]=[cards[to].alineacion,cards[from].alineacion];
+    [cards[from],cards[to]]=[cards[to],cards[from]];
+    selectedKey=key;
+    renderCards(); renderPreview(); selectEditor(key,true);
+  }
   function renderCards() {
     cardList.replaceChildren(); $('card-count').textContent = cards.length + (cards.length === 1 ? ' tarjeta' : ' tarjetas');
     if (!cards.length) { cardList.appendChild(make('div', 'rounded-2xl border border-dashed border-light-outline-variant p-6 text-center text-sm text-light-on-surface-variant', 'Todavía no hay tarjetas. Agrega las que necesites para esta fecha.')); return; }
@@ -92,10 +107,10 @@
       const panel = make('article', 'editor-card-config');
       const header = make('div', 'mb-4 flex items-center justify-between gap-3');
       const labels = { TEXTO: 'Texto', IMAGEN: 'Imagen', CIFRA: 'Cifra destacada', LISTA: 'Lista', DETALLE: 'Detalle', ACCION: 'Acción / actividad' };
-      header.appendChild(make('span', 'rounded-full bg-white px-3 py-1 text-xs font-bold', labels[card.tipo] || 'Tarjeta'));
+      header.appendChild(make('span', 'rounded-full bg-white px-3 py-1 text-xs font-bold', (index+1) + ' · ' + (labels[card.tipo] || 'Tarjeta')));
       const controls = make('div', 'flex gap-2');
-      const up = make('button', 'rounded-full bg-white px-3 py-2 text-xs font-semibold', '↑'); up.type = 'button'; up.disabled = index === 0; up.addEventListener('click', () => { [cards[index - 1], cards[index]] = [cards[index], cards[index - 1]]; renderCards(); renderPreview(); });
-      const down = make('button', 'rounded-full bg-white px-3 py-2 text-xs font-semibold', '↓'); down.type = 'button'; down.disabled = index === cards.length - 1; down.addEventListener('click', () => { [cards[index + 1], cards[index]] = [cards[index], cards[index + 1]]; renderCards(); renderPreview(); });
+      const up = make('button', 'rounded-full bg-white px-3 py-2 text-xs font-semibold', '↑'); up.type = 'button'; up.disabled = index === 0; up.title = 'Mover antes'; up.setAttribute('aria-label','Mover tarjeta antes'); up.addEventListener('click', () => swapCards(index,index-1));
+      const down = make('button', 'rounded-full bg-white px-3 py-2 text-xs font-semibold', '↓'); down.type = 'button'; down.disabled = index === cards.length - 1; down.title = 'Mover después'; down.setAttribute('aria-label','Mover tarjeta después'); down.addEventListener('click', () => swapCards(index,index+1));
       const remove = make('button', 'rounded-full bg-white px-3 py-2 text-xs font-semibold text-[#8F2020]', 'Eliminar'); remove.type = 'button'; remove.addEventListener('click', () => { cards.splice(index, 1); renderCards(); renderPreview(); });
       controls.append(up, down, remove); header.appendChild(controls); panel.appendChild(header);
       panel.dataset.editKey = 'card:' + card.localId;
@@ -118,7 +133,9 @@
       const appearance = make('div', 'editor-card-appearance');
       const groups = [
         ['Forma', 'forma', shapeOptions],
-        ['Tamaño en pantalla','tamano',sizeOptions],
+        ['Ancho','tamano',sizeOptions],
+        ['Altura','alto',heightOptions],
+        ['Posición horizontal','alineacion',alignmentOptions],
         ['Color de tarjeta','color',colorOptions],
         ['Decoración','decoracion',decorationOptions],
         ['Icono','icono',iconOptions]
@@ -138,7 +155,8 @@
           choices.appendChild(button);
         });
         group.appendChild(choices);
-        if(key==='tamano') group.appendChild(make('small','editor-muted','Combina 7/12 con 5/12 o dos mitades consecutivas. Cada tarjeta conserva el ancho elegido.'));
+        if(key==='tamano') group.appendChild(make('small','editor-muted','Combina 7/12 con 5/12 o dos mitades.'));
+        if(key==='alto')group.appendChild(make('small','editor-muted','Doble o triple ocupa dos o tres filas; otras tarjetas pueden ir a su lado.'));
         appearance.appendChild(group);
       });
       panel.appendChild(appearance); cardList.appendChild(panel);
@@ -186,7 +204,7 @@
     const date = (event.fechas || [])[0];
     if (date?.tipo_recurrencia === 'ANUAL') { document.querySelector('input[name="date-mode"][value="ANUAL"]').checked = true; $('input-month').value = String(date.mes); $('input-day').value = String(date.dia); $('input-year-start').value = date.anio_inicio || ''; $('input-year-end').value = date.anio_fin || ''; }
     else { document.querySelector('input[name="date-mode"][value="UNICA"]').checked = true; $('input-date').value = date?.fecha_unica || $('input-date').value; }
-    cards = (event.tarjetas || []).map(card => ({ localId: cardSequence++, tipo: card.tipo, titulo: card.titulo || '', contenido: card.contenido || '', valor_destacado: card.valor_destacado || '', media_id: card.media_id || null, media_url: card.media_url || '', texto_alternativo: card.texto_alternativo || '', texto_boton: card.texto_boton || 'Ver actividad', items: (card.items || []).map(item => ({ contenido: item.contenido })), forma: card.forma || 'rounded', tamano: card.tamano || 'full', color: card.color || 'gris', etiqueta: card.etiqueta || '', icono: card.icono || 'auto', decoracion: card.decoracion || 'organica', activo: card.activo !== false }));
+    cards = (event.tarjetas || []).map(card => ({ localId: cardSequence++, tipo: card.tipo, titulo: card.titulo || '', contenido: card.contenido || '', valor_destacado: card.valor_destacado || '', media_id: card.media_id || null, media_url: card.media_url || '', texto_alternativo: card.texto_alternativo || '', texto_boton: card.texto_boton || 'Ver actividad', items: (card.items || []).map(item => ({ contenido: item.contenido })), forma: card.forma || 'rounded', tamano: card.tamano || 'full', alto: String(card.alto || 1), alineacion: card.alineacion || 'auto', color: card.color || 'gris', etiqueta: card.etiqueta || '', icono: card.icono || 'auto', decoracion: card.decoracion || 'organica', activo: card.activo !== false }));
     toggleDateMode(); renderCards(); renderPreview();
   }
   async function loadCatalogs() {

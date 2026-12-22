@@ -1,5 +1,18 @@
 /* CREDIA Design System — tarjetas compartidas de detalle.
    Un mismo sistema visual para la página publicada y la vista previa. */
+/* Apariencia base de formas y paleta: compartida entre detalle y vista previa. */
+.card-shape-rounded{border-radius:20px}
+.card-shape-capsule{border-radius:30px}
+.card-shape-oval{border-radius:32px 18px 32px 18px}
+.card-shape-editorial{border-radius:6px 22px 6px 22px}
+.card-color-ink{background:#151C25;color:#fff}
+.card-color-azul{background:#0061A4;color:#fff}
+.card-color-celeste-soft{background:#DEF4FF;color:#1A1C1C}
+.card-color-celeste{background:#80D2F2;color:#1A1C1C}
+.card-color-verde{background:#A2BF39;color:#1A1C1C}
+.card-color-verde-soft{background:#FAFFE4;color:#1A1C1C}
+.card-color-gris{background:#F2F2F2;color:#1A1C1C}
+
 .event-card-grid{
   display:grid;
   grid-template-columns:repeat(12,minmax(0,1fr));

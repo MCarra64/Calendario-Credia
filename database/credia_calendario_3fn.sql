@@ -279,16 +279,20 @@ CREATE TABLE IF NOT EXISTS tarjetas_evento (
   texto_boton      VARCHAR(100) NULL,
   texto_alternativo VARCHAR(255) NULL,
   orden            SMALLINT UNSIGNED NOT NULL,
-  forma            ENUM('rounded', 'capsule', 'oval', 'editorial')
+  forma            ENUM('rounded', 'capsule', 'oval', 'editorial', 'ellipse', 'leaf', 'pebble', 'petal', 'arch')
                    NOT NULL DEFAULT 'rounded',
-  tamano           ENUM('full', '7', '6', '5') NOT NULL DEFAULT 'full',
-  color            ENUM('ink', 'azul', 'celeste-soft', 'celeste', 'verde', 'verde-soft', 'gris', 'verde-oliva', 'azul-soft')
+  tamano           ENUM('full', '7', '6', '5', '4', '3', '2') NOT NULL DEFAULT 'full',
+  color            ENUM('ink', 'azul', 'celeste-soft', 'celeste', 'verde', 'verde-soft', 'gris', 'verde-oliva', 'azul-soft', 'dorado', 'coral', 'turquesa')
                    NOT NULL DEFAULT 'gris',
   etiqueta         VARCHAR(80) NULL,
   icono            VARCHAR(24) NOT NULL DEFAULT 'auto',
   decoracion       VARCHAR(16) NOT NULL DEFAULT 'organica',
   alto             TINYINT UNSIGNED NOT NULL DEFAULT 1,
   alineacion       VARCHAR(12) NOT NULL DEFAULT 'auto',
+  motivo           VARCHAR(24) NULL,
+  giro             SMALLINT NOT NULL DEFAULT 0,
+  escala           TINYINT UNSIGNED NOT NULL DEFAULT 100,
+  estilo_widget    VARCHAR(16) NOT NULL DEFAULT 'duotono',
   activo           BOOLEAN NOT NULL DEFAULT TRUE,
   creado_en        DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
   actualizado_en   DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP
@@ -362,6 +366,9 @@ VALUES
   (4, 'LISTA', 'Lista', 'Tarjeta que contiene una lista ordenada de elementos.'),
   (5, 'DETALLE', 'Detalle', 'Tarjeta para información complementaria de la actividad.'),
   (6, 'ACCION', 'Acción', 'Tarjeta para destacar una acción o actividad y su texto de botón.');
+
+INSERT IGNORE INTO tipos_tarjeta (codigo,nombre,descripcion)
+VALUES ('DECORACION','Widget decorativo','Elemento visual sin contenido informativo.');
 
 INSERT IGNORE INTO roles (rol_id, codigo, nombre)
 VALUES

@@ -88,17 +88,8 @@
     if(type==='ACCION'&&card.texto_boton)body.appendChild(make('span','event-info-card-action',card.texto_boton));
     return article;
   }
-  // Solo pares adyacentes que suman 12 comparten fila; los bloques sueltos
-  // aprovechan el ancho disponible sin alterar el orden editorial.
-  function arrange(cards,nodes){
-    const width=card=>['5','6','7'].includes(String(card?.tamano))?Number(card.tamano):12;
-    for(let i=0;i<cards.length;i++){
-      const span=width(cards[i]);
-      if(span===12)continue;
-      if(i+1<cards.length&&span+width(cards[i+1])===12){i++;continue;}
-      nodes[i].classList.add('event-card-unpaired');
-    }
-    return nodes;
-  }
+  // La cuadrícula coloca las tarjetas consecutivas según su ancho elegido.
+  // Se conserva esta función para las vistas que ya la llaman.
+  function arrange(cards,nodes){return nodes;}
   global.CrediaEventCards={render,arrange,createIcon,colors,shapes,sizes,decorations,icons,defaults};
 })(window);

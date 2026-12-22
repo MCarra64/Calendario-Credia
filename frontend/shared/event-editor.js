@@ -225,7 +225,10 @@
   document.querySelectorAll('input[name="date-mode"]').forEach(radio => radio.addEventListener('change', () => { toggleDateMode(); renderPreview(); }));
   ['input-date', 'input-month', 'input-day', 'input-title', 'input-label', 'input-description', 'input-location', 'input-cover-alt', 'input-year-start', 'input-year-end'].forEach(id => $(id).addEventListener('input', renderPreview));
   $('input-category').addEventListener('change', renderPreview);
-  document.querySelectorAll('[data-add-card]').forEach(button => button.addEventListener('click', () => addCard(button.dataset.addCard)));
+  document.querySelectorAll('[data-add-card]').forEach(button => button.addEventListener('click', () => {
+    addCard(button.dataset.addCard);
+    selectEditor('card:' + cards[cards.length - 1].localId, true);
+  }));
   document.querySelectorAll('[data-cover-color]').forEach(button => button.addEventListener('click', () => setCoverTheme(button.dataset.coverColor)));
   function setEditorMode(mode) {
     const preview = mode !== 'editor';

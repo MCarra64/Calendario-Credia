@@ -118,8 +118,9 @@
     $('preview-event-location').hidden = !location;
     const color = selectedCoverColor();
     const cover = $('preview-event-cover');
-    cover.className = 'detail-preview-cover cover-style-fullbleed cover-theme-' + $('input-theme').value;
+    cover.className = 'detail-preview-cover credia-event-cover cover-style-fullbleed cover-theme-' + $('input-theme').value;
     cover.style.backgroundColor = color;
+    cover.style.setProperty('--cover-fade-color', color);
     const stage = cover.querySelector('.editorial-photo-stage');
     stage.style.backgroundColor = color;
     cover.querySelector('.event-cover-copy').style.backgroundColor = color;

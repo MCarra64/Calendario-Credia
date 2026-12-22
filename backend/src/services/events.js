@@ -5,7 +5,29 @@ import { slugify } from '../lib/slug.js';
 const cardTypes = new Set(['TEXTO', 'IMAGEN', 'CIFRA', 'LISTA', 'DETALLE', 'ACCION']);
 const shapes = new Set(['rounded', 'capsule', 'oval', 'editorial']);
 const sizes = new Set(['full', '7', '6', '5']);
-const colors = new Set(['ink', 'azul', 'celeste-soft', 'celeste', 'verde', 'verde-soft', 'gris']);
+const colors = new Set(['ink', 'azul', 'celeste-soft', 'celeste', 'verde', 'verde-soft', 'gris', 'verde-oliva', 'azul-soft']);
+const cardIcons = new Set(['auto','none','bulb','leaf','drop','tree','bird','sun','moon','info','check','list']);
+const cardDecorations = new Set(['organica','minimal','waves','none']);
+
+// Migración aditiva e idempotente: conserva los valores ENUM existentes.
+export async function ensureCardPresentationSchema() {
+  const [columns] = await pool.query("SELECT COLUMN_NAME AS name, COLUMN_TYPE AS type FROM INFORMATION_SCHEMA.COLUMNS WHERE TABLE_SCHEMA=DATABASE() AND TABLE_NAME='tarjetas_evento'");
+  const types = new Map(columns.map(column => [column.name,column.type]));
+  if (!types.has('color')) throw new Error('No se encontró la tabla tarjetas_evento. Importa el esquema inicial.');
+  if (!types.get('color').includes("'verde-oliva'") || !types.get('color').includes("'azul-soft'")) {
+    await pool.query("ALTER TABLE tarjetas_evento MODIFY COLUMN color ENUM('ink','azul','celeste-soft','celeste','verde','verde-soft','gris','verde-oliva','azul-soft') NOT NULL DEFAULT 'gris'");
+  }
+  for (const [name,definition] of [
+    ['etiqueta','VARCHAR(80) NULL'],
+    ['icono',"VARCHAR(24) NOT NULL DEFAULT 'auto'"],
+    ['decoracion',"VARCHAR(16) NOT NULL DEFAULT 'organica'"]
+  ]) {
+    if (!types.has(name)) {
+      try { await pool.query('ALTER TABLE tarjetas_evento ADD COLUMN ' + name + ' ' + definition); }
+      catch (error) { if (error.code !== 'ER_DUP_FIELDNAME') throw error; }
+    }
+  }
+}
 const fail = (message, status = 400) => Object.assign(new Error(message), { status });
 
 export function mediaUrl(route) {
@@ -59,14 +81,18 @@ async function replaceCards(connection, eventId, cards = []) {
     const type = String(card.tipo || '');
     const order = Number(card.orden);
     if (!cardTypes.has(type) || !shapes.has(card.forma || 'rounded') || !sizes.has(card.tamano || 'full') || !colors.has(card.color || 'gris')) throw fail('Tipo o presentación de tarjeta no válida.');
+    const icon = card.icono || 'auto';
+    const decoration = card.decoracion || 'organica';
+    const label = card.etiqueta == null ? null : String(card.etiqueta).trim() || null;
+    if (!cardIcons.has(icon) || !cardDecorations.has(decoration) || (label && label.length > 80)) throw fail('Icono, decoración o etiqueta de tarjeta no válidos.');
     if (!String(card.titulo || '').trim() || !Number.isInteger(order) || order < 1 || orders.has(order)) throw fail('Cada tarjeta debe tener título y un orden único positivo.');
     orders.add(order);
     if (type === 'IMAGEN' && !card.media_id) throw fail('La tarjeta IMAGEN requiere media_id.');
     if (type === 'LISTA' && (!Array.isArray(card.items) || !card.items.length)) throw fail('La tarjeta LISTA requiere al menos un elemento.');
     const typeId = await catalogId(connection, 'tipos_tarjeta', type, 'tipo_tarjeta_id', 'El tipo de tarjeta no está registrado.');
     const [insert] = await connection.execute(
-      'INSERT INTO tarjetas_evento (evento_id,tipo_tarjeta_id,media_id,titulo,contenido,valor_destacado,texto_boton,texto_alternativo,orden,forma,tamano,color,activo) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?)',
-      [eventId, typeId, card.media_id ?? null, String(card.titulo).trim(), card.contenido ?? null, card.valor_destacado ?? null, card.texto_boton ?? null, card.texto_alternativo ?? null, order, card.forma || 'rounded', card.tamano || 'full', card.color || 'gris', card.activo === false ? 0 : 1]
+      'INSERT INTO tarjetas_evento (evento_id,tipo_tarjeta_id,media_id,titulo,contenido,valor_destacado,texto_boton,texto_alternativo,orden,forma,tamano,color,etiqueta,icono,decoracion,activo) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)',
+      [eventId, typeId, card.media_id ?? null, String(card.titulo).trim(), card.contenido ?? null, card.valor_destacado ?? null, card.texto_boton ?? null, card.texto_alternativo ?? null, order, card.forma || 'rounded', card.tamano || 'full', card.color || 'gris', label, icon, decoration, card.activo === false ? 0 : 1]
     );
     if (type === 'LISTA') {
       const itemOrders = new Set();
@@ -110,7 +136,7 @@ export async function getEventById(eventId, includeDrafts = false) {
   const [dates] = await pool.execute("SELECT evento_fecha_id,tipo_recurrencia,DATE_FORMAT(fecha_unica,'%Y-%m-%d') AS fecha_unica,mes,dia,anio_inicio,anio_fin FROM evento_fechas WHERE evento_id=? ORDER BY fecha_unica,mes,dia", [eventId]);
   event.fechas = dates;
   const [cards] = await pool.execute(
-    'SELECT t.tarjeta_id,tt.codigo AS tipo,t.media_id,m.ruta_archivo AS media_ruta,t.titulo,t.contenido,t.valor_destacado,t.texto_boton,t.texto_alternativo,t.orden,t.forma,t.tamano,t.color,t.activo ' +
+    'SELECT t.tarjeta_id,tt.codigo AS tipo,t.media_id,m.ruta_archivo AS media_ruta,t.titulo,t.contenido,t.valor_destacado,t.texto_boton,t.texto_alternativo,t.orden,t.forma,t.tamano,t.color,t.etiqueta,t.icono,t.decoracion,t.activo ' +
     'FROM tarjetas_evento t JOIN tipos_tarjeta tt ON tt.tipo_tarjeta_id=t.tipo_tarjeta_id LEFT JOIN medios m ON m.media_id=t.media_id ' +
     'WHERE t.evento_id=? ' + (includeDrafts ? '' : 'AND t.activo=1') + ' ORDER BY t.orden', [eventId]
   );

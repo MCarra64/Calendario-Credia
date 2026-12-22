@@ -14,6 +14,8 @@
   width:100%;margin:0!important;padding:0!important;
   border:0!important;border-radius:0!important;box-shadow:none!important;
   background:var(--editorial-tone)!important;color:#fff!important;
+  /* No escalar ni desplazar el contenedor exterior. El movimiento se limita a la foto. */
+  opacity:1!important;transform:none!important;transition:none!important;will-change:auto!important;
 }
 :is(body.page-detail #event-cover,body.page-editor #preview-event-cover).credia-event-cover.cover-style-fullbleed.cover-theme-azul{--editorial-tone:#233D54}
 :is(body.page-detail #event-cover,body.page-editor #preview-event-cover).credia-event-cover.cover-style-fullbleed.cover-theme-celeste{--editorial-tone:#25434B}
@@ -25,7 +27,10 @@
 
 /* El único borde del hero es el propio límite de la pantalla.
    El header compartido no proyecta una franja de sombra sobre la imagen. */
-body.page-detail>.credia-shared-header{box-shadow:none!important;border-bottom:0!important}
+body.page-detail>.credia-shared-header{
+  box-shadow:none!important;border-bottom:0!important;
+  opacity:1!important;transform:none!important;transition:none!important;will-change:auto!important;
+}
 body.page-detail>.credia-shared-header+header{
   display:block;width:100%;max-width:none;margin:0!important;padding:0!important;
   border:0!important;border-radius:0!important;box-shadow:none!important;

@@ -12,6 +12,7 @@
     <script src="https://cdn.tailwindcss.com?plugins=forms"></script>
     <script src="shared/tailwind-config.js"></script>
     <link rel="stylesheet" href="shared/site.css">
+    <link rel="stylesheet" href="shared/admin-dashboard.css">
     <script defer src="config.js"></script>
     <script defer src="shared/api.js"></script>
     <script defer src="shared/admin-dashboard.js"></script>
@@ -25,56 +26,81 @@
             <a href="index.html#calendario" class="credia-admin-brand credia-header-brand flex items-center gap-3" aria-label="Volver al calendario">
                 <img src="assets/images/Logos a color.webp" data-logo-light alt="CREDIA" class="credia-logo credia-logo-light">
                 <img src="assets/images/Logos En blanco.webp" data-logo-dark alt="" aria-hidden="true" class="credia-logo credia-logo-dark">
-                <span class="credia-header-title font-bold">Administración del calendario</span>
+                <span class="credia-header-title font-bold">Administración</span>
             </a>
             <div class="credia-header-right flex items-center gap-3"><button type="button" class="credia-theme-toggle credia-theme-toggle-icon" data-theme-toggle aria-label="Usar tema del sistema" title="Tema del sistema"><svg data-theme-icon viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="13" rx="2"></rect><path d="M8 21h8M12 17v4"></path></svg></button><span id="admin-user"
                     class="hidden text-sm font-medium text-light-on-surface-variant sm:block"></span><button
                     id="logout-button" type="button" class="btn-secondary text-xs">Cerrar sesión</button></div>
         </div>
     </header>
-    <main class="mx-auto max-w-7xl px-5 py-8 md:px-8">
-        <div class="mb-7 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
-            <div>
-                <p class="text-xs font-semibold uppercase tracking-[.18em] text-light-primary">Panel privado</p>
-                <h1 class="mt-2 text-3xl font-extrabold tracking-tight">Fechas y actividades</h1>
-                <p class="mt-2 text-sm text-light-on-surface-variant">Crea, edita y publica el contenido que aparece en
-                    el calendario.</p>
-            </div><a href="crear-actividad.html" class="btn-primary">＋ Crear evento</a>
+    <main class="admin-dashboard mx-auto max-w-7xl px-5 py-8 md:px-8">
+        <div class="admin-heading">
+            <h1 class="text-3xl font-extrabold tracking-tight">Administración</h1>
+            <a href="crear-actividad.html" id="create-event" class="btn-primary">＋ Crear evento</a>
         </div>
+        <nav class="admin-tabs" aria-label="Secciones del panel">
+            <button type="button" data-panel="events" class="admin-tab" aria-pressed="true">Fechas y actividades</button>
+            <button type="button" data-panel="users" class="admin-tab" aria-pressed="false" hidden>Usuarios</button>
+        </nav>
         <div id="dashboard-message" class="notice mb-5" role="status" hidden></div>
-        <section class="rounded-3xl bg-white p-5 shadow-sm md:p-7">
-            <div class="mb-5 grid gap-3 md:grid-cols-[minmax(0,1fr)_220px_auto]">
-                <label class="flex flex-col gap-1 text-xs font-semibold text-light-on-surface-variant">Buscar<input
-                        id="search-events" class="input-control" type="search" placeholder="Título o etiqueta"></label>
-                <label class="flex flex-col gap-1 text-xs font-semibold text-light-on-surface-variant">Estado<select
-                        id="filter-status" class="input-control">
-                        <option value="">Todos los estados</option>
-                        <option value="BORRADOR">Borradores</option>
-                        <option value="PUBLICADO">Publicados</option>
-                        <option value="ARCHIVADO">Archivados</option>
+        <section id="panel-events">
+            <div class="admin-stats" aria-label="Resumen de eventos">
+                <button class="admin-stat" data-status="" aria-pressed="true"><span>Todos</span><strong id="stat-total">—</strong></button>
+                <button class="admin-stat" data-status="PUBLICADO" aria-pressed="false"><span>Publicados</span><strong id="stat-published">—</strong></button>
+                <button class="admin-stat" data-status="BORRADOR" aria-pressed="false"><span>Borradores</span><strong id="stat-draft">—</strong></button>
+                <button class="admin-stat" data-status="ARCHIVADO" aria-pressed="false"><span>Archivados</span><strong id="stat-archived">—</strong></button>
+            </div>
+            <div class="admin-surface">
+                <div class="admin-filters">
+                    <label class="admin-search">Buscar por nombre<input id="search-events" class="input-control" type="search" maxlength="100" placeholder="Título o etiqueta"></label>
+                    <label>Estado<select id="filter-status" class="input-control">
+                        <option value="">Todos los estados</option><option value="BORRADOR">Borradores</option><option value="PUBLICADO">Publicados</option><option value="ARCHIVADO">Archivados</option>
                     </select></label>
-                <button id="refresh-events" type="button" class="btn-secondary self-end">Actualizar</button>
-            </div>
-            <div id="events-loading" class="rounded-2xl bg-gris-claro p-5 text-sm text-light-on-surface-variant">
-                Cargando eventos...</div>
-            <div id="events-empty" class="rounded-2xl bg-gris-claro p-7 text-center" hidden>
-                <h2 class="font-bold">Todavía no hay eventos</h2>
-                <p class="mt-1 text-sm text-light-on-surface-variant">Crea el primer evento para comenzar a llenar el
-                    calendario.</p><a href="crear-actividad.html" class="btn-primary mt-4">Crear primer
-                    evento</a>
-            </div>
-            <div id="events-list" class="flex flex-col divide-y divide-light-outline-variant/60" hidden></div>
-            <div class="mt-5 flex items-center justify-between gap-3"><span id="pagination-info"
-                    class="text-xs text-light-on-surface-variant"></span>
-                <div class="flex gap-2"><button id="prev-page" type="button"
-                        class="btn-secondary text-xs">Anterior</button><button id="next-page" type="button"
-                        class="btn-secondary text-xs">Siguiente</button></div>
+                    <label>Categoría<select id="filter-category" class="input-control"><option value="">Todas las categorías</option></select></label>
+                    <label>Desde<input id="filter-from" type="date" class="input-control"></label>
+                    <label>Hasta<input id="filter-to" type="date" class="input-control"></label>
+                    <label>Ordenar por<select id="filter-order" class="input-control"><option value="">Última modificación</option><option value="nombre_asc">Nombre A–Z</option><option value="nombre_desc">Nombre Z–A</option><option value="antiguos">Menos recientes</option></select></label>
+                    <label>Por página<select id="filter-limit" class="input-control"><option>10</option><option selected>20</option><option>50</option></select></label>
+                </div>
+                <div class="admin-filter-actions">
+                    <p class="admin-muted text-xs">Para buscar un día exacto, selecciona solo una fecha.</p>
+                    <button id="clear-filters" type="button" class="btn-secondary text-xs">Limpiar filtros</button>
+                    <button id="refresh-events" type="button" class="btn-secondary text-xs">Actualizar</button>
+                </div>
+                <p id="events-loading" class="admin-empty" role="status">Cargando eventos...</p>
+                <div id="events-empty" class="admin-empty" hidden><h2 class="font-bold" id="empty-title">No hay eventos</h2><p id="empty-text" class="text-sm admin-muted"></p></div>
+                <div id="events-list" class="admin-list" hidden></div>
+                <div class="admin-pagination"><span id="pagination-info" class="text-xs admin-muted" aria-live="polite"></span>
+                    <div class="flex gap-2"><button id="prev-page" type="button" class="btn-secondary text-xs">Anterior</button><button id="next-page" type="button" class="btn-secondary text-xs">Siguiente</button></div>
+                </div>
             </div>
         </section>
-        <p class="mt-6 text-center text-xs text-light-on-surface-variant">Los visitantes solo pueden consultar los
-            eventos publicados.</p>
+        <section id="panel-users" hidden>
+            <div class="admin-user-layout">
+                <section class="admin-surface">
+                    <div class="admin-heading"><h2 class="text-xl font-bold">Cuentas de acceso</h2><button type="button" id="refresh-users" class="btn-secondary text-xs">Actualizar</button></div>
+                    <label class="admin-label mb-4">Buscar usuario<input id="search-users" type="search" class="input-control" placeholder="Nombre o correo"></label>
+                    <p id="users-loading" class="admin-empty" hidden>Cargando usuarios...</p>
+                    <div id="users-list" class="admin-list"></div>
+                    <p id="users-empty" class="admin-empty" hidden>No se encontraron usuarios.</p>
+                </section>
+                <section class="admin-surface">
+                    <h2 class="text-xl font-bold mb-4">Crear usuario</h2>
+                    <form id="create-user-form" class="admin-form">
+                        <label>Nombre completo<input class="input-control" name="nombre_completo" required maxlength="150" autocomplete="off"></label>
+                        <label>Correo electrónico<input class="input-control" name="correo" type="email" required maxlength="190" autocomplete="off"></label>
+                        <label>Rol<select class="input-control" name="rol"><option value="EDITOR">Editor</option><option value="ADMINISTRADOR">Administrador</option></select></label>
+                        <p class="admin-muted text-xs">El editor puede administrar eventos. El administrador también gestiona cuentas de acceso.</p>
+                        <label>Contraseña inicial<input class="input-control" name="password" type="password" required minlength="12" maxlength="72" autocomplete="new-password"></label>
+                        <label>Confirmar contraseña<input class="input-control" name="confirm_password" type="password" required minlength="12" maxlength="72" autocomplete="new-password"></label>
+                        <label class="admin-check"><input type="checkbox" id="show-passwords"> Mostrar contraseñas</label>
+                        <p class="admin-muted text-xs">Usa al menos 12 caracteres. Comparte la contraseña por un canal seguro.</p>
+                        <button type="submit" class="btn-primary">Crear cuenta</button>
+                    </form>
+                </section>
+            </div>
+        </section>
     </main>
-  <script defer src="shared/theme.js"></script>
+    <script defer src="shared/theme.js"></script>
 </body>
-
 </html>

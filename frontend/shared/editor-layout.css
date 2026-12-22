@@ -61,7 +61,7 @@ body.page-editor .editor-action-dock {
 body.page-editor .editor-action-dock button { min-width:0; }
 body.page-editor .editor-action-dock button[hidden] { display:none!important; }
 body.page-editor .editor-action-dock button:disabled { opacity:.55; cursor:not-allowed; }
-body.page-editor .editor-action-dock #preview-toggle { display:none; }
+body.page-editor .editor-action-dock #preview-toggle { display:inline-flex; margin-right:auto; }
 @media(max-width:767px) {
   body.page-editor .editor-main { padding:12px 12px 0!important; }
   body.page-editor .editor-layout { display:flex; }

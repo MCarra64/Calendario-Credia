@@ -1946,8 +1946,8 @@ body.page-editor .detail-preview-main #preview-cards{display:grid;grid-template-
   background:linear-gradient(90deg,rgba(0,97,164,.12),rgba(0,97,164,.34) 50%,rgba(0,97,164,.12));
 }
 .activities-timeline-item{
-  flex:1 1 0;
-  min-width:0;
+  flex:1 0 80px;
+  min-width:80px;
   min-height:70px;
   gap:9px;
   padding:13px 5px 8px;
@@ -3113,4 +3113,27 @@ html.theme-dark .page-editor .editor-card-config .input-control,html.theme-dark 
  body.page-editor .editor-section-heading .editor-step{display:none}
  body.page-editor .editor-card-config{padding:12px}
  body.page-editor .editor-add-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+
+/* Una línea continua a lo largo de todas las fechas, también fuera de la ventana visible. */
+.activities-timeline:before{display:none}
+.activities-timeline-item:before{
+  content:"";
+  position:absolute;
+  z-index:0;
+  top:18px;
+  left:0;
+  right:0;
+  height:2px;
+  background:rgba(0,97,164,.22);
+  pointer-events:none;
+}
+.activities-timeline-item:first-child:before{left:50%}
+.activities-timeline-item:last-child:before{right:50%}
+.theme-dark .activities-timeline-item:before{background:rgba(128,210,242,.25)}
+@media (min-width:701px){
+  .activities-timeline{max-width:min(1180px,100%);min-width:0;box-sizing:border-box}
+  .activities-timeline-item{cursor:grab;user-select:none}
+  .activities-timeline.is-dragging,.activities-timeline.is-dragging .activities-timeline-item{cursor:grabbing}
+  .activities-timeline-label{font-size:.72rem}
 }

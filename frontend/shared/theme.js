@@ -54,7 +54,10 @@
           '<a href="https://www.instagram.com/crediahn_/" target="_blank" rel="noopener noreferrer" aria-label="Instagram CREDIA" title="Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"></rect><circle cx="12" cy="12" r="4"></circle><circle cx="18" cy="6" r="1" class="credia-social-fill"></circle></svg></a>'+
           '<a href="https://www.youtube.com/@CrediaSocial" target="_blank" rel="noopener noreferrer" aria-label="YouTube CREDIA" title="YouTube"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 12s0-4-1-5-9-1-9-1-8 0-9 1-1 5-1 5 0 4 1 5 9 1 9 1 8 0 9-1 1-5 1-5Z"></path><path d="m10 9 5 3-5 3Z" class="credia-social-play"></path></svg></a>'+
         '</div></div>'+
-      '</div><div class="credia-footer-bottom"><span>© '+new Date().getFullYear()+' CREDIA · Calendario Ambiental</span><button type="button" class="credia-theme-toggle credia-theme-toggle-icon" data-theme-toggle aria-label="Cambiar tema" title="Tema del sistema"><svg data-theme-icon viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="13" rx="2"></rect><path d="M8 21h8M12 17v4"></path></svg></button></div>'
+      '</div><div class="credia-footer-bottom"><span>© '+new Date().getFullYear()+' CREDIA · Calendario Ambiental <a href="creditos-imagenes.html" data-credia-photo-credits style="color:inherit;text-decoration:underline;text-underline-offset:3px;font-size:inherit">· Créditos de imágenes</a></span><button type="button" class="credia-theme-toggle credia-theme-toggle-icon" data-theme-toggle aria-label="Cambiar tema" title="Tema del sistema"><svg data-theme-icon viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="13" rx="2"></rect><path d="M8 21h8M12 17v4"></path></svg></button></div>'
+    const creditLink=footer.querySelector('[data-credia-photo-credits]');
+    const slug=new URLSearchParams(window.location.search).get('slug');
+    if(creditLink&&slug&&/^[a-z0-9-]+$/.test(slug))creditLink.href='creditos-imagenes.html#'+encodeURIComponent(slug);
   }
   function initAnimations(){
     const reduceMotion=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
